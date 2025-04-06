@@ -34,7 +34,7 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| nilla.lim | 클라우드 | - |
+| nilla.lim | 클라우드 | 팀장 |
 | denver.ko | 클라우드 | - |
 | river.park | 클라우드 | - |
 | sandy.lee | AI | - |
@@ -49,7 +49,7 @@
 | 분류 | 기술 |
 |------|------|
 | Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
+| Backend | Spring Boot |
 | DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
 
 <br>
@@ -58,7 +58,7 @@
 
 | 기간 | 주요 작업 |
 |------|-----------|
-| MM/DD ~ MM/DD | 기획 |
+| 03/31 ~ 04/09 | 기획 |
 | MM/DD ~ MM/DD | 디자인 |
 | MM/DD ~ MM/DD | 개발 |
 | MM/DD ~ MM/DD | 테스팅 및 배포 |
