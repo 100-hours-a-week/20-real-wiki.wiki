@@ -1,63 +1,63 @@
 ## 스프린트 백로그(AI)
 | 이름                         | 기간                        | 담당자                             |
 |------------------------------|-----------------------------|-----------------------------------|
-| 아이디어 선정                | 2025.03.31 ~ 2025.04.04     | @suin420, @seoyeon-u              |
-| 기능 기획                    | 2025.04.05 ~ 2025.04.05     | @suin420, @seoyeon-u              |
-| 기획 문서 작성               | 2025.04.06 ~ 2025.04.07     | @suin420, @seoyeon-u              |
-| 기획 구체화                  | 2025.04.08 ~ 2025.04.13     | @suin420, @seoyeon-u              |
-| 기술 검토                    | 2025.04.14 ~ 2025.04.16     | @suin420, @seoyeon-u              |
-| 모델 선정                    | 2025.04.17 ~ 2025.04.22     | @suin420, @seoyeon-u              |
-| 파이프라인 구축              | 2025.04.23 ~ 2025.04.27     | @suin420, @seoyeon-u              |
-| 개발 환경 및 프로젝트 세팅   | 2025.04.28 ~ 2025.04.29     | @suin420, @seoyeon-u              |
-| 모델 테스트 및 1차 배포      | 2025.04.30 ~ 2025.05.06     | @suin420, @seoyeon-u              |
-| 챗봇 생성                    | 2025.05.07 ~ 2025.05.13     | @suin420, @seoyeon-u              |
-| 뉴스 헤드라인 생성           | 2025.05.14 ~ 2025.05.18     | @suin420, @seoyeon-u              |
-| 뉴스 요약 기능 개발          | 2025.05.19 ~ 2025.06.09     | @suin420, @seoyeon-u              |
-| 성능 테스트 및 고도화        | 2025.06.10 ~ 2025.06.22     | @suin420, @seoyeon-u              |
-| 위기 기반 퀴즈 구현          | 2025.06.23 ~ 2025.07.13     | @suin420, @seoyeon-u              |
-| 부하테스트                   | 2025.07.14 ~ 2025.07.18     | @suin420, @seoyeon-u              |
-| 유저 피드백 반영 및 고도화   | 2025.07.19 ~ 2025.08.01     | @suin420, @seoyeon-u              |
+| 아이디어 선정                | 2025.03.31 - 2025.04.04     | @suin420, @seoyeon-u              |
+| 기능 기획                    | 2025.04.05 - 2025.04.05     | @suin420, @seoyeon-u              |
+| 기획 문서 작성               | 2025.04.06 - 2025.04.07     | @suin420, @seoyeon-u              |
+| 기획 구체화                  | 2025.04.08 - 2025.04.13     | @suin420, @seoyeon-u              |
+| 기술 검토                    | 2025.04.14 - 2025.04.16     | @suin420, @seoyeon-u              |
+| 모델 선정                    | 2025.04.17 - 2025.04.22     | @suin420, @seoyeon-u              |
+| 파이프라인 구축              | 2025.04.23 - 2025.04.27     | @suin420, @seoyeon-u              |
+| 개발 환경 및 프로젝트 세팅   | 2025.04.28 - 2025.04.29     | @suin420, @seoyeon-u              |
+| 모델 테스트 및 1차 배포      | 2025.04.30 - 2025.05.06     | @suin420, @seoyeon-u              |
+| 챗봇 생성                    | 2025.05.07 - 2025.05.13     | @suin420, @seoyeon-u              |
+| 뉴스 헤드라인 생성           | 2025.05.14 - 2025.05.18     | @suin420, @seoyeon-u              |
+| 뉴스 요약 기능 개발          | 2025.05.19 - 2025.06.09     | @suin420, @seoyeon-u              |
+| 성능 테스트 및 고도화        | 2025.06.10 - 2025.06.22     | @suin420, @seoyeon-u              |
+| 위기 기반 퀴즈 구현          | 2025.06.23 - 2025.07.13     | @suin420, @seoyeon-u              |
+| 부하테스트                   | 2025.07.14 - 2025.07.18     | @suin420, @seoyeon-u              |
+| 유저 피드백 반영 및 고도화   | 2025.07.19 - 2025.08.01     | @suin420, @seoyeon-u              |
 
 ## 스프린트 백로그(클라우드)
 
 | 이름                                                                 | 기간                        | 담당자                              |
 |----------------------------------------------------------------------|-----------------------------|-------------------------------------|
-| AWS 공용 계정 생성 및 IAM 계정 생성                                  | 2025.03.31 ~ 2025.03.31     | @yubin425                           |
-| GCP 계정 생성 및 GPU 인스턴스 생성                                   | 2025.03.31 ~ 2025.03.31     | @shinnyriver                        |
-| VPC 설정 및 연결 테스트                                              | 2025.04.01 ~ 2025.04.03     | @SeriousBug98                       |
-| EC2 생성 및 애플리케이션 배포 위한 설정 (JAR, Python 등)            | 2025.04.02 ~ 2025.04.07     | @yubin425                           |
-| GCP 인스턴스에 예시 측 환경 테스트                                   | 2025.04.06 ~ 2025.04.08     | @shinnyriver                        |
-| SFTP 방식 혹은 인스턴스에서 코드 빌드 방식으로 애플리케이션 배포    | 2025.04.09 ~ 2025.04.13     | @SeriousBug98                       |
-| 인프라 아키텍처 다이어그램 작성                                     | 2025.04.14 ~ 2025.04.27     | @yubin425, @shinnyriver, @SeriousBug98 |
-| Dockerfile 작성 및 Docker-Compose yml 작성                           | 2025.04.18 ~ 2025.04.21     | @yubin425, @shinnyriver, @SeriousBug98 |
-| 로컬 환경에서 애플리케이션 테스트 후 수정                            | 2025.04.22 ~ 2025.04.25     | @yubin425, @shinnyriver             |
-| 레지스트리 생성 및 이미지 배포 관리 (Docker Hub? ECR?)              | 2025.04.26 ~ 2025.04.27     | @yubin425                           |
-| Docker 빌드 및 배포 스크립트(sh) 파일 작성                           | 2025.04.28 ~ 2025.04.30     | @SeriousBug98                       |
-| Github Actions 통한 컨테이너 이미지 빌드 및 테스트 자동화           | 2025.05.01 ~ 2025.05.03     | @shinnyriver                        |
-| 애플리케이션 헬스 체크 및 배포 테스트 (.env, yml, properties)       | 2025.05.04 ~ 2025.05.07     | @yubin425                           |
-| 인스턴스간 통신 테스트 및 안정화                                     | 2025.05.08 ~ 2025.05.11     | @SeriousBug98                       |
-| Terraform 초기 설정 (backend, provider, modules 등)                 | 2025.05.12 ~ 2025.05.12     | @yubin425                           |
-| VPC, Subnet, Security Group, EC2 기본 모듈 작성                      | 2025.05.13 ~ 2025.05.14     | @shinnyriver                        |
-| S3 backend, DynamoDB 설정 및 Terraform 적용 테스트                  | 2025.05.15 ~ 2025.05.16     | @SeriousBug98                       |
-| Github Actions 기반 Terraform CI 초안 작성                          | 2025.05.17 ~ 2025.05.17     | @yubin425                           |
-| 간단한 인프라 배포 테스트 및 회고                                   | 2025.05.18 ~ 2025.05.18     | @yubin425, @shinnyriver, @SeriousBug98                     |
-| EC2 user_data + ALB + Auto Scaling 모듈 구성                         | 2025.05.19 ~ 2025.05.25     | @yubin425, @shinnyriver, @SeriousBug98                    |
-| CI/CD 파이프라인 구성 및 비밀관리 적용 (.env, SSM 등)              | 2025.05.26 ~ 2025.06.01     | @yubin425                           |
-| 환경별 구분 적용, 롤백 전략 구상 및 수동 테스트                     | 2025.06.02 ~ 2025.06.08     | @shinnyriver                        |
-| prod 환경에 CI/CD 적용, 리팩토링, 구조도 및 사용법 문서화           | 2025.06.16 ~ 2025.06.22     | @SeriousBug98                       |
-| 최종 배포 테스트                                                     | 2025.06.16 ~ 2025.06.17     | @yubin425, @shinnyriver, @SeriousBug98                          |
-| 리허설 배포 및 장애 대응 시뮬레이션                                  | 2025.06.18 ~ 2025.06.20     | @yubin425, @shinnyriver, @SeriousBug98                        |
-| K8s 전환 준비 및 코드 리팩토링                                       | 2025.06.21 ~ 2025.06.22     | @yubin425, @shinnyriver, @SeriousBug98                       |
+| AWS 공용 계정 생성 및 IAM 계정 생성                                  | 2025.03.31 - 2025.03.31     | @yubin425                           |
+| GCP 계정 생성 및 GPU 인스턴스 생성                                   | 2025.03.31 - 2025.03.31     | @shinnyriver                        |
+| VPC 설정 및 연결 테스트                                              | 2025.04.01 - 2025.04.03     | @SeriousBug98                       |
+| EC2 생성 및 애플리케이션 배포 위한 설정 (JAR, Python 등)            | 2025.04.02 - 2025.04.07     | @yubin425                           |
+| GCP 인스턴스에 예시 측 환경 테스트                                   | 2025.04.06 - 2025.04.08     | @shinnyriver                        |
+| SFTP 방식 혹은 인스턴스에서 코드 빌드 방식으로 애플리케이션 배포    | 2025.04.09 - 2025.04.13     | @SeriousBug98                       |
+| 인프라 아키텍처 다이어그램 작성                                     | 2025.04.14 - 2025.04.27     | @yubin425, @shinnyriver, @SeriousBug98 |
+| Dockerfile 작성 및 Docker-Compose yml 작성                           | 2025.04.18 - 2025.04.21     | @yubin425, @shinnyriver, @SeriousBug98 |
+| 로컬 환경에서 애플리케이션 테스트 후 수정                            | 2025.04.22 - 2025.04.25     | @yubin425, @shinnyriver             |
+| 레지스트리 생성 및 이미지 배포 관리 (Docker Hub? ECR?)              | 2025.04.26 - 2025.04.27     | @yubin425                           |
+| Docker 빌드 및 배포 스크립트(sh) 파일 작성                           | 2025.04.28 - 2025.04.30     | @SeriousBug98                       |
+| Github Actions 통한 컨테이너 이미지 빌드 및 테스트 자동화           | 2025.05.01 - 2025.05.03     | @shinnyriver                        |
+| 애플리케이션 헬스 체크 및 배포 테스트 (.env, yml, properties)       | 2025.05.04 - 2025.05.07     | @yubin425                           |
+| 인스턴스간 통신 테스트 및 안정화                                     | 2025.05.08 - 2025.05.11     | @SeriousBug98                       |
+| Terraform 초기 설정 (backend, provider, modules 등)                 | 2025.05.12 - 2025.05.12     | @yubin425                           |
+| VPC, Subnet, Security Group, EC2 기본 모듈 작성                      | 2025.05.13 - 2025.05.14     | @shinnyriver                        |
+| S3 backend, DynamoDB 설정 및 Terraform 적용 테스트                  | 2025.05.15 - 2025.05.16     | @SeriousBug98                       |
+| Github Actions 기반 Terraform CI 초안 작성                          | 2025.05.17 - 2025.05.17     | @yubin425                           |
+| 간단한 인프라 배포 테스트 및 회고                                   | 2025.05.18 - 2025.05.18     | @yubin425, @shinnyriver, @SeriousBug98                     |
+| EC2 user_data + ALB + Auto Scaling 모듈 구성                         | 2025.05.19 - 2025.05.25     | @yubin425, @shinnyriver, @SeriousBug98                    |
+| CI/CD 파이프라인 구성 및 비밀관리 적용 (.env, SSM 등)              | 2025.05.26 - 2025.06.01     | @yubin425                           |
+| 환경별 구분 적용, 롤백 전략 구상 및 수동 테스트                     | 2025.06.02 - 2025.06.08     | @shinnyriver                        |
+| prod 환경에 CI/CD 적용, 리팩토링, 구조도 및 사용법 문서화           | 2025.06.16 - 2025.06.22     | @SeriousBug98                       |
+| 최종 배포 테스트                                                     | 2025.06.16 - 2025.06.17     | @yubin425, @shinnyriver, @SeriousBug98                          |
+| 리허설 배포 및 장애 대응 시뮬레이션                                  | 2025.06.18 - 2025.06.20     | @yubin425, @shinnyriver, @SeriousBug98                        |
+| K8s 전환 준비 및 코드 리팩토링                                       | 2025.06.21 - 2025.06.22     | @yubin425, @shinnyriver, @SeriousBug98                       |
 | K8s 아키텍처 설계                                                   | 2025.06.23                   | @yubin425, @shinnyriver, @SeriousBug98                           |
 | 설계 검토                                                           | 2025.06.24                   | @shinnyriver                        |
-| bastion host, cluster, nodegroup 모듈 작성                          | 2025.06.25 ~ 2025.06.27     | @SeriousBug98                       |
-| alb controller, helm, argocd, 보안그룹 설정                         | 2025.06.28 ~ 2025.06.30     | @yubin425                           |
-| cloud watch & fluent bit 로그 수집 및 모니터링 테스트               | 2025.07.01 ~ 2025.07.03     | @shinnyriver                        |
-| prometheus / grafana 적용 후 모니터링 테스트                        | 2025.07.04 ~ 2025.07.06     | @SeriousBug98                       |
-| K8s 부하 설계 점검                                                  | 2025.07.07 ~ 2025.07.08     |@yubin425, @shinnyriver, @SeriousBug98                       |
-| K8s 부하 테스트 준비                                                | 2025.07.08 ~ 2025.07.13     |@yubin425, @shinnyriver, @SeriousBug98               |
-| K8s 부하 테스트                                                     | 2025.07.14 ~ 2025.07.18     | @yubin425, @shinnyriver, @SeriousBug98                      |
-| 운영 안정화 및 최종 발표 준비                                       | 2025.07.19 ~ 2025.08.01     | @yubin425, @shinnyriver, @SeriousBug98                          |
+| bastion host, cluster, nodegroup 모듈 작성                          | 2025.06.25 - 2025.06.27     | @SeriousBug98                       |
+| alb controller, helm, argocd, 보안그룹 설정                         | 2025.06.28 - 2025.06.30     | @yubin425                           |
+| cloud watch & fluent bit 로그 수집 및 모니터링 테스트               | 2025.07.01 - 2025.07.03     | @shinnyriver                        |
+| prometheus / grafana 적용 후 모니터링 테스트                        | 2025.07.04 - 2025.07.06     | @SeriousBug98                       |
+| K8s 부하 설계 점검                                                  | 2025.07.07 - 2025.07.08     |@yubin425, @shinnyriver, @SeriousBug98                       |
+| K8s 부하 테스트 준비                                                | 2025.07.08 - 2025.07.13     |@yubin425, @shinnyriver, @SeriousBug98               |
+| K8s 부하 테스트                                                     | 2025.07.14 - 2025.07.18     | @yubin425, @shinnyriver, @SeriousBug98                      |
+| 운영 안정화 및 최종 발표 준비                                       | 2025.07.19 - 2025.08.01     | @yubin425, @shinnyriver, @SeriousBug98                          |
 
 
 ## 스프린트 백로그(프론트엔드)
