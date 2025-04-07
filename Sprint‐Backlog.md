@@ -11,7 +11,7 @@
 | 기능 기획 | 2025.04.05 - 2025.04.05 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425 , @shinnyriver, <br>@SeriousBug98 |
 | 기획 문서 작성 | 2025.04.06 - 2025.04.07 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425 , @shinnyriver, <br>@SeriousBug98 |
 | GCP 인스턴스에 AI 학습 모델 배포 | 2025.04.08 - 2025.04.09 | @yubin425 |
-| 기획 구체화 | 2025.04.08 - 2025.04.13 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425, @shinnyriver, <br>@SeriousBug98 |
+| 화면설계서 및 기능정의서 작성 | 2025.04.08 - 2025.04.13 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425, @shinnyriver, <br>@SeriousBug98 |
 | SFTP 방식 혹은 인스턴스에서 코드 빌드 방식으로 애플리케이션 배포 | 2025.04.09 - 2025.04.13 | @yubin425, @shinnyriver, <br>@SeriousBug98 |
 <br>
 
