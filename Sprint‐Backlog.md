@@ -8,7 +8,7 @@
 | 아이디어 선정 | 2025.03.31 - 2025.04.04 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425, @shinnyriver, <br>@SeriousBug98 |
 | VPC 설정 및 연결 테스트 | 2025.04.01 - 2025.04.03 | @SeriousBug98 |
 | EC2 생성 및 각 애플리케이션 별 의존성 설정 (JAR, Python 등) | 2025.04.04 - 2025.04.07 | @shinnyriver |
-| 기능 기획 | 2025.04.05 - 2025.04.05 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u |
+| 기능 기획 | 2025.04.05 - 2025.04.05 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425 , @shinnyriver, <br>@SeriousBug98 |
 | 기획 문서 작성 | 2025.04.06 - 2025.04.07 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425 , @shinnyriver, <br>@SeriousBug98 |
 | GCP 인스턴스에 AI 학습 모델 배포 | 2025.04.08 - 2025.04.09 | @yubin425 |
 | 기획 구체화 | 2025.04.08 - 2025.04.13 | @iHyunWoo, @tpgh02, <br>@suin420, @seoyeon-u, <br>@yubin425, @shinnyriver, <br>@SeriousBug98 |
