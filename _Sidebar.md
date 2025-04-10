@@ -2,7 +2,6 @@
 
 - [HOME](./Home)  
 - [VISION & ROADMAP](./Vision)
-- [Service planning](./Service-Planning)
 
 ---
 
@@ -17,6 +16,7 @@
 
 ## 🗓️ Planning & Process
 
+- [Service planning](./Service-Planning)
 - [Product Backlog](./Product‐Backlog)
 - [Sprint Plan](./Sprint‐Planning)
 - [Sprint Backlog](./Sprint‐Backlog)
