@@ -2,16 +2,25 @@
 
 | 이름 | 기간 | 담당 |
 |------|------|------|
-| AWS 공용 계정 생성 및 IAM 계정 생성 | 2025.03.31 - 2025.03.31 | nilla |
-| GCP 계정 생성 및 GPU 인스턴스 신청 | 2025.03.31 - 2025.03.31 | river |
-| 아이디어 선정 | 2025.03.31 - 2025.04.04 | kevin, arnold, <br>sandy, elia, <br>nilla, river, <br>denver |
-| VPC 설정 및 연결 테스트 | 2025.04.01 - 2025.04.03 | denver |
-| EC2 생성 및 각 애플리케이션 별 의존성 설정 (JAR, Python 등) | 2025.04.04 - 2025.04.07 | river |
-| 기능 기획 | 2025.04.05 - 2025.04.05 | kevin, arnold, <br>sandy, elia, <br>nilla, river, <br>denver |
-| 기획 문서 작성 | 2025.04.06 - 2025.04.07 | kevin, arnold, <br>sandy, elia, <br>nilla, river, <br>denver |
-| GCP 인스턴스에 AI 학습 모델 배포 | 2025.04.08 - 2025.04.09 | nilla |
-| 화면설계서 및 기능정의서 작성 | 2025.04.08 - 2025.04.13 | kevin, arnold, <br>sandy, elia, <br>nilla, river, <br>denver |
-| SFTP 방식 혹은 인스턴스에서 코드 빌드 방식으로 애플리케이션 배포 | 2025.04.09 - 2025.04.13 | nilla, river, <br>denver |
+| 아이디어 선정 | 2025.03.31 - 2025.04.02 | kevin, arnold, sandy, elia, nila, river, denver |
+| 자료조사 | 2025.04.03 - 2025.04.04 | sandy |
+| 문제정의 | 2025.04.03 - 2025.04.04 | sandy |
+| 아이디어 구체화 | 2025.04.03 - 2025.04.04 | kevin |
+| 경쟁사 분석 | 2025.04.03 - 2025.04.04 | elia |
+| 린캔버스 | 2025.04.03 - 2025.04.04 | denver |
+| 페르소나 | 2025.04.03 - 2025.04.04 | river |
+| 비즈니스 모델 | 2025.04.03 - 2025.04.04 | arnold |
+| IA | 2025.04.05 - 2025.04.06 | river |
+| 유저 저니맵 | 2025.04.05 - 2025.04.06 | denver |
+| 비전 | 2025.04.05 - 2025.04.06 | river |
+| 로드맵 | 2025.04.05 - 2025.04.06 | river |
+| 프로덕트 백로그 | 2025.04.05 - 2025.04.06 | kevin, nila |
+| 릴리즈 플래닝 | 2025.04.05 - 2025.04.06 | denver |
+| 스프린트 플래닝 | 2025.04.05 - 2025.04.06 | elia |
+| 스프린트 플래닝 포커카드 | 2025.04.05 - 2025.04.06 | kevin, arnold, sandy, elia, nila, river, denver |
+| 스프린트 백로그 | 2025.04.05 - 2025.04.06 | kevin, arnold, sandy, elia, nila, river, denver |
+| 화면설계서 및 기능정의서 작성 | 2025.04.07 - 2025.04.13 | kevin, arnold, sandy, elia, nila, river, denver |
+
 
 ## 스프린트 백로그(AI)
 
