@@ -1,14 +1,13 @@
 ## 🐱 CHOON ASSISTANT 
 
 - [HOME](./Home)  
-- [VISION](./Vision)
+- [VISION & ROADMAP](./Vision)
 - [Service planning](./Service-Planning)
 
 ---
 
 ## 📕 WIKI
 
-- []
 - [Frontend wiki](./Frontend-wiki)
 - [Backend wiki](./Backend-wiki)
 - [AI wiki](./AI-wiki)
