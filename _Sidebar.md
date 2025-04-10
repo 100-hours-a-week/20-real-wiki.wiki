@@ -2,7 +2,7 @@
 
 - [HOME](./Home)  
 - [VISION](./Vision)
-- [Service planning](./Service Planning)
+- [Service planning](./Service-Planning)
 
 ---
 
