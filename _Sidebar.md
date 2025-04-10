@@ -1,7 +1,7 @@
 ## 🐱 CHOON ASSISTANT 
 
 - [HOME](./Home)  
-- [VISION & ROADMAP](./Vision)
+- [VISION & ROADMAP](./Vision&Roadmap)
 
 ---
 
