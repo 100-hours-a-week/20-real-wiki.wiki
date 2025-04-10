@@ -19,7 +19,7 @@
 ## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
-| 04/28 ~ 04/29 | OAuth 소셜 로그인 구현 |
+| 04/28 ~ 04/29 | OAuth 소셜 로그인(Kakao) 구현 |
 | 04/30 ~ 05/01 | 챗봇 관련 기능 구현 |
 | 05/02 ~ 05/11 | 게시글 관련 기능 구현 |
 
@@ -33,26 +33,27 @@
 
 설정 항목 | 값 | 설명
 -- | -- | --
-charset | utf-8 | 
-end_of_line | lf | 
-indent_style | space | 
-insert_final_newline | true | 
-trim_trailing_whitespace | true | 
-max_line_length | 120 | 
+charset | utf-8 | 문자 인코딩
+end_of_line | lf | 줄바꿈 방식
+indent_style | space | 공백 사용
+indent_size | 4 | 4칸 들여쓰기
+insert_final_newline | true | 파일 끝 빈줄 삽입
+trim_trailing_whitespace | true | 줄 끝 공백 제거
+max_line_length | 120 | 최대 라인 길이
 
 ### 2. CheckStyle 설정
 > 예시 <br>
 
 항목 | 규칙
 -- | --
-클래스명 | 
-변수명 및 메서드명 | 
-상수명 | 
-패키지명 | 
-탭 사용 | 
-줄 바꿈 | 
-최대 라인 길이 | 
-제어문 블록 {} | 
+클래스명 | PascalCase
+변수명 및 메서드명 | camelCase
+상수명 | UPPER_SNAKE_CASE
+패키지명 | lowercase
+탭 사용 | 공백 4개
+줄 바꿈 | 제어문, 컨트롤러 파라미터, 메서드 별 줄바꿈
+최대 라인 길이 | 120
+제어문 블록 {} | 같은 줄 시작
 연산자 배치 | 
 import 순서 | 
 주석 스타일 | 
@@ -65,28 +66,23 @@ import 순서 |
 
 **제목 규칙**
 
-- 제목은 다음 대소문자 스타일 중 하나를 따라야 합니다:
-    - sentence-case
-    - start-case
-    - pascal-case
-    - upper-case
-    - lower-case
+- 제목은 lower-case로 작성합니다.
 - 제목 끝에 마침표(.)를 사용하지 않습니다.
 - 제목은 최소 5자 이상이어야 합니다.
 - 전체 헤더는 72자를 초과하지 않아야 합니다.
 
 타입 | 설명
 -- | --
-build | 
-chore | 
-content | 
-docs | 
-feat | 
-fix | 
-refactor | 
-style | 
-test | 
-deploy | 
+build | 빌드 시스템 또는 외부 종속성 관련 수정
+chore | 자잘한 작업, 코드 수정 외 기타 작업
+content | 컨텐츠(게시글, 데이터) 관련 수정
+docs | 문서(README, Wiki 등) 수정
+feat | 새로운 기능 추가
+fix | 버그 수정
+refactor | 코드 리팩토링 (기능 추가나 수정 없이 구조 개선)
+style | 코드 포맷팅, 세미콜론 추가 등 코드 변경이 없는 스타일 변경
+test | 테스트 코드 추가 또는 수정
+deploy | 배포 관련 설정 변경 및 배포 작업
 
 #### 커밋 메시지 형식
 <pre><code>type: 제목 (#이슈번호)
@@ -141,8 +137,8 @@ deploy |
 
 | 도구 | 역할 | 목적 |
 |------|-------------|-------------|
-| .editorconfig |  |  |
-| Checkstyle |  |  |
-| JaCoCo |  |  |
-| Java Test Fixtures |  |  |
-| SonarQube |  |  |
+| .editorconfig | 코드 스타일 일관성 유지 | 개발자 간 코드 스타일 통일 |
+| Checkstyle | 코드 규칙 점검 | 가독성 및 품질 유지 |
+| JaCoCo | 코드 커버리지 확인 | 테스트 품질 관리 |
+| Java Test Fixtures | 테스트 데이터 관리 | 테스트 환경데이터 관리 |
+| SonarQube | 정적 코드 분석 | 코드 품질 관리 및 버그 사전 방지 |
