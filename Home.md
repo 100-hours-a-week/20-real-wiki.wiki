@@ -36,6 +36,59 @@
 
 ## 🧑‍💻 팀원 소개
 
+## 👥 팀원 소개
+## 👥 팀원 소개
+
+<table>
+  <tr>
+    <th>nilla.lim<br>임유빈</th>
+    <th>denver.ko<br>고승우</th>
+    <th>river.park<br>박창수</th>
+    <th>sandy.lee<br>이수인</th>
+    <th>elia.ru<br>유서연</th>
+    <th>kevin.jung<br>정현우</th>
+    <th>arnold.kim<br>김세호</th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/yubin425.png" width="80"/></td>
+    <td><img src="https://github.com/SeriousBug98.png" width="80"/></td>
+    <td><img src="https://github.com/shinnyriver.png" width="80"/></td>
+    <td><img src="https://github.com/suin420.png" width="80"/></td>
+    <td><img src="https://github.com/seoyeon-u.png" width="80"/></td>
+    <td><img src="https://github.com/iHyunWoo.png" width="80"/></td>
+    <td><img src="https://github.com/tpgh02.png" width="80"/></td>
+  </tr>
+  <tr>
+    <td>클라우드</td>
+    <td>클라우드</td>
+    <td>클라우드</td>
+    <td>인공지능</td>
+    <td>인공지능</td>
+    <td>풀스택</td>
+    <td>풀스택</td>
+  </tr>
+  <tr>
+    <td><strong>👑 팀장</strong></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>프론트엔드 개발</td>
+    <td>백엔드 개발</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/yubin425">@yubin425</a></td>
+    <td><a href="https://github.com/SeriousBug98">@SeriousBug98</a></td>
+    <td><a href="https://github.com/shinnyriver">@shinnyriver</a></td>
+    <td><a href="https://github.com/suin420">@suin420</a></td>
+    <td><a href="https://github.com/seoyeon-u">@seoyeon-u</a></td>
+    <td><a href="https://github.com/iHyunWoo">@iHyunWoo</a></td>
+    <td><a href="https://github.com/tpgh02">@tpgh02</a></td>
+  </tr>
+</table>
+
+
+
 | 이름 | 역할 | 주요 업무 |
 |------|------|------------|
 | **nilla.lim** | 클라우드 | 👑 팀장 |
