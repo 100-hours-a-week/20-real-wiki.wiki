@@ -33,72 +33,83 @@
 | 컴포넌트명 | PascalCase |
 
 **Prettier**
+
 | 옵션 | 값 | 설명 |
 |-----|---|-----|
-| trailingComma |  |  |
-| tabWidth |  |  |
-| semi |  |  |
-| singleQuote |	 |  |
-| bracketSpacing |  |  |
-| jsxBracketSameLine |  |  |
-| printWidth |  |  |
+| trailingComma | all | 모든 곳에 쉼표 사용 |
+| tabWidth | 2 | 탭 너비 2칸 |
+| semi | true | 세미콜론 사용 |
+| singleQuote | true | 작은 따옴표 사용 |
+| bracketSpacing | true | 객체 중괄호에 띄어쓰기 허용 |
+| jsxBracketSameLine | false | JSX 닫는 괄호 줄바꿈 |
+| printWidth | 100 | 한 줄 최대 길이 100자 |
 
 **ESLint**
+
 | 항목 | 설정 내용 |
 |-----|--------|
-| 기본 설정 |  |
-| TypeScript 설정 |  |
-| 글로벌 환경 |  |
-| 무시 폴더 |  |
-| 플러그인 |  |
-| 커스텀 룰 |  |
+| 기본 설정 | eslint:recommended |
+| TypeScript 설정 | @typescript-eslint/eslint-plugin 사용 |
+| 글로벌 환경 | browser, es2021, jest |
+| 무시 폴더 | node_modules, dist, build |
+| 플러그인 | react, react-hooks, @typescript-eslint, prettier |
+| 커스텀 룰 | console.log 금지, unused-import 경고 등 |
+
+---
 
 ### 깃 브랜치 전략
+
 **기본 브랜치**
+
 | 브랜치 | 설명 |
 |------|-----|
-| main |  |
-| dev |  |
+| main | 실제 운영 브랜치 |
+| dev | 개발 병합용 브랜치 |
 
 **작업 브랜치 네이밍 규칙**
+
 | 브랜치 타입 | 네이밍 패턴 |
 |----------|----------|
-| 기능 추가 | feature/#이슈번호 |
-| 버그 수정 | bug/#이슈번호 |
-| 리팩토링 | refactor/#이슈번호 |
+| 기능 추가 | feature/기능명/#이슈번호 |
+| 버그 수정 | bug/버그명/#이슈번호 |
+| 리팩토링 | refactor/리팩토링명/#이슈번호 |
+
+---
 
 ### 커밋 메세지
+
 | 커밋 유형 | 설명 |
 | --- | --- |
-| feat |  |
-| fix |  |
-| docs |  |
-| style |  |
-| refactor |  |
-| test |  |
-| chore |  |
-| design |  |
-| comment |  |
-| rename |  |
-| remove |  |
-| BREAKING CHANGE |  |
-| HOTFIX |  |
+| feat | 새로운 기능 추가 |
+| fix | 버그 수정 |
+| docs | 문서 수정 (README 등) |
+| style | 코드 스타일 변경 (공백, 세미콜론 등) |
+| refactor | 리팩토링 (기능 변화 없음) |
+| test | 테스트 코드 작성 |
+| chore | 빌드 설정, 패키지 설정 등 변경 |
+| design | UI 스타일 수정 |
+| comment | 주석 추가 및 수정 |
+| rename | 파일/폴더 이름 변경 |
+| remove | 파일/코드 제거 |
+| BREAKING CHANGE | 기존 API나 기능을 깨뜨리는 변경 |
+| HOTFIX | 긴급 수정 사항 |
+
+---
 
 ### PR 컨벤션
-예시: Feature - 메인 페이지 UI 구현
+
+예시: `[Feat] - 메인 페이지 UI 구현`
+
 | 태그 | 의미 | 설명 |
 | --- | --- | --- |
-| 코드 구조 개선 | |  |
-| 성능 개선 | |  |
-| 코드/파일 제거 | |  |
-| 버그 수정 | |  |
-| 긴급 수정 | |  |
-| 기능 추가 | |  |
-| UI/스타일 수정 | |  |
-| 변경 사항 되돌리기 | |  |
-| 브랜치 병합 | |  |
-| 주석 추가/수정 | |  |
-| DB 관련 변경 | |  |
+| 기능 추가 | feat | 신규 기능 개발 |
+| 버그 수정 | fix | 기능 오류 수정 |
+| 코드 구조 개선 | refactor | 성능 개선, 구조 리팩토링 등 |
+| UI/스타일 수정 | design | CSS, UI 수정 등 |
+| 코드/파일 제거 | remove | 불필요한 코드 제거 |
+| 브랜치 병합 | merge | main/dev 병합 |
+| 주석 추가/수정 | comment | 코드 이해용 주석 변경 |
+| 변경 사항 되돌리기 | revert | 특정 변경 롤백 |
 
 <br />
 
