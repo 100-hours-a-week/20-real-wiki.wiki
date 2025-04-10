@@ -1,5 +1,4 @@
-## ▶️ 춘이네 비서실 
-### CHOON ASSISTANT 
+## 🐱 CHOON ASSISTANT 
 
 - [HOME](./Home)  
 - [VISION](./Vision)
