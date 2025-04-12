@@ -8,7 +8,7 @@
 ## 📕 WIKI
 
 - [Frontend wiki](./Frontend-wiki)
-- [Backend wiki](./Backend-wiki)
+- [Backend wiki](./Backend-Wiki)
 - [AI wiki](./AI-wiki)
 - [Cloud wiki](./Cloud-wiki)
 
