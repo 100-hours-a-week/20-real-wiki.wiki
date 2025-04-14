@@ -16,9 +16,9 @@
 
 ## 🗓️ Planning & Process
 
-- [Service planning](./Service-Planning)
+- [Service Planning](./Service-Planning)
 - [Product Backlog](./Product‐Backlog)
-- [Sprint Plan](./Sprint‐Planning)
+- [Sprint Planning](./Sprint‐Planning)
 - [Sprint Backlog](./Sprint‐Backlog)
 
 ---
