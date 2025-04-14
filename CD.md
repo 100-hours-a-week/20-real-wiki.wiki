@@ -1,6 +1,7 @@
 # 목차
 > - [🚀 CD 도입 보고서](#-CD-도입-보고서)
 > - [🚀 CD 개요 및 배포 전략](#-CD-개요-및-배포-전략)
+> - [🔧 CD 파이프라인 설계 및 흐름도](#-CD-파이프라인-설계-및-흐름도)
 
 # 🚀 CD 도입 보고서
 
@@ -24,7 +25,7 @@
 
 - CI: GitHub Actions 기반 자동 빌드 및 테스트 실행
 - CD: 빌드 산출물을 EC2 인스턴스에 자동 배포 (`deploy.sh`)
-- 트리거: `main` 브랜치 머지 또는 `v*` 태그 푸시
+- 트리거: `main` 브랜치 머지
 - 추가 요소: 배포 전 헬스 체크, 실패 시 자동 알림 또는 롤백 가능성 확보
 
 ---
@@ -96,3 +97,115 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 | 배포 전략        | Big-Bang                 |
 | 대상 환경        | EC2 (Spring Boot, Nginx, FastAPI) |
 
+---
+# 🔧 CD 파이프라인 설계 및 흐름도
+
+## 전체 흐름 요약
+
+GitHub Main Branch Merge <br>
+↓ <br>
+CI (Build, Test) <br>
+↓ <br>
+CD (SSH 접속 + 배포 스크립트 실행) <br>
+↓ <br>
+서비스 기동 + 헬스체크 <br>
+↓ <br>
+성공 → 트래픽 유지 / 실패 → 롤백 + 알림 <br>
+
+## 단계별 처리
+
+| 단계       | 설명                                       |
+|------------|--------------------------------------------|
+| 배포 전    | 기존 프로세스 종료, 빌드 백업              |
+| 배포 중    | 최신 서비스 실행 (백, 프론트, AI)         |
+| 검증 단계  | /healthcheck 호출로 상태 확인         |
+| 전환/복구  | 성공 시 유지 / 실패 시 자동 롤백           |
+
+# ⚙️ GitHub Actions 워크플로우 및 배포 스크립트
+
+## GitHub Actions - `cd.yml` 요약
+
+CI(CI.yml)의 빌드 및 테스트 Job이 **성공했을 경우에만** CD가 실행되도록 `needs: ci`로 연결합니다.
+
+```yaml
+name: CD Pipeline
+
+on:
+  workflow_run:
+    workflows: ["CI Pipeline"]
+    types:
+      - completed
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    name: Deploy to EC2
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: SSH Deploy Script 실행
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            bash ~/deploy/deploy.sh
+```
+## 인스턴스 내부 - `deploy.sh` 요약
+```bash
+#!/bin/bash
+
+echo "🛠 기존 프로세스 종료"   # 기존 실행중인 애플리케이션 프로세스 강제 종료
+pkill -f 'java -jar' || true
+pkill -f 'gunicorn' || true
+sudo systemctl stop nginx || true
+
+echo "📦 백업 수행"   # 업데이트 실패 시, 롤백을 위한 이전 버전 저장
+cp ~/app/app.jar ~/backup/app_rollback.jar
+cp -r /var/www/html ~/backup/frontend
+cp ~/app/ai/server.py ~/backup/server_rollback.py
+
+echo "🚀 신규 빌드 복사 및 실행"   #CI 과정에서 빌드된 파일 실행 폴더로 복사 후 실행
+cp ~/builds/app.jar ~/app/app.jar
+cp -r ~/builds/frontend/* /var/www/html/
+cp ~/builds/server.py ~/app/ai/
+
+nohup java -jar ~/app/app.jar > ~/logs/app.log 2>&1 &   # 애플리케이션 백그라운드 실행
+nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai.log 2>&1 &
+sudo systemctl start nginx
+
+echo "🔍 헬스체크 수행 중..."   #업데이트 성공 여부를 확인하기 위한 헬스체크 진행
+sleep 10
+HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/healthcheck)
+
+if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
+  echo "❌ 헬스체크 실패. 롤백 시작"
+
+  echo "🔁 백엔드 롤백"
+  pkill -f 'java -jar'
+  cp ~/backup/app_rollback.jar ~/app/app.jar
+  nohup java -jar ~/app/app.jar > ~/logs/app_rollback.log 2>&1 &
+
+  echo "🔁 프론트엔드 롤백"
+  rm -rf /var/www/html/*
+  cp -r ~/backup/frontend/* /var/www/html/
+
+  echo "🔁 FastAPI 롤백"
+  pkill -f 'gunicorn'
+  cp ~/backup/server_rollback.py ~/app/ai/server.py
+  nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai_rollback.log 2>&1 &
+
+  echo "📣 Slack 알림 전송"
+  curl -X POST -H 'Content-type: application/json' \
+    --data '{"text":"🚨 *배포 실패로 인해 롤백이 수행되었습니다.*"}' \
+    $SLACK_WEBHOOK_URL
+
+  exit 1
+fi
+
+echo "✅ 배포 및 헬스체크 성공"
+```
