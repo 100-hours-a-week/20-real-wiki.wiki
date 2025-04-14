@@ -72,9 +72,8 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 
 ## 📁 관련 문서
 
-- [`ci.yml`]
-- [`cd.yml`]
-- [`deploy.sh`]
+- [`cd.yml`](#github-actions---cdyml-요약)
+- [`deploy.sh`](#인스턴스-내부---deploysh-요약)
 
 ---
 
