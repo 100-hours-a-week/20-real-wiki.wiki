@@ -284,3 +284,5 @@ echo "✅ 배포 및 헬스체크 성공"
 | 최종 배포 완료 보고 | ☐ |  |  |
 
 # 3. 빅뱅 배포 아키텍처 다이어그램
+
+![BigBang drawio](https://github.com/user-attachments/assets/a6776194-d53f-48ec-832e-7a2dcb9a09fd)
