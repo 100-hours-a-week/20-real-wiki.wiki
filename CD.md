@@ -199,11 +199,6 @@ if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
   cp ~/backup/server_rollback.py ~/app/ai/server.py
   nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai_rollback.log 2>&1 &
 
-  echo "📣 Slack 알림 전송"
-  curl -X POST -H 'Content-type: application/json' \
-    --data '{"text":"🚨 *배포 실패로 인해 롤백이 수행되었습니다.*"}' \
-    $SLACK_WEBHOOK_URL
-
   exit 1
 fi
 
