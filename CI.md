@@ -128,7 +128,7 @@ markdown
     
 - **PR 병합 차단**
     
-    → branch protection rule을 통해 테스트 실패 시 `main` 병합 차단
+    → branch protection rule을 통해 테스트 실패 시 병합 차단
     
 
 ---
