@@ -119,9 +119,9 @@
 
 | 역할 | 사용 클라우드 | 세부 설명 |
 | --- | --- | --- |
-| AI 모델 서빙 (Fast API 등) | GCP | 고성능 연산(GPU 등)을 요하는 AI 모델 실행을 위해 GCP 인스턴스 사용 |
+| AI 모델 서빙 (FastAPI) | GCP | 고성능 연산(GPU 등)을 요하는 AI 모델 실행을 위해 GCP 인스턴스 사용 |
 | 프론트엔드 (React) | AWS | EC2 기반 Nginx로 정적 파일 서빙, 비용 및 접근성 고려 |
-| 백엔드 (Spring Boot) | AWS | EC2에서 jar 실행 |
+| 백엔드 (SpringBoot) | AWS | EC2에서 jar 실행 |
 | 데이터베이스 (MySQL) | AWS | EC2에서 MySQL 설치 및 관리 |
 
 # 2. 빅뱅 배포 프로세스 설계
@@ -140,7 +140,7 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | --- | --- |
 | 배포 방식 | 스크립트 기반 빅뱅 수작업 배포 |
 | 배포 환경 | GCP (GPU 모델), AWS (EC2 - FE/BE/DB) |
-| 배포 대상 | 프론트엔드 (React), 백엔드 (Spring Boot), DB (MySQL), AI 모델 |
+| 배포 대상 | 프론트엔드 (React), 백엔드 (SpringBoot), DB (MySQL), AI 모델 (FastAPI)|
 | 업로드 방식 | FTP (로컬 → EC2) |
 | 실행 방식 | EC2 내 단일 스크립트 실행 (`deploy.sh`) |
 | 다운타임 | `jar` 교체 및 프로세스 재시작 시점 발생 (약 10~30초) |
