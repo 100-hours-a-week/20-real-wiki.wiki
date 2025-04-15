@@ -1,0 +1,318 @@
+## **CI 파이프라인 다이어그램**
+
+![aws](https://github.com/user-attachments/assets/89594cec-3233-4b9a-afbd-ad06a7ceaf64)
+
+![gitflow](https://github.com/user-attachments/assets/05608465-8c86-428e-b6c4-80b3308598db)
+
+
+---
+
+## **CI 설계 문서**
+
+### **CI 도입 배경**
+
+초기에는 코드를 병합한 뒤 직접 로컬에서 빌드 및 테스트를 진행하고, 직접 SFTP로 파일을 전송 후 EC2에 접속하여 쉘 스크립트의 실행을 통해 운영에 반영하는 **Big Bang 수동 배포** 방식을 사용했습니다. 하지만 다음과 같은 문제들로 CI 도입의 필요성을 느꼈습니다. 
+
+(1) **휴먼 에러:** 
+
+- 수동 배포 과정에서는 **스크립트 누락, 테스트 미수행, 실서버에 잘못된 파일 업로드** 등 다양한 형태의 실수가 발생할 수 있으며,이는 운영 장애나 롤백 작업으로 이어질 위험이 높습니다.  ci 도입시 **테스트 실패 시 병합 차단**, **빌드 오류 발생 시 자동 중단** 등의 통제가 가능하기 때문에 대부분의 사고 가능성을 줄일 수 있습니다.
+- “춘이네 비서실” 서비스에는 공지 기반 챗봇이 존재하며, 새로운 공지의 업로드 후 챗봇의 버전 업데이트가 필요합니다. 따라서 잦은 수정이 필요하므로 자동적으로 테스트 실행 후 배포 가능한 CI 도입이 필요합니다.
+
+(2) **속도**
+
+- 수동 빌드는 작업자가 직접 실행하고 결과를 기다려야 하며, 평균적으로 **1회 빌드 및 테스트 완료까지 약  - 분 소요되었습니다.**
+- 반면, GitHub Actions 기반의 자동 CI 환경에서는 **평균 분 내외로 전체 테스트 및 빌드 완료**, 빠르게 피드백이 제공되어 **개발-리뷰-반영 사이클이 약 % 이상 단축**되었습니다.
+
+(3) 반복 작업 자동화
+
+- 수동으로 빌드/테스트/결과 공유/업로드를 반복하던 프로세스를 CI가 자동화함으로써, **반복 작업에 들던 수작업 소요를 제거**하고 **PR만 생성하면 바로 품질 검증이 가능한 구조**로 전환할 수 있습니다.
+- 특히 풀스택,AI 담당 팀원이 개발 완료 후 클라우드 팀원에게 따로 보고 및 대기를 하지 않더라도 **CI 서버가 항상 대기하고 동일한 절차를 수행**함으로써 **작업 공백이 없는 프로세스 유지가 가능합니다.**
+
+(4) 안전성, 효율성: 
+
+- 기존에는 SFTP/SSH를 통해 EC2에 직접 접속해야 했기 때문에, **SSH 키 유출, 접근 권한 분쟁, 실서버 환경 오염** 등의 보안 이슈가 잠재했습니다.
+- CI 도입 이후에는 **코드 기반의 검증 + 자동 실행** 구조로 바뀌며, **운영 서버에 대한 직접 접속이 제거되고, 실행 환경도 완전히 격리**되었습니다. 이는 **보안 리스크를 현저히 줄이고, 서비스 안정성 확보에 기여합니다.**
+
+(5) 협업 향상
+
+- **모든 실행 내역이 CI 도구의 로그로 기록**되고, 테스트 결과와 품질 상태가 **PR 화면에서 시각적으로 공유**되므로 모두가 **동일한 기준으로 품질을 확인**할 수 있습니다.
+- 이로 인해 병합 시점의 품질 신뢰도가 상승하고, 커밋 하나만으로도 **일관된 테스트와 빌드 결과를 항상 확보**할 수 있게 됩니다.
+
+**CI 도입은** 실수를 사전에 차단하고, 테스트 및 빌드를 **항상 동일한 조건에서 일관되게 수행함으로써** 코드 품질, 통합 속도, 협업 체계를 **전반적으로 향상시키는 핵심 인프라입니다.** 결과적으로 **코드 반영에서 운영 반영까지 걸리는 시간이 평균 % 단축** 되었고, 운영 리스크를 거의 제거하며 **누구나 안전하게 변경을 반영할 수 있는 체계** 를 구축할 수 있습니다. 
+
+### 선택 도구 : Github Actions
+
+선택한 이유는 다음과 같습니다.
+
+(1) 비용:  
+
+- Travis CI, CircleCi 등 부분 무료로 운영되며 기능이 제한적인 ci 도구가 많음.
+- GitHub Actions의 경우 public repo는 무료 사용 가능. private repo를 사용한다고 가정해도, 기본 러너 성능(2-core, 7GB RAM)은 현재 워크로드에 무리 없이 사용 가능. 500mb / 2000분(월) 무료 사용량 기준으로, 5분 정도의 ci 속도를 가정하였을때  하루에 10회씩 커밋 테스트를 실행해도 여유로움. main merge시에만 ci 가능하도록 설정하는 것을 감안할 때, 초기 프로젝트 진행 중 크레딧이 모자라지 않을 것으로 추산함.
+
+(2) Github 사용: 
+
+- 프로젝트를 github로 관리할 것이므로, 공식적으로 내장된 기능인actions를 사용해 관리에 용이하게 하고자 함. 한 플랫폼에서 관리 가능. 또한 github와 연동이 어려운 ci 도구는 배제. 외부 계정 연동과 퍼미션 이슈 등 또한 존재하지 않음.
+
+(3) 관리 문제: 
+
+- Jenkins는 무료지만 Jenkins용 EC2 서버를 띄우거나 로컬에서 자체적으로 돌리는 등 설치가 필요함
+
+(4) 문서 및 오픈소스: 
+
+- github actions는 젠킨스보다는 사용 빈도가 낮지만, 인지도가 높고 관련 레퍼런스가 많은 편에 속함.
+
+(5) 보안 관리: 
+
+- github action secrets를 통해 github 내에서 토큰 등 관리 가능.
+
+다른 ci 도구를 선택하지 않은 이유는 다음과 같습니다. 
+
+### 파이프라인 단계별 수행 작업, 사용 기술, 입력/출력
+
+| 레포 | 브랜치 | Lint | Unit Test | Integration | Build | Artifact |
+| --- | --- | --- | --- | --- | --- | --- |
+| FE | feature | ✅ | ✅ | ❌ | ❌ | ❌ |
+| FE | develop | ✅ | ✅ | ✅ | ❌ | ❌ |
+| FE | main | ✅ | ✅ | ✅ | ✅ | ✅ (`build/`) |
+| BE | feature | ✅ | ✅ | ❌ | ❌ | ❌ |
+| BE | develop | ✅ | ✅ | ✅ | ❌ | ❌ |
+| BE | main | ✅ | ✅ | ✅ | ✅ | ✅ (`.jar`) |
+| AI | feature | ✅ | ✅ | ❌ | ❌ | ❌ |
+| AI | develop | ✅ | ✅ | ✅ | ❌ | ❌ |
+| AI | main | ✅ | ✅ | ✅ | ❌ *(생략)* | ✅ (전체 소스) |
+1. `feature/*` 브랜치에서는 **Prettier + 유닛 테스트만 수행**하여 빠른 피드백 제공
+2. `develop` 브랜치에서는 **통합 테스트까지 포함**하여 시나리오 검증
+3. `main` 브랜치에서는 **빌드와 아티팩트 저장까지 포함**한 최종 배포 대상 검증 완료
+
+| 레포 | Lint 도구 | Unit Test 도구 | Integration Test 도구 |
+| --- | --- | --- | --- |
+| FE | Prettier | Jest | Jest (컴포넌트 통합) or Cypress |
+| BE | Prettier | JUnit 5 | JUnit + Spring 통합 환경 |
+| AI | flake8 | pytest | pytest + requests (FastAPI 연동) |
+
+### CI 결과 활용 방안
+
+- **빌드 배지 표시**
+    
+    → README.md에 현재 빌드 상태 뱃지 삽입:
+    
+
+```markdown
+markdown
+복사편집
+![CI Status](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
+
+```
+
+- **Discord 알림 연동**
+    
+    → 실패 시 웹훅으로 알림 보내도록 설정
+    
+- **PR 병합 차단**
+    
+    → branch protection rule을 통해 테스트 실패 시 `main` 병합 차단
+    
+
+---
+
+## **설정 및 스크립트 명세**
+
+1. fe repo
+
+```jsx
+# .github/workflows/ci.yml
+name: Frontend CI Pipeline
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (Prettier)
+        run: npm run format:check
+
+      - name: Unit Test (Jest)
+        run: npm run test:unit
+
+      - name: Integration Test (Jest or Cypress)
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        run: npm run test:integration
+
+      - name: Build (main only)
+        if: github.ref == 'refs/heads/main'
+        run: npm run build
+
+      - name: Upload Artifact (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v3
+        with:
+          name: frontend-build
+          path: build/
+          
+      - name: Discord Notify
+  if: always()  # 성공/실패와 관계없이 실행됨
+  env:
+    DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+  run: |
+    STATUS=${{ job.status }}
+    curl -H "Content-Type: application/json" \
+         -X POST \
+         -d "{\"content\": \"🔔 CI 결과: **${STATUS}**\n📦 Repo: \`${{ github.repository }}\`\n🔁 Branch: \`${{ github.ref_name }}\`\"}" \
+         $DISCORD_WEBHOOK
+```
+
+1. be repo
+
+```jsx
+name: Backend CI Pipeline
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Lint (Prettier)
+        run: prettier --check "src/**/*.java"
+
+      - name: Unit Test (JUnit)
+        run: ./gradlew test
+
+      - name: Integration Test (Spring)
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        run: ./gradlew integrationTest
+
+      - name: Build (main only)
+        if: github.ref == 'refs/heads/main'
+        run: ./gradlew build
+
+      - name: Upload JAR (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v3
+        with:
+          name: backend-jar
+          path: build/libs/*.jar
+             
+       - name: Discord Notify
+  if: always()  # 성공/실패와 관계없이 실행 됨
+  env:
+    DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+  run: |
+    STATUS=${{ job.status }}
+    curl -H "Content-Type: application/json" \
+         -X POST \
+         -d "{\"content\": \"🔔 CI 결과: **${STATUS}**\n📦 Repo: \`${{ github.repository }}\`\n🔁 Branch: \`${{ github.ref_name }}\`\"}" \
+         $DISCORD_WEBHOOK        
+```
+
+1. ai repo
+
+```jsx
+name: AI Server CI Pipeline
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  ai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.10
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8 pytest requests
+
+      - name: Lint (flake8)
+        run: flake8 app
+
+      - name: Unit Test (pytest)
+        run: pytest tests/unit
+
+      - name: Integration Test (FastAPI requests)
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        run: pytest tests/integration
+
+      - name: Upload Source (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v3
+        with:
+          name: ai-source
+          path: .
+          
+      - name: Discord Notify
+  if: always()  # 성공/실패와 관계없이 실행됨
+  env:
+    DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+  run: |
+    STATUS=${{ job.status }}
+    curl -H "Content-Type: application/json" \
+         -X POST \
+         -d "{\"content\": \"🔔 CI 결과: **${STATUS}**\n📦 Repo: \`${{ github.repository }}\`\n🔁 Branch: \`${{ github.ref_name }}\`\"}" \
+         $DISCORD_WEBHOOK
+```
+
+ 
+
+### CI 파이프라인 단계 요약표
+
+| 레포 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+| --- | --- | --- | --- | --- |
+| FE (React) | Lint | Prettier로 코드 스타일 검사 | 오류 발생 시 실패 | - |
+| FE | Unit Test | Jest로 단위 테스트 수행 | 테스트 실패 시 실패 | `coverage/
+HTML 형식의 커버리지 리포트` |
+| FE | Integration Test | Jest로 통합 시나리오 검증 | 시나리오 실패 시 실패 | - |
+| FE | Build | npm run build 사용한 정적 리소스 번들링 (`build/`) | 빌드 실패 시 중단 | `build/` |
+| FE | Artifact 저장 | `build/` 저장 (배포/테스트용) | 이전 단계 성공 시 저장 | GitHub Artifacts: `frontend-build` |
+
+| 레포 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+| --- | --- | --- | --- | --- |
+| BE (Spring) | Lint | Prettier or Checkstyle로 자바 스타일 검사 | 규칙 위반 시 실패 | - |
+| BE | Unit Test | JUnit5 + Mockito 기반 단위 테스트 | 테스트 실패 시 실패 | build/test-results/ |
+| BE | Integration Test | Spring 환경 통합 테스트 (DB/API 포함) | 요청 실패 시 실패 | - |
+| BE | Build | Gradle로 .jar 파일 빌드 | 컴파일/의존성 오류 시 실패 | build/libs/*.jar |
+| BE | Artifact 저장 | .jar 파일 저장 | 성공 시 저장 | GitHub Artifacts: backend-jar |
+
+| 레포 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+| --- | --- | --- | --- | --- |
+| AI (FastAPI) | Lint | flake8  | 스타일 위반 시 실패 | - |
+| AI | Unit Test | pytest로 기능 단위 테스트 | 실패 시 중단 | - |
+| AI | Integration Test | FastAPI 서버에 HTTP 요청 테스트 (requests) | 실패 시 중단 | - |
+| AI | Artifact 저장 | 전체 소스 압축 저장 | 성공 시 저장 | GitHub Artifacts: ai-source |
+
+---
+
+## 추가 자료(선택)
+
+CI 도입 전후의 변화를 나타내는 **지표나 사례**를 제시할 수 있습니다. (예: CI 전에는 배포 전 테스트에 평균 2시간 소요 -> CI 후 15분으로 단축된 **그래프**, 또는 과거에 놓쳤던 버그를 CI로 사전에 잡아낸 사례 요약) 이러한 자료는 CI 파이프라인 구축의 가치를 팀과 이해관계자에게 납득시키는 데 도움이 됩니다.
