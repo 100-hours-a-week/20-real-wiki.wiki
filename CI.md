@@ -174,7 +174,7 @@ jobs:
          $DISCORD_WEBHOOK
 ```
 
-1. be repo
+2. be repo
 
 ```jsx
 name: Backend CI Pipeline
@@ -228,7 +228,7 @@ jobs:
          $DISCORD_WEBHOOK        
 ```
 
-1. ai repo
+3. ai repo
 
 ```jsx
 name: AI Server CI Pipeline
