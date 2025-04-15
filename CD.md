@@ -125,7 +125,7 @@ CD (SSH 접속 + 배포 스크립트 실행) <br>
 
 ## GitHub Actions - `cd.yml` 요약
 
-CI(CI.yml)의 빌드 및 테스트 Job이 **성공했을 경우에만** CD가 실행되도록 `needs: ci`로 연결합니다.
+CI(CI.yml)의 빌드 및 테스트 Job이 **성공했을 경우에만** CD가 실행되도록 workflow를 설정합니다.
 
 ```yaml
 name: CD Pipeline
