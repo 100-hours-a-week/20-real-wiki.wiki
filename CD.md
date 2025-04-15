@@ -11,6 +11,9 @@
 본 문서는 기존 수동 FTP 배포 방식의 한계를 분석하고, GitHub Actions 기반의 CD 파이프라인을 도입함으로써 얻은 개선 효과를 설명합니다.
 
 ---
+## 다이어그램
+![CD_workflow_1](https://github.com/user-attachments/assets/6f4d73cc-0257-4e54-b517-75705c9ff903)
+
 
 ## 🧨 기존 방식의 문제점 (수동 FTP 배포)
 
