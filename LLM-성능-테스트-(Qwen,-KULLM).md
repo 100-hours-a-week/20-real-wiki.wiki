@@ -55,8 +55,8 @@
 
 
 ----
-### 💡 2. GPU 메모리 사용량 비교 (단위: MB)
-![image](https://github.com/user-attachments/assets/e926e68d-d426-4f14-8334-0c005fd90ebc)
+### 💡 2. GPU 메모리 사용량 비교 (단위: GB)
+![image](https://github.com/user-attachments/assets/766ad9ef-dfb9-4149-96a6-2305e41496db)
 
 
 질문 번호 | 질문 요약 | KULLM (GB) | Qwen (GB)
