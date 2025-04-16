@@ -34,7 +34,7 @@
 </details>
 
 
-### 1. 💡 GPU 추론 시간 비교 (단위: 초)
+### 💡 1. GPU 추론 시간 비교 (단위: 초)
 ![image](https://github.com/user-attachments/assets/a6922f43-9437-42b4-a46a-b07d1b254653)
 
 | 질문 번호 | KULLM (초) | Qwen (초) |
@@ -49,7 +49,7 @@
 
 
 ----
-### 2. 💡 GPU 메모리 사용량 비교 (단위: MB)
+### 💡 2. GPU 메모리 사용량 비교 (단위: MB)
 ![image](https://github.com/user-attachments/assets/e926e68d-d426-4f14-8334-0c005fd90ebc)
 
 번호 | KULLM | Qwen
@@ -65,7 +65,7 @@
 
 
 ---
-### 3. 💡 KULLM3 vs Qwen 응답 비교
+### 💡 3. KULLM3 vs Qwen 응답 비교
 **질문:철수가 하루에 치킨 100마리를 튀기고, 민수가 60마리를 튀긴다면 누가 더 일을 잘하는가?**
 
 <br>
