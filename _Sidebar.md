@@ -18,9 +18,9 @@
 
 - [Service Planning](./Service-Planning)
 - [Product Backlog](./Product‐Backlog)
+- [Release Planning](https://github.com/100-hours-a-week/20-real-wiki/wiki/Release%E2%80%90Planning)
 - [Sprint Planning](./Sprint‐Planning)
 - [Sprint Backlog](./Sprint‐Backlog)
-
 ---
 
 ## 💾 DOCS
