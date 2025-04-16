@@ -14,7 +14,7 @@
 <br>
 
 ## 🚀 03. API 설계 
-- [API 설계 - 구글 시트](https://docs.google.com/spreadsheets/d/1rnoAV_rxmMhZovyEA49WCW62nsklfFJXjG45f3iZRzw/edit?usp=sharing)
+- [모델 API 설계](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 <br>
 
 ## 📎 참고 링크
