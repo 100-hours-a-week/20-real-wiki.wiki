@@ -1,7 +1,7 @@
 ## 📊 KULLM3 vs Qwen2.5-14B-Instruct 성능 비교 분석
 <br>
 
-### 📝 질문 목록 [한국말 할 줄 알아?―우리말 잘하는 LLM](https://wikidocs.net/226033)
+### 📝 질문 목록: [한국말 할 줄 알아?―우리말 잘하는 LLM](https://wikidocs.net/226033)
 <details> <summary>1. 한국말 할 줄 알아?</summary><br>
 💯 평가 능력:
 한국어로 대화가 가능한지 확인하기 위한 기본 질의입니다.
