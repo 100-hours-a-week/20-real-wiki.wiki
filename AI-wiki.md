@@ -13,6 +13,7 @@
 - LLM (Qwen vs KULLM)
     - [AI 모델 개요](https://github.com/100-hours-a-week/20-real-wiki/wiki/AI-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94-(Qwen,-KULLM))
     - [추론 성능](https://github.com/100-hours-a-week/20-real-wiki/wiki/LLM-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-(Qwen,-KULLM))
+    - [모델 추론 성능 최적화](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 <br>
 
 ## 🚀 03. API 설계 
