@@ -1,4 +1,4 @@
-## Qwen2.5-14B-Instruct
+# Qwen2.5-14B-Instruct
 
 [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct)  
 <br>
@@ -30,7 +30,7 @@
 
 <br>
 
-## KULLM3
+# KULLM3
 [Hugging Face](https://huggingface.co/nlpai-lab/KULLM3)  
 <br>
 [GitHub](https://github.com/nlpai-lab/KULLM)
