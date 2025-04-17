@@ -110,14 +110,7 @@ v15
 - 팀원이 문서화된 컴포넌트를 시각적으로 확인하여 피드백 가능
 - Chromatic을 사용해 정적 배포와 UI 변경 리뷰를 자동화함
 
-## 8. react-router-dom
-
-### 선택 이유
-
-- 클라이언트 사이드 라우팅 구현을 위한 라이브러리
-- 동적 라우팅, 중첩 라우팅 등 다양한 라우팅 시나리오에 대응 가능
-
-## 9. ESLint & Prettier
+## 8. ESLint & Prettier
 
 ### 선택 이유
 
@@ -127,14 +120,14 @@ v15
 - Prettier
     - 코드 자동 정렬 및 포맷팅 도구, ESLint와 함께 사용 시 코드 스타일을 자동으로 유지
 
-## 10. RTL & Jest
+## 9. RTL & Jest
 
 ### 선택 이유
 
 - Jest로 로직에 대한 Unit Test를 수행
 - React Testing Library+Jest로 DOM에 접근하여 UI Test를 수행
 
-## 11. react-kakao-login
+## 10. react-kakao-login
 
 ### 선택 이유
 
