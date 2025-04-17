@@ -16,7 +16,8 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 이 문서에서는 CI 파이프라인의 도입 배경, 도구 선택 이유, 단계별 구성, 주요 설정, 실행 흐름 등을 자세히 설명한다.
 
 ## 📊 2. CI 파이프라인 다이어그램
-![aws](https://github.com/user-attachments/assets/89594cec-3233-4b9a-afbd-ad06a7ceaf64)  
+
+![aws drawio](https://github.com/user-attachments/assets/92038ef3-0d31-4462-ba6c-7722c247e5d8)
 ![gitflow](https://github.com/user-attachments/assets/05608465-8c86-428e-b6c4-80b3308598db)
 
 ---
