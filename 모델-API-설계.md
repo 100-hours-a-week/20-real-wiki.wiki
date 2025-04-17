@@ -1,1 +1,1 @@
-> - [API 설계 - 구글 시트](https://docs.google.com/spreadsheets/d/1rnoAV_rxmMhZovyEA49WCW62nsklfFJXjG45f3iZRzw/edit?usp=sharing)
+> - [API 명세서 - 구글 시트](https://docs.google.com/spreadsheets/d/1rnoAV_rxmMhZovyEA49WCW62nsklfFJXjG45f3iZRzw/edit?usp=sharing)
