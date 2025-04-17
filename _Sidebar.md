@@ -7,9 +7,9 @@
 
 ## 📕 WIKI
 
+- [AI wiki](./AI-wiki)
 - [Frontend wiki](./Frontend-wiki)
 - [Backend wiki](./Backend-Wiki)
-- [AI wiki](./AI-wiki)
 - [Cloud wiki](./Cloud-wiki)
 
 ---
