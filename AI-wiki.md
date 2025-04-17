@@ -1,25 +1,36 @@
 # 🌩️ AI Wiki
 이 위키는 프로젝트의 AI 모델 및 API 설계 관련 전반적인 내용을 문서화한 공간입니다. 각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
-<br>
+
+[AI Repository](https://github.com/100-hours-a-week/20-real-ai)
+<br><br>
 
 ---
 
 ## 📐 01. 주요 기능
-- 공지사항 기반 챗봇
+- 메인 챗봇 응답 시스템
 - 뉴스 헤드라인 생성
+- 위키문서 기반 뉴스 생성
+- 공지사항 및 뉴스 요약
+- 위키문서 기반 퀴즈 생성
 <br>
 
-## 🧪 02. 모델 검토
-- [모델 추론 성능 최적화](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
-> - [AI 모델 개요](https://github.com/100-hours-a-week/20-real-wiki/wiki/AI-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%9A%94-(Qwen,-KULLM))
-> - [추론 성능](https://github.com/100-hours-a-week/20-real-wiki/wiki/LLM-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-(Qwen,-KULLM))
+## 🗓️ 02. 개발 일정
+
+| 스프린트 | 기간               | 주요 작업 |
+|----------|--------------------|------------|
+| Sprint 1 | 3/31 ~ 4/10 (9일)  | - 아이디어 구상<br>- 자료조사 및 문제 정의 기반 기획서 작성<br>- 화면설계서 및 기능 정의서 작성 |
+| Sprint 2 | 4/14 ~ 4/25 (9일)  | - AI 모델 검토 <br>- 기술 검토 (벡터DB, 노션 및 디스코드 연동 등)<br>- API 설계<br>- 아키텍처 초안 설계 |
+| Sprint 3 | 4/28 ~ 5/9 (7일)   | - 개발 환경 및 프로젝트 세팅<br>- 모델 테스트 및 1차 배포<br>- 서비스 메인 챗봇 개발 |
+| Sprint 4 | 5/12 ~ 5/23 (9일)  | - 사용자 피드백 기반 기능 보완 및 유지보수 |
+| Sprint 5 | 5/26 ~ 6/13 (13일) | - 뉴스 요약 기능 구현 |
+| Sprint 6 | 6/16 ~ 6/20 (4일)  | - 사용자 피드백 기반 기능 보완 및 유지보수 |
+| Sprint 7 | 6/23 ~ 7/4 (9일)   | - 위키 기반 퀴즈 기능 구현 |
+| Sprint 8 | 7/7 ~ 7/18 (9일)   | - 사용자 피드백 기반 기능 보완 및 유지보수<br>- 부하 테스트 |
+| Sprint 9 | 7/21 ~ 8/1 (7일)   | - 유저 피드백 기반 서비스 개선 및 고도화 |
 <br>
 
-## 🚀 03. API 설계 
+## ⚙️ 03. 모델 서빙 및 최적화 설계
 - [모델 API 설계](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
-> - [API 설계 - 구글 시트](https://docs.google.com/spreadsheets/d/1rnoAV_rxmMhZovyEA49WCW62nsklfFJXjG45f3iZRzw/edit?usp=sharing)
+- [모델 추론 성능 최적화](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
+- [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
 <br>
-
-## 📎 참고 링크
-- [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115)
-- [KULLM](https://www.koreascience.kr/article/CFKO202306643316183.page)
