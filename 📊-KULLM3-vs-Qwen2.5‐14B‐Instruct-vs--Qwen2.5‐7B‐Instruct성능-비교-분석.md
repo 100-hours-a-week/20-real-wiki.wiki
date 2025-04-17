@@ -1,5 +1,3 @@
-## 📊 KULLM3 vs Qwen2.5-14B-Instruct 성능 비교 분석
-<br>
 
 ### 📝 질문 목록: [한국말 할 줄 알아?―우리말 잘하는 LLM](https://wikidocs.net/226033)
 <br>
