@@ -311,7 +311,8 @@ jobs:
 
 ## 4.2 CI 파이프라인 단계 요약표
 
-| 레포 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+### (1) fe repo
+| 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
 | --- | --- | --- | --- | --- |
 | FE (React) | Lint | Prettier로 코드 스타일 검사 | 오류 발생 시 실패 | - |
 | FE | Unit Test | Jest로 단위 테스트 수행 | 테스트 실패 시 실패 | `coverage/
@@ -320,7 +321,8 @@ HTML 형식의 커버리지 리포트` |
 | FE | Build | npm run build 사용한 정적 리소스 번들링 (`build/`) | 빌드 실패 시 중단 | `build/` |
 | FE | Artifact 저장 | `build/` 저장 (배포/테스트용) | 이전 단계 성공 시 저장 | GitHub Artifacts: `frontend-build` |
 
-| 레포 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+### (2) be repo
+| 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
 | --- | --- | --- | --- | --- |
 | BE (Spring) | Lint | Prettier or Checkstyle로 자바 스타일 검사 | 규칙 위반 시 실패 | - |
 | BE | Unit Test | JUnit5 + Mockito 기반 단위 테스트 | 테스트 실패 시 실패 | build/test-results/ |
@@ -328,7 +330,8 @@ HTML 형식의 커버리지 리포트` |
 | BE | Build | Gradle로 .jar 파일 빌드 | 컴파일/의존성 오류 시 실패 | build/libs/*.jar |
 | BE | Artifact 저장 | .jar 파일 저장 | 성공 시 저장 | GitHub Artifacts: backend-jar |
 
-| 레포 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+### (3) ai repo
+| 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
 | --- | --- | --- | --- | --- |
 | AI (FastAPI) | Lint | flake8  | 스타일 위반 시 실패 | - |
 | AI | Unit Test | pytest로 기능 단위 테스트 | 실패 시 중단 | - |
