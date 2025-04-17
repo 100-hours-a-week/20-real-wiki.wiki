@@ -141,7 +141,7 @@ markdown
 # 🛠️ 4. 설정 및 스크립트 명세
 
 ## 4.1 스크립트 명세
-###(1) fe repo
+### (1) fe repo
 
 ```jsx
 # .github/workflows/ci.yml
@@ -198,7 +198,7 @@ jobs:
          $DISCORD_WEBHOOK
 ```
 
-###(2) be repo
+### (2) be repo
 
 ```jsx
 name: Backend CI Pipeline
@@ -252,7 +252,7 @@ jobs:
          $DISCORD_WEBHOOK        
 ```
 
-###(3) ai repo
+### (3) ai repo
 
 ```jsx
 name: AI Server CI Pipeline
