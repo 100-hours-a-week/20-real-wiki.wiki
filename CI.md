@@ -17,7 +17,7 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 
 ## 📊 2. CI 파이프라인 다이어그램
 
-![aws drawio](https://github.com/user-attachments/assets/92038ef3-0d31-4462-ba6c-7722c247e5d8)
+![aws](https://github.com/user-attachments/assets/4cc2277e-a4b9-44e7-a166-a377ee8975a6)
 ![gitflow](https://github.com/user-attachments/assets/05608465-8c86-428e-b6c4-80b3308598db)
 
 ---
