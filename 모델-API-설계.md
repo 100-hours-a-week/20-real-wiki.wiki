@@ -1,7 +1,7 @@
 > - [API 명세서 - 구글 시트](https://docs.google.com/spreadsheets/d/1rnoAV_rxmMhZovyEA49WCW62nsklfFJXjG45f3iZRzw/edit?usp=sharing)
 <br>
 
-## 📘 API 설계 문서를 읽기 전에 **아래 사항을 확인**해 주세요:
+## 📘 API 설계 문서를 읽기 전에, **아래 사항을 확인**해 주세요:
 ### url 정의 
 
 | url | 설명                              |
