@@ -1,4 +1,4 @@
-## 1. React
+## 1. React v19.1
 
 ### 선택 이유
 
@@ -19,10 +19,10 @@
 
 v19
 
-- Next.js v15의 호환성을 위해 React v19 선택
 - 수동으로 메모이제이션 하는 작업을 컴파일러를 통해 자동으로 처리
+- Next.js v15 부터는 React v19에 대한 기능만 개발. React v18 관련은 커뮤니티 피드백만 유지보수
 
-## 2. Next.js
+## 2. Next.js v15.3
 
 ### 선택 이유
 
@@ -46,20 +46,22 @@ v19
 
 v15
 
-- Turbopack으로 초기 빌드, HMR 속도를 향상 시킬 수 있는데, v15부터 turbopack이 stable이 됐습니다.
+- Rust기반의 빌드 툴 Turbopack으로 초기 빌드, HMR 속도를 향상 시킬 수 있는데,
+v15부터 turbopack이 stable이 됐습니다.
 - SSR에서의 비동기 요청 API로 렌더링 속도를 개선할 수 있습니다.
+    - SSR에서 쿠키를 가져오는 동안 쿠키와 상관없는 요소 렌더링을 미리 할 수 있습니다.
 - 서버 액션에서의 보안이 향상됐습니다.
     - 주기적으로 변하는 난수 기반 Server Action Id를 서버 액션시 함께 전송해 보안을 향상 시킵니다.
     - 서버 액션 내부에서 컴포넌트에 정의된 지역변수를 참조할 수 있는데, 서버로 전송할 때 자동으로 암호화합니다.
 
-## 3. Typescript
+## 3. Typescript v5.8
 
 ### 선택 이유
 
 - 정적 타입 검사를 통해 런타임 오류를 사전에 예방할 수 있음
 - IDE 자동완성, 타입 추론 기능을 활용한 생산성 증가
 
-## 4. TanStack Query (React Query)
+## 4. TanStack Query (React Query) v5.74
 
 ### 선택 이유
 
@@ -70,12 +72,11 @@ v15
 
 - SWR
     - 쿼리마다 개별적으로 컴포넌트를 업데이트하기 때문에 쿼리 개수가 많으면 렌더링 성능 하락
-    - Devtool이 제공되지 않아, 캐시 상태나 쿼리 상태를 시각적으로 확인하고 디버깅하기 어려움
 - 전역 상태 도구(Zustand 등)
     - TanStack Query는 로딩/에러/캐싱/동기화 같은 서버 상태에 최적화된 기능들을 제공
     - 서버 상태와 클라이언트 상태의 책임을 분리하여 개발 생산성 향상
 
-## 5. Zustand
+## 5. Zustand v5.0
 
 ### 선택 이유
 
@@ -89,7 +90,7 @@ v15
 - Jotai
     - 원자 단위 상태 관리는 상태 의존성이 복잡해질수록 전체 구조 파악과 디버깅이 어려워짐
 
-## 6. Tailwind
+## 6. Tailwind v4.1
 
 ### 선택 이유
 
@@ -102,7 +103,7 @@ v15
     - 믹스인, 변수 등을 통한 설계 유연성은 뛰어나지만, class 네이밍 및 파일 분리 설계가 필요해 개발 속도가 느림
     - tsx파일과 css파일의 분리로 책임이 나눠져 유지보수엔 용이하지만, 개발 생산성이 비교적 낮음
 
-## 7. Storybook & Chromatic
+## 7. Storybook v8.6 & Chromatic
 
 ### 선택 이유
 
@@ -110,7 +111,7 @@ v15
 - 팀원이 문서화된 컴포넌트를 시각적으로 확인하여 피드백 가능
 - Chromatic을 사용해 정적 배포와 UI 변경 리뷰를 자동화함
 
-## 8. ESLint & Prettier
+## 8. ESLint v9.24 & Prettier v3.5
 
 ### 선택 이유
 
@@ -120,14 +121,14 @@ v15
 - Prettier
     - 코드 자동 정렬 및 포맷팅 도구, ESLint와 함께 사용 시 코드 스타일을 자동으로 유지
 
-## 9. RTL & Jest
+## 9. React Testing Library v16.3 & Jest v29.7
 
 ### 선택 이유
 
 - Jest로 로직에 대한 Unit Test를 수행
 - React Testing Library+Jest로 DOM에 접근하여 UI Test를 수행
 
-## 10. react-kakao-login
+## 10. react-kakao-login v2.1
 
 ### 선택 이유
 
