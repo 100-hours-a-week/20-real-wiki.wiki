@@ -22,7 +22,8 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 이 문서에서는 CI 파이프라인의 도입 배경, 도구 선택 이유, 단계별 구성, 주요 설정, 실행 흐름 등을 자세히 설명한다.
 
 # 📊 2. CI 파이프라인 다이어그램
-![gitflow-gitflow drawio](https://github.com/user-attachments/assets/deafb4e6-2f15-4d3e-935b-19e654bab797)
+
+![gitflow-gitflow drawio](https://github.com/user-attachments/assets/aaa03fb3-ce53-46dd-94a4-584d36a1eda8)
 
 ---
 
