@@ -21,8 +21,6 @@
 - **Path**: `/api/v1/chat`
 - **기능**: LLM 기반 챗봇 응답 반환
 
-### 🔐 인증
-- **Authorization Header**: 필수  
 
 ---
 
