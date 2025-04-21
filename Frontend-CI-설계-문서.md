@@ -27,11 +27,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint (Prettier)
-        run: npm run format:check
+      - name: Lint (ESLint)
+        run: npm run lint
 
       - name: Unit Test (Jest)
-        run: npm run test:unit -- --coverage
+        id: unit_test
+        run: npm run test -- --coverage
 
       - name: Integration Test (Jest or Cypress)
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
@@ -46,7 +47,7 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: frontend-build
-          path: build/
+          path: .next/
 
       - name: Upload Coverage Report
         if: steps.unit_test.outcome == 'success'
