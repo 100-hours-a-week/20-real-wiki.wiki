@@ -5,18 +5,6 @@
 - **파이프라인 구성:** Lint → Unit Test → Integration Test → Build → Artifact 저장 → Coverage Report 저장 → Discord 알림
 
 ---
-
-## 파이프라인 단계 요약
-| 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
-|------|------|----------------|--------------|
-| Lint | Prettier로 코드 스타일 검사 | 오류 발생 시 실패 | - |
-| Unit Test | Jest로 단위 테스트 수행 | 테스트 실패 시 실패 | `coverage/` (HTML 커버리지 리포트 포함) |
-| Integration Test | 통합 시나리오 검증 (Jest or Cypress) | 실패 시 실패 | - |
-| Build | `npm run build`를 통한 정적 번들링 | 실패 시 중단 | `build/` |
-| Artifact 저장 | 빌드 결과물 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `frontend-build` |
-| Coverage 저장 | Jest 커버리지 리포트 저장 | 성공 시 업로드 | GitHub Artifacts: `frontend-coverage` |
-
----
 ## CI 설정 파일 (`.github/workflows/ci.yml`)
 ```yaml
 name: Frontend CI Pipeline
@@ -61,6 +49,7 @@ jobs:
           path: build/
 
       - name: Upload Coverage Report
+        if: steps.unit_test.outcome == 'success'
         uses: actions/upload-artifact@v3
         with:
           name: frontend-coverage
@@ -85,6 +74,18 @@ jobs:
                -d "{\"content\": \"${MESSAGE}\"}" \
                $DISCORD_WEBHOOK
 ```
+
+---
+
+## 파이프라인 단계 요약
+| 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
+|------|------|----------------|--------------|
+| Lint | Prettier로 코드 스타일 검사 | 오류 발생 시 실패 | - |
+| Unit Test | Jest로 단위 테스트 수행 | 테스트 실패 시 실패 | `coverage/` (HTML 커버리지 리포트 포함) |
+| Integration Test | 통합 시나리오 검증 (Jest or Cypress) | 실패 시 실패 | - |
+| Build | `npm run build`를 통한 정적 번들링 | 실패 시 중단 | `build/` |
+| Artifact 저장 | 빌드 결과물 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `frontend-build` |
+| Coverage 저장 | Jest 커버리지 리포트 저장 | 단위 테스트 성공시 저장 | GitHub Artifacts: `frontend-coverage` |
 ---
 ## Secrets 설정
 |이름 | 용도 |
