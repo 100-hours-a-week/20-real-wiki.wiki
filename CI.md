@@ -186,66 +186,10 @@ GitHub Actions를 통해 실행된 각 빌드의 상세 결과는 다음 경로�
 
 # 🛠️ 3. 설정 및 스크립트 명세
 
-## 3.1 [Backend Repository](CI/Backend)
-## 3.2 [Frontend Repository](CI/Frontend)
-## 3.3 [AI Repository](CI/AI)
+## 3.1 [Backend Repository](CI-Backend)
+## 3.2 [Frontend Repository](CI-Frontend)
+## 3.3 [AI Repository](CI-AI)
 
-### (1) fe repo
-
-```jsx
-# .github/workflows/ci.yml
-name: Frontend CI Pipeline
-
-on:
-  pull_request:
-    branches: [main, develop]
-
-jobs:
-  frontend:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint (Prettier)
-        run: npm run format:check
-
-      - name: Unit Test (Jest)
-        run: npm run test:unit
-
-      - name: Integration Test (Jest or Cypress)
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
-        run: npm run test:integration
-
-      - name: Build (main only)
-        if: github.ref == 'refs/heads/main'
-        run: npm run build
-
-      - name: Upload Artifact (main only)
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v3
-        with:
-          name: frontend-build
-          path: build/
-          
-      - name: Discord Notify
-  if: always()  # 성공/실패와 관계없이 실행됨
-  env:
-    DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-  run: |
-    STATUS=${{ job.status }}
-    curl -H "Content-Type: application/json" \
-         -X POST \
-         -d "{\"content\": \"🔔 CI 결과: **${STATUS}**\n📦 Repo: \`${{ github.repository }}\`\n🔁 Branch: \`${{ github.ref_name }}\`\"}" \
-         $DISCORD_WEBHOOK
-```
 
 ### (2) be repo
 
@@ -357,20 +301,6 @@ jobs:
 ```
 
  
-
-## 3.2 CI 파이프라인 단계 요약표
-## 3.2 CI 파이프라인 단계 요약표
-
-### (1) fe repo
-| 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
-| --- | --- | --- | --- | --- |
-| FE (React) | Lint | Prettier로 코드 스타일 검사 | 오류 발생 시 실패 | - |
-| FE | Unit Test | Jest로 단위 테스트 수행 | 테스트 실패 시 실패 | `coverage/
-HTML 형식의 커버리지 리포트` |
-| FE | Integration Test | Jest로 통합 시나리오 검증 | 시나리오 실패 시 실패 | - |
-| FE | Build | npm run build 사용한 정적 리소스 번들링 (`build/`) | 빌드 실패 시 중단 | `build/` |
-| FE | Artifact 저장 | `build/` 저장 (배포/테스트용) | 이전 단계 성공 시 저장 | GitHub Artifacts: `frontend-build` |
-
 ### (2) be repo
 | 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
 | --- | --- | --- | --- | --- |
