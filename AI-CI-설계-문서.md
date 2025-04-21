@@ -35,6 +35,7 @@ jobs:
         run: flake8 app
 
       - name: Unit Test (pytest)
+        id: unit_test
         run: pytest tests/unit --cov=app --cov-report=html
 
       - name: Integration Test (FastAPI requests)
@@ -42,6 +43,7 @@ jobs:
         run: pytest tests/integration
 
       - name: Upload Coverage Report
+        if: steps.unit_test.outcome == 'success'
         uses: actions/upload-artifact@v3
         with:
           name: ai-coverage
@@ -65,6 +67,7 @@ jobs:
                -X POST \
                -d "{\"content\": \"${MESSAGE}\"}" \
                $DISCORD_WEBHOOK
+
 ```
 
 ---
@@ -75,7 +78,7 @@ jobs:
 | Lint | flake8로 Python 코드 스타일 검사 | 스타일 위반 시 실패 | - |
 | Unit Test | pytest로 단위 테스트 수행 | 테스트 실패 시 실패 | `htmlcov/` (커버리지 리포트 포함) |
 | Integration Test | FastAPI 서버에 대한 통합 시나리오 테스트 | 실패 시 실패 | - |
-| Coverage 저장 | HTML 커버리지 리포트 저장 | 성공 시 저장 | GitHub Artifacts: `ai-coverage` |
+| Coverage 저장 | HTML 커버리지 리포트 저장 | 단위 테스트 성공시 저장 | GitHub Artifacts: `ai-coverage` |
 
 ---
 
