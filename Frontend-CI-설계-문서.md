@@ -92,7 +92,7 @@ jobs:
 ## Secrets 설정
 |이름 | 용도 |
 |------|------|
-| DISCORD_WEBHOOK | 실패 알림을 Discord로 전송하기 위한 Webhook URL |
+| DISCORD_WEBHOOK | Discord 알림 전송용 Webhook URL |
 
 ---
 
