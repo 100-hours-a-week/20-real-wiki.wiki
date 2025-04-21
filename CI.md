@@ -122,19 +122,29 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 ---
 
 ## 2.4. CI 결과 활용 방안
+### 2.4.1 GitHub Actions 결과 확인
 
-### 2.4.1 빌드 배지 표시
+GitHub Actions를 통해 실행된 각 빌드의 상세 결과는 다음 경로에서 확인 할 수 있다. 
+
+- **Actions 탭:** 각 워크플로우 실행 이력을 시간순으로 확인할 수 있으며, 실행된 각 Job과 Step별 로그를 확인할 수 있음
+- **워크플로우별 상태 필터링:** `All Workflows`, `Failed`, `Success` 등 조건별 필터로 상태 관리 가능
+- **리포지토리 커밋 히스토리 옆 아이콘:** 커밋 목록에서도 각 커밋에 대한 CI 결과(success/failure)를 직관적으로 확인할 수 있음
+
+> 예: 커밋 옆 초록색 체크 ✔️ 또는 빨간색 ❌ 표시를 통해 CI 상태 즉시 확인 가능
+
+워크플로우의 결과를 GitHub 자체 UI를 통해 직관적으로 접근할 수 있기 때문에, 협업 중에도 빠르게 실패 지점을 추적하고 디버깅할 수 있다.
+### 2.4.2 빌드 배지 표시
 - README.md에 현재 빌드 상태 뱃지 삽입:
-| Repository | Status |
-|------------|--------|
-| AI 서버     | ![AI CI](https://github.com/100-hours-a-week/20-real-ai/actions/workflows/ci.yml/badge.svg) |
-| 백엔드     | ![BE CI](https://github.com/100-hours-a-week/20-real-be/actions/workflows/ci.yml/badge.svg) |
-| 클라우드   | ![Cloud CI](https://github.com/100-hours-a-week/20-real-cloud/actions/workflows/ci.yml/badge.svg) |
-| 프론트엔드 | ![FE CI](https://github.com/100-hours-a-week/20-real-fe/actions/workflows/ci.yml/badge.svg) |
+
+- AI:    ```![AI CI](https://github.com/100-hours-a-week/20-real-ai/actions/workflows/ci.yml/badge.svg) ```
+- 백엔드:     ```![BE CI](https://github.com/100-hours-a-week/20-real-be/actions/workflows/ci.yml/badge.svg) ```
+- 클라우드:   ```![Cloud CI](https://github.com/100-hours-a-week/20-real-cloud/actions/workflows/ci.yml/badge.svg)```
+- 프론트엔드: ```![FE CI](https://github.com/100-hours-a-week/20-real-fe/actions/workflows/ci.yml/badge.svg) ```
 
 > ci.yml 은 실제 ci yml 파일 명으로 변경 필요. 
 
-### 2.4.2 Discord 알림 연동  
+
+### 2.4.3 Discord 알림 연동  
 - 실패 시 웹훅으로 알림 보내도록 설정
 ```jsx
 - name: Discord Notify
@@ -169,7 +179,7 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 ❌ [실패 로그 보러 가기](https://github.com/username/my-repo/actions/runs/1234567890) <br>
 
     
-### 2.4.3 PR 병합 차단  
+### 2.4.4 PR 병합 차단  
 - branch protection rule을 통해 테스트 실패 시 병합 차단
 
 ---
