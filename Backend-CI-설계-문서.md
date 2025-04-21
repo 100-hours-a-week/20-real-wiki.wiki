@@ -88,6 +88,7 @@ jobs:
 | Coverage | Jacoco를 통한 커버리지 측정 | 리포트 생성 실패 시 중단 | `build/reports/jacoco/test/html/index.html` |
 | Artifact 저장 | 빌드된 JAR 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `backend-jar` |
 | Coverage 저장 | 커버리지 리포트 저장 | 성공 시 업로드  | GitHub Artifacts:  `backend-coverage` |
+| Discord 알림 | CI 결과를 Discord로 전송 | 항상 실행 | - |
 
 ---
 
