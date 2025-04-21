@@ -226,7 +226,7 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | 인프라 구성 | Google Compute Engine 기반 인스턴스, AWS EC2 인스턴스, AWS S3, AWS VPC |
 | 프론트엔드 배포 | 로컬에서 빌드 → FTP로 AWS EC2에 업로드 → Nginx로 서빙 |
 | 백엔드 배포 | 로컬 빌드 → `jar` 파일을 FTP로 EC2에 업로드  → 프로세스 백그라운드 실행 |
-| AI모델 배포 | [`[server.py](http://server.py/)`](http://server.py) 파일 FTP로 GCE에 업로드 → 프로세스 백그라운드 실행 |
+| AI모델 배포 | `server.py` 파일 FTP로 GCE에 업로드 → 프로세스 백그라운드 실행 |
 | 데이터베이스 구성 | 인스턴스 내부에 직접 MySQL 설치 및 초기화 수행 |
 | 배포 흐름 | `코드 빌드 -> 업로드 -> EC2 인스턴스 접속 -> 수동 실행`의 반복 |
 
@@ -414,7 +414,7 @@ HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/healthchec
 if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
   echo "❌ 헬스체크 실패. 롤백 시작"
 
-	echo "🔁 FastAPI 롤백"
+  echo "🔁 FastAPI 롤백"
   pkill -f 'gunicorn'
   cp ~/backup/server_rollback.py ~/app/ai/server.py
   nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai_rollback.log 2>&1 &
