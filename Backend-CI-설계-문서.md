@@ -86,7 +86,8 @@ jobs:
 | Integration Test | Spring 기반 통합 테스트 | 실패 시 실패 | - |
 | Build | Gradle 빌드 및 jar 생성 | 빌드 실패 시 실패 | `build/libs/*.jar` |
 | Coverage | Jacoco를 통한 커버리지 측정 | 리포트 생성 실패 시 중단 | `build/reports/jacoco/test/html/index.html` |
-| Artifact 저장 | 빌드된 JAR 및 커버리지 리포트 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `backend-jar`, `backend-coverage` |
+| Artifact 저장 | 빌드된 JAR 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `backend-jar` |
+| Coverage 저장 | 커버리지 리포트 저장 | 성공 시 업로드  | GitHub Artifacts:  `backend-coverage` |
 
 ---
 
