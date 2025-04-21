@@ -93,7 +93,7 @@ jobs:
 ---
 
 ## 산출물 (Artifacts) 다운로드 방법
-- `main` 브랜치에서 CI 성공 시, `htmlcov/` 디렉토리에 커버리지 리포트가 생성되어 GitHub Artifacts로 업로드됨
+- `main` 브랜치에서 CI 성공 시, `htmlcov/` 디렉토리의 커버리지 리포트가 GitHub Artifacts로 업로드됨
 - GitHub Actions 실행 내역 하단의 **Artifacts 섹션**에서 `ai-coverage` 다운로드가능
 
 ---
