@@ -186,64 +186,10 @@ GitHub Actions를 통해 실행된 각 빌드의 상세 결과는 다음 경로�
 
 # 🛠️ 3. 설정 및 스크립트 명세
 
-## 3.1 [Backend Repository](CI-Backend)
-## 3.2 [Frontend Repository](CI-Frontend)
+## 3.1 [Backend Repository](http://github.com/100-hours-a-week/20-real-wiki/wiki/Backend-CI-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
+## 3.2 [Frontend Repository](https://github.com/100-hours-a-week/20-real-wiki/wiki/Frontend-CI-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
 ## 3.3 [AI Repository](CI-AI)
 
-
-### (2) be repo
-
-```jsx
-name: Backend CI Pipeline
-
-on:
-  pull_request:
-    branches: [main, develop]
-
-jobs:
-  backend:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup Java
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Lint (Prettier)
-        run: prettier --check "src/**/*.java"
-
-      - name: Unit Test (JUnit)
-        run: ./gradlew test
-
-      - name: Integration Test (Spring)
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
-        run: ./gradlew integrationTest
-
-      - name: Build (main only)
-        if: github.ref == 'refs/heads/main'
-        run: ./gradlew build
-
-      - name: Upload JAR (main only)
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v3
-        with:
-          name: backend-jar
-          path: build/libs/*.jar
-             
-       - name: Discord Notify
-  if: always()  # 성공/실패와 관계없이 실행 됨
-  env:
-    DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-  run: |
-    STATUS=${{ job.status }}
-    curl -H "Content-Type: application/json" \
-         -X POST \
-         -d "{\"content\": \"🔔 CI 결과: **${STATUS}**\n📦 Repo: \`${{ github.repository }}\`\n🔁 Branch: \`${{ github.ref_name }}\`\"}" \
-         $DISCORD_WEBHOOK        
-```
 
 ### (3) ai repo
 
@@ -300,15 +246,6 @@ jobs:
          $DISCORD_WEBHOOK
 ```
 
- 
-### (2) be repo
-| 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
-| --- | --- | --- | --- | --- |
-| BE (Spring) | Lint | Prettier or Checkstyle로 자바 스타일 검사 | 규칙 위반 시 실패 | - |
-| BE | Unit Test | JUnit5 + Mockito 기반 단위 테스트 | 테스트 실패 시 실패 | build/test-results/ |
-| BE | Integration Test | Spring 환경 통합 테스트 (DB/API 포함) | 요청 실패 시 실패 | - |
-| BE | Build | Gradle로 .jar 파일 빌드 | 컴파일/의존성 오류 시 실패 | build/libs/*.jar |
-| BE | Artifact 저장 | .jar 파일 저장 | 성공 시 저장 | GitHub Artifacts: backend-jar |
 
 ### (3) ai repo
 | 레포지토리 | 단계 | 역할 | 성공/실패 기준 | 산출물 위치 |
