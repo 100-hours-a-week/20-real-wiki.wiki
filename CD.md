@@ -49,6 +49,12 @@
 - CD 있으면: 프롬프트 개선 → 커밋 → 바로 배포 → 지속적인 성능 향상 가능
 <br>
 
+**4. 블루그린 배포는 안정성과 무중단을 동시에 보장**
+- 기존 방식은 배포 도중 문제가 생기면 서비스 전체가 중단될 수 있음
+- 블루그린은 현재 운영 중인 Blue 환경은 그대로 유지한 채, Green 환경에 새 버전 배포 -> 테스트 -> 전환하는 구조
+- 실패 시 즉시 Blue 환경으로 롤백 가능
+- 특히, 챗봇이나 공지 메시지처럼 사용자 접점이 잦은 서비스에서는 실시간 대응이 매우 중요
+
 **수강생을 대상으로 하는 실시간 정보 서비스**인 우리 서비스에선,
 - 빠른 배포 주기
 - 반복 가능하고 안전한 핫픽스
@@ -234,20 +240,51 @@ jobs:
   deploy:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    name: Deploy to EC2
+    name: Upload and Deploy
+
+    env:
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      CODEDEPLOY_APP: ${{ secrets.CODEDEPLOY_APP_NAME }}
+      DEPLOYMENT_GROUP: ${{ secrets.CODEDEPLOY_DEPLOYMENT_GROUP }}
+      BUNDLE_NAME: appspec_bundle.zip
+      AWS_REGION: ap-northeast-2
 
     steps:
-      - name: Checkout Repository
+      - name: 📥 Checkout Repository
         uses: actions/checkout@v3
 
-      - name: SSH Deploy Script 실행
-        uses: appleboy/ssh-action@v1.0.0
+      - name: 📦 압축 생성 (배포 번들)
+        run: |
+          mkdir -p bundle/scripts
+          cp appspec.yml bundle/
+          cp -r scripts/ bundle/scripts/
+          cp -r build/* bundle/  # 또는 frontend/, app.jar 등 프로젝트 구조에 따라 수정
+          zip -r $BUNDLE_NAME bundle/
+
+      - name: ☁️ S3 업로드
+        uses: jakejarvis/s3-sync-action@master
         with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            bash ~/deploy/deploy.sh
+          args: --acl private
+        env:
+          AWS_S3_BUCKET: ${{ env.S3_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ env.AWS_REGION }}
+          SOURCE_DIR: ./
+          DEST_DIR: code-deploy/${{ env.CODEDEPLOY_APP }}
+        
+      - name: 🚀 CodeDeploy 트리거 실행
+        run: |
+          aws deploy create-deployment \
+            --application-name $CODEDEPLOY_APP \
+            --deployment-group-name $DEPLOYMENT_GROUP \
+            --s3-location bucket=$S3_BUCKET,key=code-deploy/${{ env.CODEDEPLOY_APP }}/$BUNDLE_NAME,bundleType=zip \
+            --deployment-config-name CodeDeployDefault.AllAtOnce \
+            --region $AWS_REGION
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
 ```
 ## 4-2. Next.js + Nginx - `appspec.yml` 요약
 
