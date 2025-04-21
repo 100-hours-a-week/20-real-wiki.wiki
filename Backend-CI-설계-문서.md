@@ -2,7 +2,7 @@
 - **레포지토리:** [100-hours-a-week/20-real-be](https://github.com/100-hours-a-week/20-real-be)
 - **CI 도구:** GitHub Actions
 - **트리거:** Pull Request (main, develop 브랜치)
-- **파이프라인 구성:** Lint → Unit Test → Integration Test → Build → JAR 산출물 저장 → Discord 알림
+- **파이프라인 구성:** Lint → Unit Test → Integration Test → Build → JAR 산출물 저장 → Discord 알림 + Coverage Report 업로드
  
 ---
 
@@ -40,12 +40,21 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: ./gradlew build
 
+      - name: Generate Jacoco Coverage Report
+        run: ./gradlew jacocoTestReport
+
       - name: Upload JAR (main only)
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v3
         with:
           name: backend-jar
           path: build/libs/*.jar
+
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: backend-coverage
+          path: build/reports/jacoco/test/html/
 
       - name: Discord Notify
         if: always()
@@ -76,7 +85,8 @@ jobs:
 | Unit Test | JUnit + Mockito 기반 단위 테스트 | 테스트 실패 시 실패 | `build/test-results/` |
 | Integration Test | Spring 기반 통합 테스트 | 실패 시 실패 | - |
 | Build | Gradle 빌드 및 jar 생성 | 빌드 실패 시 실패 | `build/libs/*.jar` |
-| Artifact 저장 | 빌드된 JAR 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `backend-jar` |
+| Coverage | Jacoco를 통한 커버리지 측정 | 리포트 생성 실패 시 중단 | `build/reports/jacoco/test/html/index.html` |
+| Artifact 저장 | 빌드된 JAR 및 커버리지 리포트 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `backend-jar`, `backend-coverage` |
 
 ---
 
@@ -89,19 +99,19 @@ jobs:
 
 ## 실행 결과 확인 방법
 - GitHub의 **Actions 탭**에서 워크플로우 실행 이력을 확인할 수 있음
-- 각 Job, Step 단위로 실행 로그 확인 가능
 - 실패한 경우에는 ❌ 아이콘이 표시되며, 해당 Step에서 로그 확인 가능
 
 ---
 
-## JAR 파일 다운로드 방법
-- `main` 브랜치에서 CI 성공 시, `build/libs/` 경로에 `.jar` 파일이 생성됨
-- GitHub Actions 실행 내역의 하단 **Artifacts 섹션**에서 다운로드 가능
+## 산출물 (Artifact) 다운로드 방법
+- `main` 브랜치에서 CI 성공 시, 다음 경로에서 결과물이 생성되어 GitHub Artifacts로 업로드됨:
+  - `build/libs/*.jar` → backend-jar
+  - `build/reports/jacoco/test/html/` → backend-coverage
+- GitHub Actions 실행 내역의 하단 **Artifacts 섹션**에서 `.zip` 파일로 다운로드 가능
 
 ---
 
-## 테스트 커버리지 (JUnit 기준)
-- `./gradlew test` 명령어로 실행되는 JUnit 테스트는 `build/reports/tests/test/index.html` 에 커버리지 리포트 생성 가능
-- 브라우저에서 열어 시각적으로 테스트 결과 확인 가능
-
-> `jacocoTestReport` 추가 시 커버리지 측정 가능: `./gradlew jacocoTestReport`
+## 테스트 커버리지 (Jacoco)
+- JUnit으로 테스트를 실행한 후, JaCoCo로 커버리지 리포트를 생성함
+- 명령어: `./gradlew test jacocoTestReport`
+- 결과 위치:  Artifacts 섹션의 backend-coverage
