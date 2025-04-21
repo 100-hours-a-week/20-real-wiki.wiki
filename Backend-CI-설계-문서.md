@@ -93,9 +93,9 @@ jobs:
 ---
 
 ## Secrets 설정
-| 이름 | 용도 | 등록 위치 |
-|------|------|------------|
-| `DISCORD_WEBHOOK` | Discord 알림 전송용 Webhook URL | GitHub Repository → Settings → Secrets → Actions |
+|이름 | 용도 |
+|------|------|
+| DISCORD_WEBHOOK | Discord 알림 전송용 Webhook URL |
 
 ---
 
