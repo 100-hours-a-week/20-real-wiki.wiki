@@ -124,17 +124,13 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 ## 3.4. CI 결과 활용 방안
 
 ### 3.4.1 빌드 배지 표시
-    
-    → README.md에 현재 빌드 상태 뱃지 삽입:
-    
-
+- README.md에 현재 빌드 상태 뱃지 삽입:
 ```markdown
 ![CI Status](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
 ```
 
-### 3.4.2 Discord 알림 연동
-    
-    → 실패 시 웹훅으로 알림 보내도록 설정
+### 3.4.2 Discord 알림 연동  
+- 실패 시 웹훅으로 알림 보내도록 설정
 ```jsx
 - name: Discord Notify
   if: always()  # 성공/실패와 관계없이 실행
@@ -168,9 +164,8 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 ❌ [실패 로그 보러 가기](https://github.com/username/my-repo/actions/runs/1234567890) <br>
 
     
-### 3.4.3 PR 병합 차단
-    
-    → branch protection rule을 통해 테스트 실패 시 병합 차단
+### 3.4.3 PR 병합 차단  
+- branch protection rule을 통해 테스트 실패 시 병합 차단
 
 ---
 
