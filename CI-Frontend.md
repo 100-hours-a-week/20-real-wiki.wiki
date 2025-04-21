@@ -20,7 +20,7 @@
 ---
 ## CI 설정 파일 (`.github/workflows/ci.yml`)
 ```yaml
-ame: Frontend CI Pipeline
+name: Frontend CI Pipeline
 
 on:
   pull_request:
@@ -80,3 +80,8 @@ jobs:
                -d "{\"content\": \"${MESSAGE}\"}" \
                $DISCORD_WEBHOOK
 ```
+---
+## Github secrets 
+|이름 | 용도 |
+|------|------|
+| DISCORD_WEBHOOK | 실패 알림을 Discord로 전송하기 위한 Webhook URL |
