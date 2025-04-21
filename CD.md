@@ -62,7 +62,8 @@
 
 <br>
 
-![CD_workflow_1](https://github.com/user-attachments/assets/6f4d73cc-0257-4e54-b517-75705c9ff903)
+![CD Pipeline](https://github.com/user-attachments/assets/3d2c1291-8239-47f1-bf5e-7856d1ac2377)
+
 
 <br>
 
@@ -85,7 +86,7 @@
 <br>
 
 - CI: GitHub Actions 기반 자동 빌드 및 테스트 실행
-- CD: 빌드 산출물을 EC2 인스턴스에 자동 배포 (`deploy.sh`)
+- CD: 빌드 산출물을 EC2 인스턴스에 자동 배포 (CodeDeploy 이용한 Blue-Green 배포 전략 도입)
 - 트리거: `main` 브랜치 머지 & CI 파이프라인 성공
 - 추가 요소: 배포 전 헬스 체크, 실패 시 자동 알림 또는 롤백 가능성 확보
 
@@ -103,7 +104,7 @@
 <br>
 
 ### ⚙️ 변경 후: CI/CD 파이프라인
-GitHub 커밋 → CI (Build/Test) → CD (배포 스크립트 실행) → 헬스체크 → 배포 성공 or 롤백
+GitHub 커밋 → CI (Build/Test) → CD (Blue-Green 무중단 배포 진행) → 헬스체크 → 배포 성공 or 롤백
 
 <br>
 
@@ -145,15 +146,6 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 
 우리 서비스처럼 사용자 상호작용이 중요한 경우, CD는 실시간 대응성과 민첩한 서비스 개선에 매우 중요하다.
 
-
-
----
-
-## 📁 관련 문서
-
-- [`cd.yml`](#github-actions---cdyml-요약)
-- [`deploy.sh`](#인스턴스-내부---deploysh-요약)
-
 ---
 
 # 2. 🚀 CD 개요 및 배포 전략
@@ -166,7 +158,7 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 
 <br>
 
-## 2-2. 선택한 배포 전략: 빅뱅(Big-Bang) 배포
+## 2-2. 선택한 배포 전략: Blue-Green 배포
 
 <br>
 
@@ -182,8 +174,8 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 | 항목             | 선택                     |
 |------------------|--------------------------|
 | 배포 모델        | Continuous Delivery       |
-| 배포 전략        | Big-Bang                 |
-| 대상 환경        | EC2 (Spring Boot, Nginx, FastAPI) |
+| 배포 전략        | Blue-Green                 |
+| 대상 환경        | EC2 Auto Scailing Group (Spring Boot, Nginx, FastAPI) - Blue-TG, Green-TG |
 
 <br>
 
@@ -212,10 +204,10 @@ CD (SSH 접속 + 배포 스크립트 실행) <br>
 
 | 단계       | 설명                                       |
 |------------|--------------------------------------------|
-| 배포 전    | 기존 프로세스 종료, 빌드 백업              |
-| 배포 중    | 최신 서비스 실행 (백, 프론트, AI)         |
-| 검증 단계  | /healthcheck 호출로 상태 확인         |
-| 전환/복구  | 성공 시 유지 / 실패 시 자동 롤백           |
+| 배포 전    | 현재 트래픽을 받지 않는 TG 확인(Green)              |
+| 배포 중    | Green TG 인스턴스에 배포 및 가동         |
+| 검증 단계  | ALB 타겟 그룹을 통한 헬스체크 성공 확인       |
+| 전환/복구  | 성공 시 Listener 전환 / 실패 시 인스턴스 삭제 후 기존 Blue 유지          |
 
 # 4. ⚙️ GitHub Actions 워크플로우 및 배포 스크립트
 
@@ -257,57 +249,171 @@ jobs:
           script: |
             bash ~/deploy/deploy.sh
 ```
-## 4-2. 인스턴스 내부 - `deploy.sh` 요약
+## 4-2. Next.js + Nginx - `appspec.yml` 요약
 
 <br>
 
-```bash
-#!/bin/bash
+```yaml
+# appspec-next.yml
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /var/www/html
+permissions:
+  - object: /var/www/html
+    owner: www-data
+    group: www-data
+    mode: 755
+    type:
+      - directory
+hooks:
+  AfterInstall:
+    - location: scripts/restart_nginx.sh
+      timeout: 30
+      runas: root
+  ValidateService:
+    - location: scripts/validate_nginx.sh
+      timeout: 30
+      runas: root
 
-echo "🛠 기존 프로세스 종료"   # 기존 실행중인 애플리케이션 프로세스 강제 종료
-pkill -f 'java -jar' || true
-pkill -f 'gunicorn' || true
-sudo systemctl stop nginx || true
-
-echo "📦 백업 수행"   # 업데이트 실패 시, 롤백을 위한 이전 버전 저장
-cp ~/app/app.jar ~/backup/app_rollback.jar
-cp -r /var/www/html ~/backup/frontend
-cp ~/app/ai/server.py ~/backup/server_rollback.py
-
-echo "🚀 신규 빌드 복사 및 실행"   #CI 과정에서 빌드된 파일 실행 폴더로 복사 후 실행
-cp ~/builds/app.jar ~/app/app.jar
-cp -r ~/builds/frontend/* /var/www/html/
-cp ~/builds/server.py ~/app/ai/
-
-nohup java -jar ~/app/app.jar > ~/logs/app.log 2>&1 &   # 애플리케이션 백그라운드 실행
-nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai.log 2>&1 &
-sudo systemctl start nginx
-
-echo "🔍 헬스체크 수행 중..."   #업데이트 성공 여부를 확인하기 위한 헬스체크 진행
-sleep 10
-HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/healthcheck)
-
-if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
-  echo "❌ 헬스체크 실패. 롤백 시작"
-
-  echo "🔁 백엔드 롤백"
-  pkill -f 'java -jar'
-  cp ~/backup/app_rollback.jar ~/app/app.jar
-  nohup java -jar ~/app/app.jar > ~/logs/app_rollback.log 2>&1 &
-
-  echo "🔁 프론트엔드 롤백"
-  rm -rf /var/www/html/*
-  cp -r ~/backup/frontend/* /var/www/html/
-
-  echo "🔁 FastAPI 롤백"
-  pkill -f 'gunicorn'
-  cp ~/backup/server_rollback.py ~/app/ai/server.py
-  nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai_rollback.log 2>&1 &
-
-  exit 1
-fi
-
-echo "✅ 배포 및 헬스체크 성공"
 ```
 
+## 4-3. Spring Boot - `appspec.yml` 요약
 
+<br>
+
+```yaml
+# appspec-springboot.yml
+version: 0.0
+os: linux
+files:
+  - source: app.jar
+    destination: /home/ubuntu/app
+permissions:
+  - object: /home/ubuntu/app
+    owner: ubuntu
+    group: ubuntu
+    mode: 755
+    type:
+      - file
+hooks:
+  BeforeInstall:
+    - location: scripts/stop_springboot.sh
+      timeout: 30
+      runas: ubuntu
+  AfterInstall:
+    - location: scripts/start_springboot.sh
+      timeout: 30
+      runas: ubuntu
+  ValidateService:
+    - location: scripts/validate_springboot.sh
+      timeout: 30
+      runas: ubuntu
+
+```
+
+## 4-4. FastAPI - `appspec.yml` 요약
+
+<br>
+
+```yaml
+# appspec-fastapi.yml
+version: 0.0
+os: linux
+files:
+  - source: server.py
+    destination: /home/ubuntu/ai
+permissions:
+  - object: /home/ubuntu/ai
+    owner: ubuntu
+    group: ubuntu
+    mode: 755
+    type:
+      - file
+hooks:
+  BeforeInstall:
+    - location: scripts/stop_fastapi.sh
+      timeout: 30
+      runas: ubuntu
+  AfterInstall:
+    - location: scripts/start_fastapi.sh
+      timeout: 30
+      runas: ubuntu
+  ValidateService:
+    - location: scripts/validate_fastapi.sh
+      timeout: 30
+      runas: ubuntu
+
+```
+
+# 5. Hook Scripts 예시
+
+## 5-1. Next.js
+
+```bash
+# restart_nginx.sh
+#!/bin/bash
+
+echo "🔁 Nginx restarting..."
+sudo systemctl restart nginx
+```
+
+```bash
+# validate_nginx.sh
+#!/bin/bash
+
+echo "🔍 Nginx Healthcheck"
+curl -f http://localhost || exit 1
+```
+
+## 5-2. Spring Boot
+```bash
+# start_springboot.sh
+#!/bin/bash
+
+echo "🚀 Starting Spring Boot..."
+nohup java -jar /home/ubuntu/app/app.jar > /home/ubuntu/logs/app.log 2>&1 &
+````
+
+```bash
+# stop_springboot.sh
+#!/bin/bash
+
+echo "🛑 Stopping Spring Boot..."
+pkill -f 'java -jar' || true
+````
+
+```bash
+# validate_springboot.sh
+#!/bin/bash
+
+echo "🔍 Validating Spring Boot..."
+curl -f http://localhost:8080/healthcheck || exit 1
+```
+
+## 5-3. fastAPI
+```bash
+# start_fastapi.sh
+#!/bin/bash
+
+echo "🚀 Starting FastAPI..."
+cd /home/ubuntu/ai
+nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > /home/ubuntu/logs/ai.log 2>&1 &
+```
+
+```bash
+# stop_fastapi.sh
+#!/bin/bash
+
+echo "🛑 Stopping FastAPI (gunicorn)..."
+pkill -f 'gunicorn' || true
+```
+
+```bash
+# validate_fastapi.sh
+#!/bin/bash
+
+echo "🔍 Validating FastAPI..."
+curl -f http://localhost:8000/health || exit 1
+```
