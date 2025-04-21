@@ -177,8 +177,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
         - Spring Boot: 백엔드 API
         - MySQL: DB
     - 인스턴스에 정적 IP 주소 할당
-    - FTP로 소스코드 업로드 → `deploy.sh`로 배포
-    - `logs/`, `backup/` 디렉토리 내부에서 버전 관리
+    - FTP로 소스코드 업로드 → 스크립트 파일로 배포
 3. **Internet Gateway**
     - GCP AI 서버와 양방향 HTTP 요청 가능하도록 설정
 4. **S3 Bucket**
