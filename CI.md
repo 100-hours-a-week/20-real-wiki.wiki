@@ -113,7 +113,7 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 
 | 레포 | Lint 도구 | Unit Test | Integration Test |
 |------|-----------|-----------|------------------|
-| FE (Next.js) | Prettier | Jest | Cypress 또는 통합 Jest |
+| FE (Next.js) | Prettier | Jest | Playwright or Cypress |
 | BE (Spring) | Prettier | JUnit 5 | Spring 통합 테스트 |
 | AI (FastAPI) | flake8 | pytest | pytest + requests |
 
