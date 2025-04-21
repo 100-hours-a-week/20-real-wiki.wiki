@@ -92,7 +92,12 @@ jobs:
 
 ---
 
-## 산출물 (Coverage Report) 다운로드 방법
-- `main` 브랜치에서 CI 성공 시, `htmlcov/` 디렉토리에 커버리지 리포트가 생성
-- GitHub Actions 실행 내역 하단의 **Artifacts 섹션**에서 `ai-coverage`를 다운로드가능
-- `.zip` 압축을 풀고 `index.html` 파일을 브라우저에서 열면 시각화된 커버리지 리포트 확인 가능
+## 산출물 (Artifacts) 다운로드 방법
+- `main` 브랜치에서 CI 성공 시, `htmlcov/` 디렉토리에 커버리지 리포트가 생성되어 GitHub Artifacts로 업로드됨
+- GitHub Actions 실행 내역 하단의 **Artifacts 섹션**에서 `ai-coverage` 다운로드가능
+
+---
+
+## 테스트 커버리지 (pytest + coverage)
+- 명령어: `pytest` 실행 시 `--cov=app --cov-report=html` 옵션을 통해 `htmlcov/` 경로에 HTML 리포트 생성
+- 결과 위치: Artifacts 섹션의 ai-coverage
