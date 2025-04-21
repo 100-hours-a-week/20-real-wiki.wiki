@@ -101,11 +101,11 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 
 | 브랜치 | Lint | Unit Test | Integration Test | Build | Artifact |
 |--------|------|-----------|------------------|-------|----------|
-| `feature/*` | ✅ | ✅ | ❌ | ❌ | ❌ |
+| `feature/*` | ❌ | ❌ | ❌ | ❌ | ❌ |
 | `develop`   | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `main`      | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-> `feature/*`: 빠른 피드백 제공  
+> `feature/*`: 빠른 개발 속도를 위해 테스트 x
 > `develop`: 통합 시나리오 검증  
 > `main`: 빌드 및 아티팩트 생성 포함
 
@@ -113,7 +113,7 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 
 | 레포 | Lint 도구 | Unit Test | Integration Test |
 |------|-----------|-----------|------------------|
-| FE (React) | Prettier | Jest | Cypress 또는 통합 Jest |
+| FE (Next.js) | Prettier | Jest | Cypress 또는 통합 Jest |
 | BE (Spring) | Prettier | JUnit 5 | Spring 통합 테스트 |
 | AI (FastAPI) | flake8 | pytest | pytest + requests |
 
