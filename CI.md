@@ -93,7 +93,7 @@ CI 도입을 통해 수작업 빌드 및 테스트에서 발생하던 **품질 �
 ---
 
 ## 3.3. 파이프라인 구성
-# 📊 3.3.1 CI 파이프라인 다이어그램
+### 📊 3.3.1 CI 파이프라인 다이어그램
 
 ![gitflow-gitflow drawio](https://github.com/user-attachments/assets/aaa03fb3-ce53-46dd-94a4-584d36a1eda8)
 
