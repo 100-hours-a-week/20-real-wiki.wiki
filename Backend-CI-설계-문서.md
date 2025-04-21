@@ -114,5 +114,5 @@ jobs:
 
 ## 테스트 커버리지 (Jacoco)
 - JUnit으로 테스트를 실행한 후, JaCoCo로 커버리지 리포트를 생성함
-- 명령어: `./gradlew test jacocoTestReport`
+- 명령어: `./gradlew jacocoTestReport`
 - 결과 위치:  Artifacts 섹션의 backend-coverage
