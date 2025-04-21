@@ -79,6 +79,7 @@ jobs:
 | Unit Test | pytest로 단위 테스트 수행 | 테스트 실패 시 실패 | `htmlcov/` (커버리지 리포트 포함) |
 | Integration Test | FastAPI 서버에 대한 통합 시나리오 테스트 | 실패 시 실패 | - |
 | Coverage 저장 | HTML 커버리지 리포트 저장 | 단위 테스트 성공시 저장 | GitHub Artifacts: `ai-coverage` |
+| Discord 알림 | CI 결과를 Discord로 전송 | 항상 실행 | - |
 
 ---
 
