@@ -86,6 +86,8 @@ jobs:
 | Build | `npm run build`를 통한 정적 번들링 | 실패 시 중단 | `build/` |
 | Artifact 저장 | 빌드 결과물 저장 | 빌드 성공 시 저장 | GitHub Artifacts: `frontend-build` |
 | Coverage 저장 | Jest 커버리지 리포트 저장 | 단위 테스트 성공시 저장 | GitHub Artifacts: `frontend-coverage` |
+| Discord 알림 | CI 결과를 Discord로 전송 | 항상 실행 | - |
+
 ---
 ## Secrets 설정
 |이름 | 용도 |
