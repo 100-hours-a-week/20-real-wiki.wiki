@@ -186,7 +186,10 @@ GitHub Actions를 통해 실행된 각 빌드의 상세 결과는 다음 경로�
 
 # 🛠️ 3. 설정 및 스크립트 명세
 
-## 3.1 스크립트 명세
+## 3.1 [Backend Repository](CI/Backend)
+## 3.2 [Frontend Repository](CI/Frontend)
+## 3.3 [AI Repository](CI/AI)
+
 ### (1) fe repo
 
 ```jsx
@@ -355,6 +358,7 @@ jobs:
 
  
 
+## 3.2 CI 파이프라인 단계 요약표
 ## 3.2 CI 파이프라인 단계 요약표
 
 ### (1) fe repo
