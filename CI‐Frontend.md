@@ -1,4 +1,4 @@
-# CI-Frontend
+# Frontend CI 설계 문서
 
 ## 개요
 - **레포지토리:** [100-hours-a-week/20-real-fe](https://github.com/100-hours-a-week/20-real-fe)
