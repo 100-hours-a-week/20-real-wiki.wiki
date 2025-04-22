@@ -194,15 +194,15 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 
 <br>
 
-GitHub Main Branch Merge <br>
-↓ <br>
-CI (Build, Test) <br>
-↓ <br>
-CD (SSH 접속 + 배포 스크립트 실행) <br>
-↓ <br>
-서비스 기동 + 헬스체크 <br>
-↓ <br>
-성공 → 트래픽 유지 / 실패 → 롤백 + 알림 <br>
+> GitHub Main Branch Merge <br>
+> ↓ <br>
+> CI (Build, Test) <br>
+> ↓ <br>
+> CD (SSH 접속 + 배포 스크립트 실행) <br>
+> ↓ <br>
+> 서비스 기동 + 헬스체크 <br>
+> ↓ <br>
+> 성공 → 트래픽 유지 / 실패 → 롤백 + 알림 <br>
 
 ## 3-2. 단계별 처리
 
