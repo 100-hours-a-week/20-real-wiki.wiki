@@ -153,7 +153,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 | 역할 | 사용 클라우드 | 세부 설명 |
 | --- | --- | --- |
 | AI 모델 서빙 (FastAPI) | GCP | 고성능 연산(GPU 등)을 요하는 AI 모델 실행을 위해 GCP 인스턴스 사용 |
-| 프론트엔드 (Nest.js + Nginx) | AWS | EC2 기반 Nginx로 정적 파일 서빙, 비용 및 접근성 고려 |
+| 프론트엔드 (Next.js + Nginx) | AWS | EC2 기반 Nginx로 정적 파일 서빙, 비용 및 접근성 고려 |
 | 백엔드 (Spring Boot) | AWS | EC2에서 jar 실행 |
 | 데이터베이스 (MySQL) | AWS | EC2에서 MySQL 설치 및 관리 |
 
@@ -173,7 +173,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
     - 초기 비용 절감 및 간단한 운영을 위해 단일 인스턴스로 구성 (t3.small)
     - 실행 서비스
         - Nginx: 프론트 정적 파일 서빙
-        - NestJS: SSR 렌더링
+        - NextJS: SSR 렌더링
         - Spring Boot: 백엔드 API
         - MySQL: DB
     - 인스턴스에 정적 IP 주소 할당
@@ -210,7 +210,7 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | --- | --- |
 | 배포 방식 | 스크립트 기반 빅뱅 수작업 배포 |
 | 배포 환경 | GCP (GCE - GPU 모델), AWS (EC2 - FE/BE/DB) |
-| 배포 대상 | 프론트엔드 (Nest.js + Nginx), 백엔드 (Spring Boot), DB (MySQL), AI 모델 (FastAPI) |
+| 배포 대상 | 프론트엔드 (Next.js + Nginx), 백엔드 (Spring Boot), DB (MySQL), AI 모델 (FastAPI) |
 | 업로드 방식 | FTP (로컬 → EC2, GCE) |
 | 실행 방식 | EC2 및 GCE 내 스크립트 실행 (`deploy_ec2.sh`, `deploy_gce.sh`) |
 | 다운타임 | - 정적 파일 교체 시 발생 (약 20초)
