@@ -204,7 +204,7 @@ CI/CD 파이프라인은 단순한 자동화를 넘어서, **배포 품질과 �
 > ↓ <br>
 > CI (Build, Test) <br>
 > ↓ <br>
-> CD (SSH 접속 + 배포 스크립트 실행) <br>
+> CD (S3 업로드 + CodeDeploy 트리거) <br>
 > ↓ <br>
 > 서비스 기동 + 헬스체크 <br>
 > ↓ <br>
