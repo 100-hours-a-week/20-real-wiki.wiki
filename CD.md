@@ -18,7 +18,13 @@
 >    - [3-2. 단계별 처리](#3-2-단계별-처리)
 > - [4. ⚙️ GitHub Actions 워크플로우 및 배포 스크립트](#4-%EF%B8%8F-github-actions-워크플로우-및-배포-스크립트)
 >    - [4-1. GitHub Actions - **cd.yml** 요약](#4-1-github-actions---cdyml-요약)
->    - [4-2. 인스턴스 내부 - **deploy.sh** 요약](#4-2-인스턴스-내부---deploysh-요약)
+>    - [4-2. Next.js + Nginx - **appspec.yml** 요약](#4-2-nextjs--nginx---appspecyml-요약)
+>    - [4-3. Spring Boot - **appspec.yml** 요약](#4-3-spring-boot---appspecyml-요약)
+>    - [4-4. FastAPI - **appspec.yml** 요약](#4-4-fastapi---appspecyml-요약)
+> - [5. Hook Scripts 예시](#5-hook-scripts-예시)
+>    - [5-1. Next.js](#5-1-nextjs)
+>    - [5-2. Spring Boot](#5-2-spring-boot)
+>    - [5-3. FastAPI](#5-3-fastapi)
 
 # 1. 🚀 CD 도입 보고서 <br>
 
@@ -429,7 +435,7 @@ echo "🔍 Validating Spring Boot..."
 curl -f http://localhost:8080/healthcheck || exit 1
 ```
 
-## 5-3. fastAPI
+## 5-3. FastAPI
 ```bash
 # start_fastapi.sh
 #!/bin/bash
