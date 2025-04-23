@@ -164,7 +164,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 
 # 📐 2. 빅뱅 배포 아키텍처 다이어그램
 
-![ktb_final-BigBang_아키텍처_다이어그램](https://github.com/user-attachments/assets/d7b8c94d-ac80-46fc-8692-e00152c05b7c)
+![ktb final-BigBang 아키텍처 다이어그램](https://github.com/user-attachments/assets/5b317199-beae-436c-8f0f-e137b3d5bf9b)
 
 ## 2.1. 구성 요소 설명
 
