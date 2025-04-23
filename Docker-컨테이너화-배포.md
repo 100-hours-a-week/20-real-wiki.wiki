@@ -1,7 +1,39 @@
 
 ![ktb final-(new)Docker 아키텍처 drawio](https://github.com/user-attachments/assets/f11d3a4f-59cd-43cb-a84d-fc3a20fc5b01)
 
+# 이미지 빌드 및 관리 전략
 
+1. Dockerfile 관리
+
+각 리포지토리 루트에 `Dockerfile` 지정하여 관리
+
+2. CI/CD자동화
+
+| 단계 | 구성 | 설명 |
+| --- | --- | --- |
+| **1. GitHub Actions** | Dockerfile 기반 이미지 빌드 | `docker build -t $IMAGE_NAME .` |
+| **2. 이미지 서명** | `cosign` Keyless Signing 사용 | `cosign sign --keyless $KEY $IMAGE_NAME` |
+| **3. ECR 푸시** | ECR 저장소에 이미지 업로드 | `docker push $IMAGE_NAME` |
+| **4. 이미지 검증** | OIDC 인증서를 사용해 이미지 검증 | `cosign verify --certificate` |
+| **5. EC2 배포** | `docker pull` + `docker run` | CodeDeploy로 배포 |
+| **6. 로그 수집** | Docker 로그 → CloudWatch Logs | 서비스별 로그 그룹 분리 |
+| **7. 알림 전송** | 배포 성공/실패 → Discord | Discord Webhook 사용 (`POST /webhook`) |
+
+3. 태깅 정책
+
+| 브랜치 | 환경 | 태그 형식 | 용도 | 태깅 정책 |
+| --- | --- | --- | --- | --- |
+| `dev` | dev | `dev-{commit}` | 개발 서버용, 통합 테스트 | PR merge → 자동 태깅 |
+| `main` | prod | `main-{commit}` | 운영 서버용, 배포 추적 | PR merge → 자동 태깅 |
+| `v1.0.0` | prod | `v1.0.0` | 릴리즈 버전 관리, 롤백 기준 | GitHub → Releases → "Draft a new release” → 자동 태깅 |
+
+4. 저장소
+- AWS ECR에 서비스 단위 저장소 및 태그 분리하여 관리
+- ex: `ecr.repo/fe-app`, `ecr.repo/be-app`, `ecr.repo/ai-app`
+
+5.  서명 
+- 운영용 이미지에 대해 cosign 서명 자동화 (main 브랜치 배포 시 서명 후 push)
+- 서명 키는 OIDC 연동 + GitHub Actions 내부 Keyless Signing으로 관리
 <br>
 
 ## 🐳 Docker 기술 구성 명세서 (프레임워크별)
