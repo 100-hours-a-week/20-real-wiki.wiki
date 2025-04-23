@@ -177,8 +177,19 @@ project-root/
 │   └── Dockerfile (FastAPI)
 ```
 
+### ✅ 실행 환경 설정 (MAC 기준)
+> 1. Docker Desktop 설치
+> 2. Docker Compose 설치
+> ```bash
+> sudo rm /usr/local/bin/docker-compose
+> sudo ln -s /Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose /usr/local/bin/docker-compose
+> docker-compose --version
+> ```
+
 ### ✅ 실행 명령어
 ```bash
-docker-compose build
-docker-compose up
+# 실행
+docker-compose up -d 
+# 중지
+docker-compose down
 ```
