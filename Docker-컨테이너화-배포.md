@@ -13,7 +13,7 @@
 > 💡 **역할**: SSR 페이지 렌더링 및 정적 파일 제공  
 > 💡 **Host Port**: 3000  
 > 💡 **Container Port**: 3000  
-> 💡 **환경변수 예시**: `NODE_ENV=production`, `EXPOSE=3000`
+> 💡 **환경변수 예시**: `NODE_ENV=production`, `EXPOSE=3000` 등
 
 ### 📦 Dockerfile
 
