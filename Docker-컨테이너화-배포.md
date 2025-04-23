@@ -186,10 +186,14 @@ project-root/
 > docker-compose --version
 > ```
 
-### ✅ 실행 명령어
+### ✅ Docker-Compose 명령어
 ```bash
 # 실행
 docker-compose up -d 
 # 중지
 docker-compose down
+# 컨테이너 상태 확인
+docker-compose ps
+# 로그 확인
+docker-compose logs
 ```
