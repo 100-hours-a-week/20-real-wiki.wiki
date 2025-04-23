@@ -4,9 +4,9 @@
 
 ---
 # 설계 문서
-## [1. BigBang](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-방식-수작업-배포-설계)
-## [2. CI](https://github.com/100-hours-a-week/20-real-wiki/wiki/CI)
-## [3. CD](https://github.com/100-hours-a-week/20-real-wiki/wiki/CD)
+### [1. BigBang](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-방식-수작업-배포-설계)
+### [2. CI](https://github.com/100-hours-a-week/20-real-wiki/wiki/CI)
+### [3. CD](https://github.com/100-hours-a-week/20-real-wiki/wiki/CD)
 
 ## 📐 01. 아키텍처 개요
 
