@@ -50,7 +50,7 @@ CMD ["npm", "start"]
 > 💡 **Container Port**: 8080  
 > 💡 **환경변수 예시**: `SPRING_PROFILES_ACTIVE=prod`, `DB_HOST=root` 등
 
-### 📦 Dockerfile (멀티 스테이지 빌드)
+### 📦 Dockerfile
 
 ```dockerfile
 # 🔹 1단계: 빌드 스테이지
