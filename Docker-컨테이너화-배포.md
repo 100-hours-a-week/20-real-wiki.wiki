@@ -176,3 +176,9 @@ project-root/
 ├── ai/
 │   └── Dockerfile (FastAPI)
 ```
+
+### ✅ 실행 명령어
+```bash
+docker-compose build
+docker-compose up
+```
