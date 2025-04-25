@@ -1,5 +1,6 @@
 
-![ktb final-(new)Docker 아키텍처 drawio (1)](https://github.com/user-attachments/assets/727ebaa4-f5cf-4c3b-bd4b-fc548ba64cc7)
+![ktb final-(new)Docker 아키텍처 drawio (1)](https://github.com/user-attachments/assets/44f031e1-2bb2-43d6-96d6-be88af275c35)
+
 
 
 
