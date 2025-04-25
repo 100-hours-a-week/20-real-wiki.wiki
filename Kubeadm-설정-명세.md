@@ -204,9 +204,11 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 
 ---
 
-## 2.8. 배포 전략
+## 2.8. CI/CD 전략
+### 2.8.1 CI/CD 다이어그램
+![ktb final-kubeadm CI_CD 다이어그램 drawio (1)](https://github.com/user-attachments/assets/47bbc33e-8f0d-4d3b-9e7b-e55a4a048a1f)
 
-### 2.8.1 ArgoCD 구조 및 배포 방식
+### 2.8.2 ArgoCD 구조 및 배포 방식
 
 - GitOps 방식으로 모든 리소스 배포는 GitHub 저장소 기준
 - ArgoCD는 Helm 기반 애플리케이션을 추적하며, HelmRelease 또는 Application CRD 기반 배포
@@ -217,7 +219,7 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 | **Application CRD** | ArgoCD가 기본으로 사용하는 방식. Helm Chart도 이 안에서 values 설정 포함해서 직접 관리함. | `argocd-app.yaml` 안에 `helm:` 설정이 포함됨 |
 | **HelmRelease (CRD)** | `Helm Controller`(예: Flux, Helm Operator)가 설치된 경우 사용하는 CRD. ArgoCD는 HelmRelease라는 Kubernetes 리소스를 추적함. | HelmRelease 리소스를 Git에 선언해두고 ArgoCD가 이를 배포함 |
 
-### 2.8.2 HPA 설정
+### 2.8.3 HPA 설정
 
 - 각 서비스는 CPU/메모리 기준 HPA 설정 포함
 - 예시: Spring 서비스 기준
