@@ -1,3 +1,4 @@
+### [0. 공통 도메인 테크스펙](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BFE%5D-%EA%B3%B5%ED%86%B5-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 ### [1. 공지 도메인 테크스펙](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BFE%5D-%EA%B3%B5%EC%A7%80-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 ### [2. 뉴스 도메인 테크스펙](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BFE%5D-%EB%89%B4%EC%8A%A4-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 ### [3. 위키 도메인 테크스펙](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BFE%5D-%EC%9C%84%ED%82%A4-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
