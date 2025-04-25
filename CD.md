@@ -74,7 +74,7 @@
 
 <br>
 
-![CD Pipeline](https://github.com/user-attachments/assets/3d2c1291-8239-47f1-bf5e-7856d1ac2377)
+![ktb final-CD 파이프라인 drawio](https://github.com/user-attachments/assets/14e8f893-9adf-49f6-90f3-c9e6aa1a378b)
 
 
 <br>
