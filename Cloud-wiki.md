@@ -8,7 +8,7 @@
 ### [2. CI](https://github.com/100-hours-a-week/20-real-wiki/wiki/CI)
 ### [3. CD](https://github.com/100-hours-a-week/20-real-wiki/wiki/CD)
 ### [4. Docker](https://github.com/100-hours-a-week/20-real-wiki/wiki/Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)
-### [Kubeadm 설정명세](https://github.com/100-hours-a-week/20-real-wiki/wiki/kubeadm-%EC%84%A4%EC%A0%95-%EB%AA%85%EC%84%B8)
+### [5. Kubeadm](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
 ## 📐 01. 아키텍처 개요
 
 ### 시스템 구성도
