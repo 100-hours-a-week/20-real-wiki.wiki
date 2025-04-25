@@ -10,7 +10,13 @@
 
 ## 2.2. 클러스터 구조 개요
 
-### 2.2.1 전체 아키텍처 개요
+### 2.2.1 아키텍처 다이어그램
+![ktb final-Kubeadm 아키텍처 drawio](https://github.com/user-attachments/assets/5aa365ad-721a-4c44-9ba2-71df7fb2ba93)
+
+### 2.2.2 클러스터 다이어그램
+![ktb final-Kubeadm 아키텍처 drawio (1)](https://github.com/user-attachments/assets/5cfb2a1b-8270-4bb6-b3b6-eb4826c6facc)
+
+### 2.2.3 아키텍처 개요
 
 | 항목 | 구성 |
 | --- | --- |
@@ -19,15 +25,14 @@
 | 네트워크 구성 | 동일 VPC, 동일 보안 그룹 |
 | CNI 플러그인 | Calico 기반 오버레이 네트워크 |
 
-### 2.2.2 노드 구성 및 역할
+### 2.2.4 노드 구성 및 역할
 
 | 노드 | 구성 요소 및 역할 |
 | --- | --- |
 | **Master Node (EC2_1)** | kube-apiserver, etcd, scheduler, controller-manager, CoreDNS 관리ArgoCD, Helm 서버 측 배포 주체 |
 | **Worker Node 1~N (EC2_2, EC2_3)** | Frontend, Backend 서비스 Pod 실행, Prometheus, Grafana(dev), Fluent Bit, Loki 실행, NGINX Ingress Controller 배포 대상  |
 
-### 2.2.3 주요 구성 요소
-
+### 2.2.5 주요 구성 요소
 | 구성 요소 | 역할 |
 | --- | --- |
 | **Ingress** | NGINX Ingress Controller를 통한 서비스별 라우팅 |
@@ -182,15 +187,17 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 ---
 
 ## 2.7. 모니터링/로깅 구성
+### 2.7.1 모니터링 구성 다이어그램
+![ktb final-Kubeadm 아키텍처 drawio (2)](https://github.com/user-attachments/assets/845412ea-4a32-4f26-8916-f46013dae546)
 
-### 2.7.1 Fluent Bit → Loki → Grafana
+### 2.7.2 Fluent Bit → Loki → Grafana
 
 - Fluent Bit은 데몬셋(각 노드에 설치)으로, `/var/log/containers/*.log`를 수집
 - 로그를 Loki로 전송하며, Loki는 이를 시계열로 저장
 - Grafana는 Loki와 연결해 쿼리 기반 대시보드 및 시각화를 지원
 - Loki는 S3 연동을 통해 장기 저장도 가능함 (`boltdb-shipper` + S3 백엔드)
 
-### 2.7.2 Prometheus 메트릭 수집
+### 2.7.3 Prometheus 메트릭 수집
 
 - Node Exporter와 Kubelet 메트릭을 통해 노드/Pod 리소스 수집
 - Spring 서비스는 Micrometer + Actuator를 통해 `/actuator/prometheus` 엔드포인트 노출
