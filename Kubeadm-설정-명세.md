@@ -1,5 +1,5 @@
 
-### 1. 개요 (Overview)
+## 2.1. 개요 
 
 본 문서는 AWS EC2 인스턴스를 기반으로 Kubeadm을 이용하여 Kubernetes 멀티 노드 클러스터를 수동으로 구축한 구조에 대한 설정 명세서이다. 이 문서는 클러스터의 목적, 적용 대상, 구조 및 주요 구성 요소를 정의하며, 향후 운영 자동화 및 고도화를 위한 기준 자료로 활용될 수 있다.
 
@@ -8,9 +8,9 @@
 
 ---
 
-### 2. 클러스터 구조 개요
+## 2.2. 클러스터 구조 개요
 
-### 2.1 전체 아키텍처 개요
+### 2.2.1 전체 아키텍처 개요
 
 | 항목 | 구성 |
 | --- | --- |
@@ -19,14 +19,14 @@
 | 네트워크 구성 | 동일 VPC, 동일 보안 그룹 |
 | CNI 플러그인 | Calico 기반 오버레이 네트워크 |
 
-### 2.2 노드 구성 및 역할
+### 2.2.2 노드 구성 및 역할
 
 | 노드 | 구성 요소 및 역할 |
 | --- | --- |
 | **Master Node (EC2_1)** | kube-apiserver, etcd, scheduler, controller-manager, CoreDNS 관리ArgoCD, Helm 서버 측 배포 주체 |
 | **Worker Node 1~N (EC2_2, EC2_3)** | Frontend, Backend 서비스 Pod 실행, Prometheus, Grafana(dev), Fluent Bit, Loki 실행, NGINX Ingress Controller 배포 대상  |
 
-### 2.3 주요 구성 요소
+### 2.2.3 주요 구성 요소
 
 | 구성 요소 | 역할 |
 | --- | --- |
@@ -39,15 +39,15 @@ Dev: Micrometer+Actuator+Prometheus+Grafana 활용(메트릭 수집) |
 
 ---
 
-### 3. EC2 인스턴스 및 초기 설정
+## 2.3. EC2 인스턴스 및 초기 설정
 
-### 3.1 인스턴스 구성
+### 2.3.1 인스턴스 구성
 
 - **인스턴스 타입**: t3.medium (이상)
 - **AMI**: Ubuntu 22.04 LTS (HVM)
 - **VPC/서브넷 구성**: 프라이빗 Nat 서브넷 (Master, Worker)
 
-### 3.2 보안 그룹 오픈 포트 구성
+### 2.3.2 보안 그룹 오픈 포트 구성
 
 | 노드 유형 | 포트 | 목적 |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Dev: Micrometer+Actuator+Prometheus+Grafana 활용(메트릭 수집) |
 | 모두 | 22 | SSH 접속 |
 | 모두 | 80, 443 | HTTP/HTTPS (Ingress용 ALB 등) |
 
-### 3.3 user_data 초기화 스크립트
+### 2.3.3 user_data 초기화 스크립트
 
 ```bash
 #!/bin/bash
@@ -92,9 +92,9 @@ apt-mark hold kubelet kubeadm kubectl
 
 ---
 
-### 4. Kubeadm 클러스터 설정
+## 2.4. Kubeadm 클러스터 설정
 
-### 4.1 Master 노드 초기화
+### 2.4.1 Master 노드 초기화
 
 - 명령어:
 
@@ -104,7 +104,7 @@ sudo kubeadm init --pod-network-cidr=192.168.0.0/16
 
 - 목적: Calico CNI를 위한 CIDR 지정 및 초기 마스터 노드 설정
 
-### 4.2 Worker 노드 조인
+### 2.4.2 Worker 노드 조인
 
 - 명령어:
 
@@ -115,7 +115,7 @@ sudo kubeadm join <MASTER_IP>:6443 --token <TOKEN> \
 
 - 토큰은 `kubeadm token create`로 생성 가능 (기한: 24시간)
 
-### 4.3 kubeconfig 설정
+### 2.4.3 kubeconfig 설정
 
 ```
 mkdir -p $HOME/.kube
@@ -123,7 +123,7 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-### 4.4 CNI 설치
+### 2.4.4 CNI 설치
 
 - 명령어:
 
@@ -135,9 +135,9 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 
 ---
 
-### 5. 서비스 구성 명세
+## 2.5. 서비스 구성 명세
 
-### 5.1 서비스별 설정
+### 2.5.1 서비스별 설정
 
 | 서비스 | 컨테이너 이미지 | 환경변수 | 포트 |
 | --- | --- | --- | --- |
@@ -152,39 +152,45 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 
 ---
 
-### 6. Helm Chart 관리
+## 2.6. Helm Chart 관리
 
-### 6.1 Helm Provider 구성 (Terraform)
+### 2.6.1 Helm Provider 구성 (Terraform)
 
 - Terraform의 Helm provider를 사용해 클러스터 외부에서 Helm Chart를 설치
 - kubeadm 환경에서는 `helm install` 명령을 직접 수행하거나, provider로 관리
 - EKS와 달리 kubeconfig를 수동 구성해야 하며, OIDC 기반 인증이 아닌 토큰 기반 혹은 static config 필요
 
-### 6.2 Helm Chart 목록 및 버전
+### 2.6.2 Helm Chart 목록 및 버전
 
-| 컴포넌트 | Chart 이름 or App 경로 | 버전 or Git Revision | 설치 위치 (Namespace) | 설치 방식 |
+| 컴포넌트 | Chart 이름 | 버전 | 설치 위치 | 설치 방식 |
 | --- | --- | --- | --- | --- |
 | ArgoCD | argo-cd | 5.x | argocd | Helm (Terraform) |
 | Prometheus | kube-prometheus-stack | 45.x | monitoring | Helm |
 | Grafana | grafana | 10.x | monitoring | Helm |
 | Loki | loki | 2.x | logging | Helm |
 | Fluent Bit | fluent-bit | 2.x | logging | Helm |
+
+
+### 2.6.3 ArgoCD로 배포되는 서비스 목록
+
+| 서비스 | Git 경로 | Git Revision | 설치 위치 (Namespace) | 설치 방식 |
+| --- | --- | --- | --- | --- |
 | Next.js | charts/fe-app | `main` | dev / prod | ArgoCD + Helm |
 | Spring Boot | charts/be-app | `main` | dev / prod | ArgoCD + Helm |
 | FastAPI | charts/ai-app | `main` | dev / prod | ArgoCD + Helm |
 
 ---
 
-### 7. 모니터링/로깅 구성
+## 2.7. 모니터링/로깅 구성
 
-### 7.1 Fluent Bit → Loki → Grafana
+### 2.7.1 Fluent Bit → Loki → Grafana
 
 - Fluent Bit은 데몬셋(각 노드에 설치)으로, `/var/log/containers/*.log`를 수집
 - 로그를 Loki로 전송하며, Loki는 이를 시계열로 저장
 - Grafana는 Loki와 연결해 쿼리 기반 대시보드 및 시각화를 지원
 - Loki는 S3 연동을 통해 장기 저장도 가능함 (`boltdb-shipper` + S3 백엔드)
 
-### 7.2 Prometheus 메트릭 수집
+### 2.7.2 Prometheus 메트릭 수집
 
 - Node Exporter와 Kubelet 메트릭을 통해 노드/Pod 리소스 수집
 - Spring 서비스는 Micrometer + Actuator를 통해 `/actuator/prometheus` 엔드포인트 노출
@@ -193,9 +199,9 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 
 ---
 
-### 8. 배포 전략
+## 2.8. 배포 전략
 
-### 8.1 ArgoCD 구조 및 배포 방식
+### 2.8.1 ArgoCD 구조 및 배포 방식
 
 - GitOps 방식으로 모든 리소스 배포는 GitHub 저장소 기준
 - ArgoCD는 Helm 기반 애플리케이션을 추적하며, HelmRelease 또는 Application CRD 기반 배포
@@ -206,7 +212,7 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 | **Application CRD** | ArgoCD가 기본으로 사용하는 방식. Helm Chart도 이 안에서 values 설정 포함해서 직접 관리함. | `argocd-app.yaml` 안에 `helm:` 설정이 포함됨 |
 | **HelmRelease (CRD)** | `Helm Controller`(예: Flux, Helm Operator)가 설치된 경우 사용하는 CRD. ArgoCD는 HelmRelease라는 Kubernetes 리소스를 추적함. | HelmRelease 리소스를 Git에 선언해두고 ArgoCD가 이를 배포함 |
 
-### 8.2 HPA 설정
+### 2.8.2 HPA 설정
 
 - 각 서비스는 CPU/메모리 기준 HPA 설정 포함
 - 예시: Spring 서비스 기준
@@ -232,16 +238,16 @@ spec:
           averageUtilization: 60
 ```
 
-### 8.3 PVC 구성
+### 2.8.3 PVC 구성
 
 - Prometheus는 메트릭 장기 저장을 위해 PVC 연결 (`/prometheus`)
 - PVC는 `standard` 스토리지 클래스 기준 5Gi ~ 20Gi로 설정 (EBS 사용)
 
 ---
 
-### 9. 보안 및 운영 설정
+## 2.9. 보안 및 운영 설정
 
-### 9.1 네임스페이스 전략
+### 2.9.1 네임스페이스 전략
 
 - **dev / prod 환경 분리**:
     - Kubernetes 네임스페이스를 `dev`, `prod`로 구분하여 리소스 간 격리
@@ -249,14 +255,14 @@ spec:
     - Helm values 파일도 dev/prod 별도로 관리 (`values-dev.yaml`, `values-prod.yaml`)
     - RBAC 및 리소스 쿼리 시 혼선을 줄이고, 운영자/개발자의 권한을 구분할 수 있음
 
-### 9.2 서비스 디스커버리
+### 2.9.2 서비스 디스커버리
 
 - CoreDNS는 클러스터 내 서비스 이름 기반의 DNS 해석을 담당
     - 예: `http://backend.dev.svc.cluster.local` 형식으로 접근 가능
     - 모든 Pod와 서비스는 DNS 등록을 통해 통신 가능
     - 별도 설정 없이 kubeadm 설치 시 CoreDNS 자동 구성됨
 
-### 9.3 접근 제어 및 RBAC
+### 2.9.3 접근 제어 및 RBAC
 
 - RBAC(Role-Based Access Control)을 통해 사용자/서비스 계정별 권한 분리
     - `admin-role`: 클러스터 관리자용, 모든 네임스페이스에서 리소스 제어 가능
@@ -266,22 +272,22 @@ spec:
 
 ---
 
-### 10. 기타 운영 전략
+## 2.10. 기타 운영 전략
 
-### 10.1 Bastion 접근 구성
+### 2.10.1 Bastion 접근 구성
 
 - 클러스터 외부 접근은 Bastion EC2를 통해 제한
     - 마스터/워커노드는 Private Subnet에 배치하여 직접 SSH 차단
     - Bastion만 Public Subnet에 위치하며, 특정 IP에만 포트 22 개방
 
-### 10.2 백업 전략
+### 2.10.2 백업 전략
 
 - **Grafana**: 대시보드는 JSON 내보내기 및 Git 관리
 - **Loki**: S3 연동을 통해 로그 장기 저장
 - **Prometheus**: 장기 보존이 필요한 경우 EBS-backed PVC 설정 (최소 20Gi)
 - **Kubernetes 리소스**: Helm Chart 및 Kustomize 기반 Git 저장소에 원천 상태 보존 (GitOps)
 
-### 10.3 클러스터 운영 정책
+### 2.10.3 클러스터 운영 정책
 
 - 클러스터는 비용 절감을 위해 **시간대별 운영**
     - 오전 9시 ~ 오후 6시까지만 인스턴스 유지, 이후 자동 종료
