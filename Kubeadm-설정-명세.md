@@ -37,8 +37,7 @@
 | --- | --- |
 | **Ingress** | NGINX Ingress Controller를 통한 서비스별 라우팅 |
 | **CI/CD** | ArgoCD 기반 GitOps 배포 |
-| **모니터링** | Prod: Prometheus + Grafana + Loki + Fluent Bit 활용 (메트릭 + 로그 수집)
-Dev: Micrometer+Actuator+Prometheus+Grafana 활용(메트릭 수집) |
+| **모니터링** | Prod: Prometheus + Grafana + Loki + Fluent Bit 활용 (메트릭 + 로그 수집) <br> Dev: Micrometer+Actuator+Prometheus+Grafana 활용(메트릭 수집) |
 | **Helm** | Helm Chart 기반 서비스 배포 및 설정 관리 |
 | **보안** | NAT Gateway + Bastion Host를 통한 SSH 접속 제어, RBAC 및 네임스페이스 분리 관리 |
 
