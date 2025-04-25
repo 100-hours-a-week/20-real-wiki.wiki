@@ -182,8 +182,6 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 | --- | --- | --- | --- | --- |
 | Next.js | charts/fe-app | `main` | dev / prod | ArgoCD + Helm |
 | Spring Boot | charts/be-app | `main` | dev / prod | ArgoCD + Helm |
-| FastAPI | charts/ai-app | `main` | dev / prod | ArgoCD + Helm |
-
 ---
 
 ## 2.7. 모니터링/로깅 구성
