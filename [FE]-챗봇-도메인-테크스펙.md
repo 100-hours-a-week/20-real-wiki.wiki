@@ -21,7 +21,8 @@
         - 채팅을 보내 `POST /chatbots` API 호출
     - 컴포넌트 배치
         
-        ![image.png](attachment:77590196-7779-4e71-b06c-e67a5867a0f7:image.png)
+      <img src="https://github.com/user-attachments/assets/6e04d71c-f25e-41bf-9a8b-20139f740556" width="300" />
+
         
 
 ### 2. 주요 컴포넌트
