@@ -22,7 +22,8 @@
         - `/wiki` → 사용자가 최근 수정 위키 아이템 클릭 시 → `/wiki/{wiki-title}`
     - 컴포넌트 배치
         
-        ![image.png](attachment:b3fd1ba8-2ebc-4ff9-83cf-ba9a3954bb06:image.png)
+      <img src="https://github.com/user-attachments/assets/52fd0186-3631-4c4a-acf6-d108a3264d9e" width="300" />
+
         
 - `/wiki/search/{searchTerm}`: 위키 검색 리스트 페이지
     - 주요 기능: 검색한 위키 결과 조회
@@ -38,7 +39,8 @@
         - `/wiki/search/{searchTerm}` → 사용자가 각 검색 결과/바로 문서로 가기 버튼 클릭 시 → `/wiki/{wiki-title}`
     - 컴포넌트 배치
         
-        ![image.png](attachment:af888573-886a-48b1-87b7-e0fb96a22f8b:image.png)
+      <img src="https://github.com/user-attachments/assets/e1e0c24f-ffd1-47f1-9f38-63e36cb39d0b" width="300" />
+
         
 - `/wiki/{wiki-title}`: 위키 문서 페이지
     - 주요 기능: 위키에 대한 문서 조회
@@ -54,7 +56,8 @@
         - 해당 문서가 있는 경우 → `/wiki/{wiki-title}` →  수정 클릭 시 → `/wiki/{wiki-title}/edit`
     - 컴포넌트 배치
         
-        ![image.png](attachment:7b59ea68-3aec-4446-a019-7da8df8eaf13:image.png)
+      <img src="https://github.com/user-attachments/assets/8244e47f-bf5d-4978-b71a-79515eaa5a42" width="300" />
+
         
 - `/wiki/{wiki-title}/edit`: 위키 생성/수정 페이지
     - 주요 기능
