@@ -21,6 +21,9 @@
 - [Release Planning](https://github.com/100-hours-a-week/20-real-wiki/wiki/Release%E2%80%90Planning)
 - [Sprint Planning](./Sprint‐Planning)
 - [Sprint Backlog](./Sprint‐Backlog)
+- [Review](https://github.com/100-hours-a-week/20-real-wiki/wiki/Review)
+- [Retrospective](https://github.com/100-hours-a-week/20-real-wiki/wiki/Retrospective)
+
 ---
 
 ## 💾 DOCS
