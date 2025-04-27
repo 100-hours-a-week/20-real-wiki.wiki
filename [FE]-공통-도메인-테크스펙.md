@@ -1,4 +1,4 @@
-# **배경 (Background)**
+# **배경**
 
 ## 프로젝트 목표
 
@@ -31,7 +31,8 @@
     - 렌더링 전략: `SSR`
     - 사용 컴포넌트
         - `HomeChatBot` (홈 - 챗봇 섹션)
-        - `HomeBoxItem` (홈 - 오늘의 퀴즈/위키 박스 아이템
+        - `HomeBoxItem` (홈 - 오늘의 퀴즈/위키 박스 아이템)
+        - `HomeSectionHeader` (홈 - 각 섹션의 헤더. 제목과 더보기 버튼)
         - `Carousel` (홈 - 뉴스 캐러솔)
         - `HomeNoticeList` (홈 - 공지 리스트)
     - 라우팅
@@ -50,6 +51,10 @@
             - 로그인/관리자 승인이 되어있다면
                 - `GET /notices` API 호출
                 - `GET /users/notices/unread`, `GET /users/notifications/unread` API 호출(해당 API는 MVP단계에선 API 호출로, 추후 고도화 시 소켓 통신 적용)
+    - 컴포넌트 배치
+        
+        ![image.png](attachment:56a7b985-3a7d-415d-bd4a-b7809316fa14:99b836d1-1577-4ce3-a264-ccafc8429e03.png)
+        
 - `/login`: 로그인 페이지
     - 렌더링 전략: `SSG`
     - 사용 컴포넌트
@@ -126,10 +131,9 @@
         - `currentIndex`
             - 현재 보여주고 있는 슬라이드의 위치를 나타냄
         - `autoPlayTimer`
-            - `autoPlay`가 true일 때, 일정 간격으로 슬라이드를 자동 전환하기 위한 타이머
-            - `interval` 값이 존재할 경우 해당 시간(ms)마다 실행됨
+            - `autoPlay`가 true일 때, `interval` 간격으로 슬라이드를 자동 전환하기 위한 타이머
         - `onClick`
-            - 각 아이템 클릭 시 호출. 부모에게 콜백
+            - 각 아이템 클릭 시 호출. 부모에게 콜백하여 해당 요소 상세로 라우팅
         - `handleNext`/`handlePrev`
             - 다음/이전 슬라이드로 이동
     - 사용 예시
@@ -165,7 +169,7 @@
         ```
         
     - 내부 상태 & 이벤트
-        - 각 아이템 클릭 시 onClick(id) 호출하여 부모에게 콜백
+        - 각 아이템 클릭 시 onClick(id) 호출하여 부모에게 콜백하여 해당 요소 상세로 라우팅
     - 사용 예시
         
         ```tsx
@@ -254,11 +258,11 @@
         - gcTime: 1분
         - refetchInterval: 1분
     - 최신 뉴스 목록 조회  `GET /news`
-        - staleTime: 5분
+        - staleTime: 10분
         - gcTime: 10분
     - 최신 공지 목록 조회 `GET /notices`
-        - staleTime: 5분
-        - gcTime: 10분
+        - staleTime: 30초
+        - gcTime: 5분
 
 ## **API 연동**
 
