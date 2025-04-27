@@ -23,7 +23,8 @@
     - 라우팅: `/news` → 사용자가 뉴스 아이템 클릭 시 → `/news/{id}`
     - 컴포넌트 배치
         
-        ![image.png](attachment:095d5f5e-6ee6-4f80-924d-89d006f016c8:image.png)
+      <img src="https://github.com/user-attachments/assets/428403f4-21f2-4963-80a1-9d4be111206d" width="300" />
+
         
 - `/news/{id}`: 뉴스 상세 페이지
     - 주요 기능: 뉴스 상세
@@ -39,8 +40,8 @@
         - 댓글을 스크롤하여 페이지네이션. `GET /news/{id}/comments` API 호출
     - 컴포넌트 배치
         
-        ![image.png](attachment:21f4539e-a6e5-409c-aa17-2937aa232420:image.png)
-        
+      <img src="https://github.com/user-attachments/assets/30805d74-9948-4e05-9a07-fcd4dc173c8f" width="300" />
+ 
 
 ### 2. 주요 컴포넌트
 
