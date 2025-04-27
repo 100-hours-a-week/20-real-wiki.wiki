@@ -53,7 +53,8 @@
                 - `GET /users/notices/unread`, `GET /users/notifications/unread` API 호출(해당 API는 MVP단계에선 API 호출로, 추후 고도화 시 소켓 통신 적용)
     - 컴포넌트 배치
         
-        ![image.png](attachment:56a7b985-3a7d-415d-bd4a-b7809316fa14:99b836d1-1577-4ce3-a264-ccafc8429e03.png)
+      <img src="https://github.com/user-attachments/assets/76fc176d-c41e-4313-850c-de0ab7975c98" width="300" />
+
         
 - `/login`: 로그인 페이지
     - 렌더링 전략: `SSG`
