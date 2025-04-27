@@ -1,3 +1,12 @@
+# **배경**
+
+## 프로젝트 목표
+
+사용자에게 카카오테크 부트캠프와 관련된 최신 소식들을 재미있게 전달하기 위해,
+페이지네이션 기반의 뉴스 목록을 구현하고, 정적/동적 렌더링 전략을 적절히 분리하여 초기 로딩 속도를 개선한다.
+
+# 설계 및 기술 자료
+
 ## 주요 페이지 / 컴포넌트 구조
 
 ### 1. 페이지
@@ -12,13 +21,26 @@
         - 페이지 진입 시 `GET /news`, `GET /news/popular` API 호출
         - 게시글을 스크롤하여 페이지네이션. `GET /news` API 호출
     - 라우팅: `/news` → 사용자가 뉴스 아이템 클릭 시 → `/news/{id}`
+    - 컴포넌트 배치
+        
+        ![image.png](attachment:095d5f5e-6ee6-4f80-924d-89d006f016c8:image.png)
+        
 - `/news/{id}`: 뉴스 상세 페이지
     - 주요 기능: 뉴스 상세
     - 사용컴포넌트
-        - `PostDetail`, `PostCommentList`, `PostCommentItem`, `LoadingIndicator`, `Button`, `IconButton` 등
+        - `PostDetail` (게시글 상세)
+        - `PostHeader` (게시글 상세 중 제목과 같은 정보와 요약)
+        - `MarkdownViewer` (게시글 본문 - 마크다운)
+        - `PostCommentList` (게시글 댓글 리스트)
+        - `PostCommentItem` (게시글 댓글 아이템)
+        - `Carousel`, `LoadingIndicator`, `Button`, `IconButton`, `Input`
     - 데이터 로딩 시점
         - 페이지 진입 시 `GET /news/{id}`, `GET /news/{id}/comments` API 호출
         - 댓글을 스크롤하여 페이지네이션. `GET /news/{id}/comments` API 호출
+    - 컴포넌트 배치
+        
+        ![image.png](attachment:21f4539e-a6e5-409c-aa17-2937aa232420:image.png)
+        
 
 ### 2. 주요 컴포넌트
 
@@ -101,7 +123,7 @@
         - `imageUrl` **(required)**: 뉴스 이미지 URL
         - `commentCount` (required): 댓글 수
         - `userRead` **(required)**: 유저의 뉴스 조회 여부
-        - `onClick` **(required)**: 아이템 클릭 시 부모에게 알리는 콜백
+        - `onClick` **(required)**: 아이템 클릭 시 부모에게 알리는 콜백. 뉴스 상세로 라우팅
     - 내부 상태 & 이벤트
         - 아이템 클릭 시 `onTap(id)` 호출
     - 사용 예시
@@ -210,7 +232,7 @@
         - `createdAt` **(required)**: 댓글 작성 일자
         - `onDelete` (**optional**): 댓글 삭제 버튼 클릭 시 호출되는 콜백 함수
     - 내부 상태 & 이벤트
-        - 본인 게시글의 경우 삭제 버튼이 보이며 삭제 버튼 클릭 시 `DELETE /news/{id}/comments/{id}` API 호출
+        - 본인 댓글의 경우 삭제 버튼이 보이며 삭제 버튼 클릭 시 `DELETE /news/{id}/comments/{id}` API 호출
     - 에러 처리 / 엣지 케이스
         - userProfileUrl에서 이미지를 못 불러오는 경우 대체 이미지 사용
         - onDelete가 없는 경우 삭제 버튼 숨김
@@ -221,35 +243,91 @@
 
 ## 상태 관리 전략
 
-- Global State (Zustand Stores)
-    - 전역 상태(사이드바 펼침 여부, 글로벌 모달 열림 여부, 스낵바 등)
 - Storage State(Zustand Persist)
     - 유저의 뉴스 조회 여부
+        
+        ```tsx
+        interface ReadNewsStore {
+          readNewsIds: Set<number>; // 읽은 뉴스 id를 저장
+          markAsRead: (id: number) => void;
+          hasRead: (id: number) => boolean;
+          clearReadNews: () => void;
+        }
+        ```
+        
 - Local State
-    - 컴포넌트 내부 상태(좋아요 토글 상태 등)
+    - 컴포넌트 내부 상태
+        
+        ```tsx
+        // 좋아요 토글 상태
+        const [isLiked, setIsLiked] = useState(false);
+        
+        // 뉴스 리스트 페이지네이션 상태
+        const [newsPagination, setNewsPagination] = useState<{
+          nextCursor: number | null;
+          hasNext: boolean;
+        }>({
+          nextCursor: null,
+          hasNext: true,
+        });
+        
+        // 댓글 리스트 페이지네이션 상태
+        const [commentPagination, setCommentPagination] = useState<{
+          nextCursor: number | null;
+          hasNext: boolean;
+        }>({
+          nextCursor: null,
+          hasNext: true,
+        });
+        ```
+        
 - Server Cache State
-    - API 응답 데이터 캐싱(뉴스 리스트, 뉴스 상세, 댓글 등)
+    - 인기 뉴스 목록 조회 `GET /news?sort=latest`
+        - staleTime: 10분
+        - gcTime: 10분
+    - 최신 뉴스 목록 조회 `GET /news?sort=popular`
+        - staleTime: 30초
+        - gcTime: 5분
+    - 뉴스 상세 조회 `GET /news/{newsId}`
+        - staleTime: 5분
+        - gcTime: 5분
+    - 뉴스 댓글 목록 `GET /news/{newsId}/comments`
+        - staleTime: 10초
+        - gcTime: 5분
 
 ## **API 연동**
 
 - 호출할 백엔드 API 목록: (백엔드 테크 스펙 참조)
-    - GET /news: 뉴스 최신순 목록 조회
-    - GET /news/popular: 인기 뉴스 조회
-    - GET /news/{newsId}: 뉴스 상세 조회
-    - GET /news/{newsId}/comments: 뉴스 댓글 리스트 조회
-    - DELETE /news/{newsId}/comments/{commentId}: 뉴스 댓글 삭제
-    - PUT /news/{newsId}/likes: 뉴스 좋아요 토글
+    - `GET /news`: 뉴스 최신순 목록 조회
+    - `GET /news/popular`: 인기 뉴스 조회
+    - `GET /news/{newsId}`: 뉴스 상세 조회
+    - `GET /news/{newsId}/comments`: 뉴스 댓글 리스트 조회
+    - `DELETE /news/{newsId}/comments/{commentId}`: 뉴스 댓글 삭제
+    - `PUT /news/{newsId}/likes`: 뉴스 좋아요 토글
 - API 호출 처리
     - fetch API 사용
     - 인터셉터 등의 기능을 사용하기 위해 fetch의 래퍼 함수인 fetcher 사용
     - API 요청/응답 상태에 따른 로딩 인디케이터(Spinner, Skeleton UI) 표시
-    - React Query를 활용하여 중복 호출 방지, 캐시 관리, 자동 재요청 등 처리
+    - Tanstack Query를 활용하여 중복 호출 방지, 캐시 관리, 자동 재요청 등 처리
 
 ## 라우팅
 
-- Next.js의 File-based Routing 사용
+- Next.js의 App Router 사용
 - 인가 필요한 페이지 접근 제어(404)
 
 ## 폼 처리 및 유효성 검증
 
 - 댓글 작성 시 500자 초과시 입력 제한
+    
+    ```tsx
+    const MAX_COMMENT_LENGTH = 500;
+    
+    const [comment, setComment] = useState('');
+    
+    const handleChange = (e) => {
+      const value = e.target.value;
+      if (value.length <= MAX_COMMENT_LENGTH) {
+        setComment(value);
+      }
+    };
+    ```
