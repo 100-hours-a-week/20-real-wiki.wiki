@@ -22,7 +22,8 @@
     - 라우팅: `/notices` → 사용자가 공지 아이템 클릭 시 → `/notices/{id}`
     - 컴포넌트 배치
         
-        ![image.png](attachment:6b944097-0e45-46e3-9fcf-a82d743a1bca:image.png)
+      <img src="https://github.com/user-attachments/assets/837e5373-8397-4168-b840-be0f95d0a2f3" width="300" />
+
         
 - `/notices/{id}`: 공지 상세 페이지
     - 주요 기능: 공지 상세
@@ -38,7 +39,7 @@
         - 댓글을 스크롤하여 페이지네이션. `GET /notices/{id}/comments` API 호출
     - 컴포넌트 배치
         
-        ![image.png](attachment:21f4539e-a6e5-409c-aa17-2937aa232420:image.png)
+      <img src="https://github.com/user-attachments/assets/8df7a381-9a38-4895-ad45-c120e1e2c3fe" width="300" />
         
 
 ### 2. 주요 컴포넌트
