@@ -1,3 +1,12 @@
+# 배경
+
+## 프로젝트 목표
+
+사용자에게 카카오테크 부트캠프와 관련된 중요한 소식들을 취합하여 전달하기 위해,
+페이지네이션 기반의 공지 목록을 구현하고, 정적/동적 렌더링 전략을 적절히 분리하여 초기 로딩 속도를 개선한다.
+
+# 설계 및 기술 자료
+
 ## 주요 페이지 / 컴포넌트 구조
 
 ### 1. 페이지
@@ -11,13 +20,26 @@
         - 페이지 진입 시 `GET /notices` API 호출
         - 게시글을 스크롤하여 페이지네이션. `GET /notices` API 호출
     - 라우팅: `/notices` → 사용자가 공지 아이템 클릭 시 → `/notices/{id}`
+    - 컴포넌트 배치
+        
+        ![image.png](attachment:6b944097-0e45-46e3-9fcf-a82d743a1bca:image.png)
+        
 - `/notices/{id}`: 공지 상세 페이지
     - 주요 기능: 공지 상세
     - 사용컴포넌트
-        - `PostDetail`, `PostCommentList`, `PostCommentItem`, `LoadingIndicator`, `Button`, `IconButton` 등
+        - `PostDetail` (게시글 상세)
+        - `PostHeader` (게시글 상세 중 제목과 같은 정보와 요약)
+        - `MarkdownViewer` (게시글 본문 - 마크다운)
+        - `PostCommentList` (게시글 댓글 리스트)
+        - `PostCommentItem` (게시글 댓글 아이템)
+        - `Carousel`, `LoadingIndicator`, `Button`, `IconButton`, `Input`
     - 데이터 로딩 시점
         - 페이지 진입 시 `GET /notices/{id}`, `GET /notices/{id}/comments` API 호출
         - 댓글을 스크롤하여 페이지네이션. `GET /notices/{id}/comments` API 호출
+    - 컴포넌트 배치
+        
+        ![image.png](attachment:21f4539e-a6e5-409c-aa17-2937aa232420:image.png)
+        
 
 ### 2. 주요 컴포넌트
 
@@ -43,7 +65,7 @@
         - `author` **(required)**: 공지 작성자 이름
         - `platform` (required): 공지의 출처 플랫폼
         - `userRead` **(required)**: 유저의 공지 조회 여부
-        - `onClick` **(required)**: 아이템 클릭 시 부모에게 알리는 콜백
+        - `onClick` **(required)**: 아이템 클릭 시 부모에게 알리는 콜백. 공지 상세로 라우팅
     - 내부 상태 & 이벤트
         - 아이템 클릭 시 `onTap(id)` 호출
     - 사용 예시
@@ -163,32 +185,84 @@
 
 ## 상태 관리 전략
 
-- Global State (Zustand Stores)
-    - 전역 상태(사이드바 펼침 여부, 글로벌 모달 열림 여부, 스낵바 등)
+- Storage State(Zustand Persist)
+    - 유저의 공지 조회 여부
+        
+        ```tsx
+        interface ReadNoticeStore {
+          readNoticeIds: Set<number>; // 읽은 공지 id를 저장
+          markAsRead: (id: number) => void;
+          hasRead: (id: number) => boolean;
+          clearReadNotices: () => void;
+        }
+        ```
+        
 - Local State
-    - 컴포넌트 내부 상태(좋아요 토글 상태, 모달 열림/닫힙 등)
+    - 컴포넌트 내부 상태
+        
+        ```tsx
+        // 좋아요 토글 상태
+        const [isLiked, setIsLiked] = useState(false);
+        
+        // 공지 리스트 페이지네이션 상태
+        const [noticesPagination, setNoticesPagination] = useState<{
+          nextCursor: number | null;
+          hasNext: boolean;
+        }>({
+          nextCursor: null,
+          hasNext: true,
+        });
+        
+        // 댓글 리스트 페이지네이션 상태
+        const [commentPagination, setCommentPagination] = useState<{
+          nextCursor: number | null;
+          hasNext: boolean;
+        }>({
+          nextCursor: null,
+          hasNext: true,
+        });
+        ```
+        
 - Server Cache State
-    - API 응답 데이터 캐싱(공지 리스트, 공지 상세, 댓글 등)
-
-## **API 연동**
-
+    - 최신 공지 목록 조회 `GET /notices`
+        - staleTime: 30초
+        - gcTime: 5분
+    - 공지 상세 조회 `GET /notices/{newsId}`
+        - staleTime: 5분
+        - gcTime: 5분
+    - 공지 댓글 목록 `GET /notices/{newsId}/comments`
+        - staleTime: 10초
+        - gcTime: 5분
 - 호출할 백엔드 API 목록: (백엔드 테크 스펙 참조)
-    - GET /notices: 공지 최신순 목록 조회
-    - GET /notices/{noticeId}: 공지 상세 조회
-    - GET /notices/{noticeId}/comments: 공지 댓글 리스트 조회
-    - DELETE /notices/{noticeId}/comments/{commentId}: 공지 댓글 삭제
-    - PUT /notices/{noticeId}/likes: 공지 좋아요 토글
+    - `GET /notices`: 공지 최신순 목록 조회
+    - `GET /notices/{noticeId}`: 공지 상세 조회
+    - `GET /notices/{noticeId}/comments`: 공지 댓글 리스트 조회
+    - `DELETE /notices/{noticeId}/comments/{commentId}`: 공지 댓글 삭제
+    - `PUT /notices/{noticeId}/likes`: 공지 좋아요 토글
 - API 호출 처리
     - fetch API 사용
     - 인터셉터 등의 기능을 사용하기 위해 fetch의 래퍼 함수인 fetcher 사용
     - API 요청/응답 상태에 따른 로딩 인디케이터(Spinner, Skeleton UI) 표시
-    - React Query를 활용하여 중복 호출 방지, 캐시 관리, 자동 재요청 등 처리
+    - Tanstack Query를 활용하여 중복 호출 방지, 캐시 관리, 자동 재요청 등 처리
 
 ## 라우팅
 
-- Next.js의 File-based Routing 사용
+- Next.js의 App Router 사용
 - 인가 필요한 페이지 접근 제어(404)
 
 ## 폼 처리 및 유효성 검증
 
 - 댓글 작성 시 500자 초과시 입력 제한
+    
+    ```tsx
+    const MAX_COMMENT_LENGTH = 500;
+    
+    const [comment, setComment] = useState('');
+    
+    const handleChange = (e) => {
+      const value = e.target.value;
+      if (value.length <= MAX_COMMENT_LENGTH) {
+        setComment(value);
+      }
+    };
+    ```
