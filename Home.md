@@ -1,7 +1,9 @@
-# 🐱 춘이네 비서실 CHOON ASSISTANT
+![자산 1@4x](https://github.com/user-attachments/assets/6adeb11a-7c1c-4dc1-8ddf-6c34081c80d0)
 
 > **프로젝트 기간**: 2025.03.31 ~  
+
 > 🔗 [서비스 바로가기](your-link)
+
 
 ---
 
