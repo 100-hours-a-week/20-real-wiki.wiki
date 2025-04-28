@@ -155,8 +155,8 @@
 
 > ✨ feat: 로그인 기능 구현
 > 
-> - Google, Kakao 소셜 로그인 기능 구현 <br>
-> - OAuthProvider 분리 작업 수행
+> -Google, Kakao 소셜 로그인 기능 구현 <br>
+> -OAuthProvider 분리 작업 수행
 >
 > Closes #IssueNo
 
