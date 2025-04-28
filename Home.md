@@ -157,8 +157,6 @@
 > 
 > -Google, Kakao 소셜 로그인 기능 구현 <br>
 > -OAuthProvider 분리 작업 수행
->
-> Closes #IssueNo
 
 ### 2. 제목과 본문을 빈행으로 분리
 
