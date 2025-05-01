@@ -16,10 +16,15 @@
 >   - [3.6. 수작업 배포 단계별 설명](#36-수작업-배포-단계별-설명)
 >   - [3.7. 스크립트](#37-스크립트)
 >   - [3.8. 수동 체크리스트](#38-수동-체크리스트)
+> - [🛠️ 4. Terraform](#-4-Terraform)
+>   - [4.1. Terraform 도입 배경](#41-Terraform-도입-배경)
+>   - [4.2. 모듈화 전략](#42-모듈화-전략)
+>   - [4.3. 디렉토리 구조](#43-디렉토리-구조)
+>   - [4.4. 주요 모듈 기능 요약](#44-주요-모듈-기능-요약)
 
 # 빅뱅 배포 설계
 
-# 🚀 1. 빅뱅 배포 계획 수립 및 분석
+# 🚀 1. 빅뱅 배포 계획 수립 및 분석
 
 ## 1.1. 빅뱅 배포 정의
 
@@ -63,7 +68,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 | 신속한 배포로 빠른 피드백 수용 가능 | 초기 MVP 상황에 맞춘 간단한 수작업으로 빠르게 배포 및 피드백 가능 |
 | 기술 스택 단순화 | 컨테이너, CI/CD 설계 없이 바로 배포 가능 |
 | 초기 비용 최소화 | 서버 수 최소화, 관리형 서비스 미사용으로 초기 비용 최소화 가능 |
-| 단순하고 직관적인 운영 환경 | FTP를 활용한 소스코드 업로드 방식, 콘솔 리소스 직접 확인 및 조작 가능 |
+| 단순하고 직관적인 운영 환경 | SFTP를 활용한 소스코드 업로드 방식, 콘솔 리소스 직접 확인 및 조작 가능 |
 | 사용자들에게 핵심 가치 제공 가능 | 빅뱅 배포를 통해 사용자들에게 연결성 중심의 경험을 제공할 수 있음 |
 
 ## 1.4. 빅뱅 배포 시 리소스 구성
@@ -124,27 +129,29 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
     
 3. **역할 분리 & 장애 분산을 위한 이중 클라우드 구성 전략**
     
-    모델 인퍼런스 트래픽이 급증하거나 GCP 리소스가 일시적으로 느려지더라도, AWS에 배포된 웹/백엔드 서비스에는 영향을 주지 않도록 클라우드 이원화 구조를 선택했다.
+    모델 인퍼런스 트래픽이 급증하거나 GCP 리소스가 일시적으로 느려지더라고, AWS에 배포된 웹/백엔드 서비스에는 영향을 주지 않도록 클라우드 이원화 구조를 선택했다.
     
 
 ### 1.4.3. 리소스 구성 전략
 
-| 역할 | 사용 클라우드 | 세부 설명 |
-| --- | --- | --- |
-| AI 모델 서빙 (FastAPI) | GCP | 고성능 연산(GPU 등)을 요하는 AI 모델 실행을 위해 GCP 인스턴스 사용 |
-| 프론트엔드 (Next.js) | AWS | EC2에서 SSR 지원 |
-| 백엔드 (Spring Boot) | AWS | EC2에서 jar 실행 |
-| 데이터베이스 (MySQL) | AWS | EC2에서 MySQL 설치 및 관리 |
-| 정적 파일 서빙 | AWS | S3 버킷 + CloudFront 조합으로 정적 리소스 (이미지, JS/CSS) 전달 속도 향상 |
-| 사용자 도메인 관리 | AWS | Route 53을 통해 도메인 네임 서비스 구성, CloudFront 및 EC2와 연동 |
-| 트래픽 분산 및 HTTPS 지원 | AWS | ALB를 통해 EC2 인스턴스에 대한 요청을 분산하고, CloudFront와 연계하여 HTTPS 인증서 적용 |
+| 역할 | 클라우드 | 리소스 | 세부 설명 |
+| --- | --- | --- | --- |
+| AI 모델 서빙 (FastAPI) | GCP | GCE | 고성능 연산(GPU 등)을 요하는 AI 모델 실행을 위해 GCP 인스턴스 사용 |
+| 프론트엔드 (Next.js) | AWS | EC2 | EC2에서 SSR 지원 |
+| 백엔드 (Spring Boot) | AWS | EC2 | EC2에서 `jar` 실행 |
+| 데이터베이스 (MySQL) | AWS | EC2 | EC2에서 MySQL 설치 및 관리 |
+| 정적 파일 서빙 | AWS | S3 | S3 버킷 + CloudFront 조합으로 정적 리소스 (이미지, JS/CSS) 전달 속도 향상 |
+| 사용자 도메인 관리 | AWS | Route 53 | Route 53을 통해 도메인 네임 서비스 구성, CloudFront 및 EC2와 연동 |
+| 트래픽 분산 | AWS | ALB | ALB를 통해 EC2 인스턴스에 대한 요청을 분산 |
+| HTTPS 지원 | AWS | ACM + CloudFront | ACM과 CloudFront를 연계하여 HTTPS 인증서 적용 |
+| 로그 파일 저장 | AWS | S3 | EC2 내부의 로그들을 관리하는 버킷 생성 |
 
 ## 1.5. 현 배포 방식의 한계 및 분석
 
 | 한계 | 설명 |
 | --- | --- |
 | 인적 오류 가능성 | 빌드/업로드/실행 과정 중 하나라도 실수 시 전체 서비스 오류 |
-| 환경변수 관리의 어려움 | 수동으로 `.env`를 다루면 실수로 민감 정보 유출 가능성 존재 |
+| 환경변수 관리의 어려움 | 수동으로 `.env` 등의 파일을 다루면 실수로 민감 정보 유출 가능성 존재 |
 | 모니터링 부족 | 로그 수집 및 알림 체계 부재 → 장애 인지 지연 |
 | 무중단 배포 불가 | 새 버전 반영 시, 기존 프로세스를 반드시 중단해야 함 → 다운 타임 발생 |
 | 보안 취약 | 기본적인 보안 조치는 수행했으나, 고도화된 보안 체계의 부재 |
@@ -157,14 +164,14 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 - ⏱️ **다운타임**: 백엔드 jar 교체 시점에 평균 **1~2분의 서비스 중단**이 발생 예상
 - 🧍 **운영 인력 의존도**: 담당자의 실수로 jar 파일이 잘못 올라가거나 실행 실패 시, **롤백에만 5~10분 이상 소요 예상**
 - 📈 **트래픽 대응 어려움**: 현재는 단일 인스턴스 구조로 되어 있어, 동시접속자가 일정 수준(예: 50명 이상) 넘어갈 경우 병목 발생 가능성이 존재
-- 📄 **환경 변수 관리**: 수동으로 `.env` 파일을 수정/업로드해야 하며, 잘못된 key-value 조합으로 인해 **배포 실패 가능성** 존재
+- 📄 **환경 변수 관리**: 수동으로 환경 설정 파일들을 수정/업로드해야 하며, 잘못된 key-value 조합으로 인해 **배포 실패 가능성** 존재
 - ⚠️ **보안 취약**: 현재 배포는 최소 보안 조치로 SSH 접근 제한, S3 공개 접근 차단 및 HTTPS 인증서 적용 등을 설정했지만, 이는 장기적으로 봤을 때 불안정해 IAM, WAF, 모니터링 솔루션 등의 도입이 필요
 
 이러한 요소들은 향후 서비스 고도화 또는 실사용자 증가 시, 반드시 자동화 및 멀티 환경 대응으로의 전환이 필요한 이유가 된다.
 
-# 📐 2. 빅뱅 배포 아키텍처 다이어그램
+# 📐 2. 빅뱅 배포 아키텍처 다이어그램
 
-![ktb final-BigBang 아키텍처 다이어그램](https://github.com/user-attachments/assets/5b317199-beae-436c-8f0f-e137b3d5bf9b)
+![ktb final-BigBang 아키텍처 다이어그램 ](https://github.com/user-attachments/assets/0a5072bf-9be0-4598-9d71-ff59d4121726)
 
 ## 2.1. 구성 요소 설명
 
@@ -172,6 +179,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 
 1. **Route 53**
     - 사용자 도메인을 구매하고, Route 53에서 DNS 설정
+    - Domain Name: `kakaotech.com`
     - CloudFront 및 ALB에 대해 CNAME 레코드 연결
     - SLA 보장된 글로벌 DNS 서비스로, 안정적인 도메인 해석 제공
 2. **CloudFront**
@@ -182,21 +190,90 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
     - ALB와 S3(Static files Bucket) 오리진 라우팅 정책 생성
     - 즉시 S3 파일 업데이트 반영을 위해 캐시 무효화 작업 수행
 3. **ACM**
-    - SSL 인증서 생성 → CloudFront에 해당 인증서 연결
-4. **VPC (172.31.0.0/16)**
-    - 하나의 퍼블릿 서브넷으로 구성: `172.31.0.0/24`
+    - 적용 도메인: `kakaotech.com`, `*.kakaotech.com`
+    - 검증 방식: DNS 기반 CNAMD 검증 → Route 53을 통해 자동 검증
+    - 활용 서비스: CloudFront, ALB
+    - 암호화 방식:
+        - 공개 키 알고리즘: `RSA 2048`
+        - 서명 알고리즘: `SHA-256 with RSA`
+    - 유효 기간: 2025-05-01 ~ 2026-06-01
+4. **VPC**
+    - VPC CIRD Block: `10.0.0.0/16`
+    - 하나의 퍼블릿 서브넷으로 구성: `10.0.1.0/24`
     - 리전: `ap-northeast-2a`
-5. **EC2 인스턴스 (All-in-one)**
+    - 서브넷과 연결되어 있는 라우트 테이블과 인터넷 게이트웨이를 생성하고 둘을 연결
+5. **Security Group**
+    - 인바운드 규칙
+        
+        
+        | 유형 | 프로토콜 | 포트 | 소스 | 설명 |
+        | --- | --- | --- | --- | --- |
+        | SSH | TCP | 22 | `0.0.0.0/32` (미정) | 관리자의 고정 IP로부터 SSH 접속 허용 *(보안성 확보)* |
+        | HTTP | TCP | 80 | `0.0.0.0/0` | 전 세계에서 HTTP 요청 수신 허용 *(웹 서버 접속 허용)* |
+        | ICMP | ICMP | 전체 | GCE 고정 IP | GCP 측 모니터링 또는 핑 테스트를 위한 일시 허용 |
+        
+        > ⚠️ SSH 접속은 특정 IP에만 허용하여 보안 위험 최소화, ICMP는 특정 상황(예: 트러블 슈팅 중 GCP에서 핑 확인)에서만 임시적으로 허용됨
+        > 
+    - 아웃바운드 규칙
+        
+        
+        | 유형 | 프로토콜 | 포트 | 대상 | 설명 |
+        | --- | --- | --- | --- | --- |
+        | 모든 트래픽 | 전체 | 전체 | `0.0.0.0/0` | EC2 인스턴스에서 외부 인터넷으로 모든 트래픽 허용 |
+        
+        > 기본 설정으로 모든 outbound를 허용하고 있으나, 필요에 따라 제한적으로 구성 가능
+        > 
+6. **EC2 인스턴스 (All-in-one)**
     - Frontend + Backend + DB가 하나의 EC2 인스턴스에 통합되어 실행
-    - 초기 비용 절감 및 간단한 운영을 위해 단일 인스턴스로 구성 (t3.small)
+    - 초기 비용 절감 및 간단한 운영을 위해 단일 인스턴스로 구성 (t3.medium)
     - 실행 서비스
         - Next.js: 프론트엔드 서버 (SSR 지원)
         - Spring Boot: 백엔드 API 서버
         - MySQL: RDBMS
-    - 인스턴스에 정적 IP 주소 할당
-    - FTP로 소스코드 업로드 → 스크립트 파일로 배포
-6. **Internet Gateway**
-    - GCP AI 서버와 양방향 통신 가능하도록 설정
+    - EC2 설정 정보
+        
+        
+        - OS 및 런타임 환경
+            
+            
+            | 구성 요소 | 버전 |
+            | --- | --- |
+            | OS | Ubuntu 22.04 LTS |
+            | Node.js | 20.x (NodeSource) |
+            | npm | 11.3.0 |
+            | Java | OpenJDK 21 (Temurin) |
+            | MySQL | 8.0 |
+            | Nginx | 최신 apt 패키지 |
+            | Process Manager | pm2 |
+            | 패키지 매니저 | pnpm (npm 기반) |
+        - 애플리케이션 배치 경로 (AMI 생성 시점에는 생성되지 않음)
+            
+            
+            | 요소 | 경로 |
+            | --- | --- |
+            | 프론트엔드 | `/builds/frontend` |
+            | 백엔드 | `/builds/backend` |
+            | 환경 설정 | `/etc/nginx/conf.d/app.conf` |
+            | 백업 | `/backup` |
+            | 로그 | `/logs` |
+        
+        - 사전 설치 패키지 및 설정 목록
+            1. **Java 21 (OpenJDK)** 설치 및 확인
+            2. **MySQL 8.0** APT 저장소 등록 및 서버 설치
+                1. DB: `choon_assistant`
+                2. 사용자: `'SECRETS'@'%'`, 패스워드: `SECRETS`
+                3. 외부 접속 허용 및 권한 부여
+            3. **Node.js 20.x + npm 11.3.0 + pnpm + pm2** 설치
+            4. **Nginx 설치 및 리버스 프록시 설정**
+                1. `/etc/nginx/conf.d/app.conf`:
+                    1. `/` → Next.js (port 3000)
+                    2. `/healthz` → FE 헬스체크 엔드포인트
+                    3. `/api/` → Spring Boot (port 8080)
+                    4. `/api/healthz` → BE 헬스체크 엔드포인트
+            5. **서비스 자동 실행 설정**
+                1. `nginx`: `systemctl enable && restart`
+                2. `mysql`: `sudo mysql.server start`
+        - AMI 설정 스크립트: [페이지 링크]
 7. **Log files Bucket (S3)**
     - EC2 인스턴스에서 발생하는 로그를 중앙에서 수집
     - 로그를 EC2 내에 저장하지 않고, 추후 분석/백업이 용이하게 처리
@@ -220,13 +297,13 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
     - GPU 인스턴스 (n1-standard-4 + T4)
     - 인스턴스에 외부 IP 활성화 (정적 IP 주소 할당)
 
-# 🍡 3. 빅뱅 배포 프로세스 설계
+# 🍡 3. 빅뱅 배포 프로세스 설계
 
 ## 3.1. 개요
 
 본 문서는 팀 프로젝트의 MVP 버전을 클라우드 환경에 **스크립트 기반 수작업 배포**하는 전체 절차를 설명한다.
 
-AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 배포되며, 배포는 **FTP를 통해 업로드된 파일을 기준으로 배포 스크립트**로 실행된다.
+AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 배포되며, 배포는 **SFTP를 통해 업로드된 파일을 기준으로 배포 스크립트**로 실행된다.
 
 또한, CI/CD, Docker, Cloud SQL 등 자동화 및 관리형 서비스를 사용하지 않고, **직접 빌드 → 파일 업로드 → 스크립트 실행**을 통해 서비스를 일괄 배포한다.
 
@@ -237,11 +314,9 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | 배포 방식 | 스크립트 기반 빅뱅 수작업 배포 |
 | 배포 환경 | GCP (GCE - GPU 모델), AWS (EC2 - FE/BE/DB) |
 | 배포 대상 | 프론트엔드 (Next.js), 백엔드 (Spring Boot), DB (MySQL), AI 모델 (FastAPI) |
-| 업로드 방식 | FTP (로컬 → EC2, GCE) |
+| 업로드 방식 | SFTP (로컬 빌드 → EC2, GCE) |
 | 실행 방식 | EC2 및 GCE 내 스크립트 실행 (`deploy_ec2.sh`, `deploy_gce.sh`) |
-| 다운타임 | - 정적 파일 교체 시 발생 (약 20초)
-- `jar` 교체 및 프로세스 재시작 시점 발생 (약 1분 30초)
-- gunicorn 재시작 시점 발생 (약 5분) |
+| 다운타임 | - 정적 파일 교체 시 발생 (약 20초) - `jar` 교체 및 프로세스 재시작 시점 발생 (약 1분 30초) - gunicorn 재시작 시점 발생 (약 5분) |
 | 롤백 전략 | 신규 버전 배포 이 후, 헬스체크 진행 → 문제 발생 시 롤백 진행 |
 | 정적 리소스 배포 | 정적 리소스는 S3에 업로드되며, CloudFront를 통해 서빙 |
 | 도메인 및 HTTPS 구성 | Route 53에서 도메인을 구매하고, CloudFront 및 ALB에 연결해 HTTPS 인증 구성 |
@@ -251,9 +326,9 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | 항목 | 내용 |
 | --- | --- |
 | 인프라 구성 | Google Compute Engine 기반 인스턴스, AWS EC2 인스턴스, AWS S3, AWS VPC |
-| 프론트엔드 배포 | 로컬에서 빌드 → FTP로 AWS EC2에 업로드 |
-| 백엔드 배포 | 로컬 빌드 → `jar` 파일을 FTP로 EC2에 업로드  → 프로세스 백그라운드 실행 |
-| AI모델 배포 | `server.py` 파일 FTP로 GCE에 업로드 → 프로세스 백그라운드 실행 |
+| 프론트엔드 배포 | 로컬에서 빌드 → SFTP로 AWS EC2에 업로드 |
+| 백엔드 배포 | 로컬 빌드 → `jar` 파일을 SFTP로 EC2에 업로드  → 프로세스 백그라운드 실행 |
+| AI모델 배포 | `server.py` 파일 SFTP로 GCE에 업로드 → 프로세스 백그라운드 실행 |
 | 데이터베이스 구성 | 인스턴스 내부에 직접 MySQL 설치 및 초기화 수행 |
 | 배포 흐름 | `코드 빌드 -> 업로드 -> EC2 인스턴스 접속 -> 수동 실행`의 반복 |
 
@@ -271,7 +346,7 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 
 ```
 [1] 인스턴스 환경 설정 스크립트 실행
-	[1-1] 의존성 설치 
+	[1-1] 의존성 설치
 	[1-2] MySQL 설치 및 설정
 	[1-3] 로그 및 백업 디렉토리 생성
 [2] 프론트 및 백엔드에서 로컬 빌드 수행
@@ -279,8 +354,8 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 	[3-1] 프론트 빌드 결과물 중 정적 리소스(js, img 등)를 S3 Bucket에 업로드
 	[3-2] CloudFront 캐시 무효화 요청 수행
 	[3-3] 사용자 요쳥은 CloudFront -> S3 버킷으로 전달되어 빠른 정적 리소스 응답 제공
-[4] FTP를 통해 EC2 서버에 빌드 산출물 업로드
-	[4-1] 백엔드: app.jar -> ~/builds/app.jar
+[4] SFTP를 통해 EC2 서버에 빌드 산출물 업로드
+	[4-1] 백엔드: app.jar -> ~/builds/backend/app.jar
 	[4-2] 프론트엔드: build/ -> ~/builds/frontend/
 	[4-3] AI 모델: server.py -> ~/builds/server.py
 [5] EC2에서 배포 스크립트(deploy.sh) 수동 실행
@@ -300,9 +375,9 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | 2 | 프론트 빌드 (`npm run build`) | 프론트(로컬) | Node.js | 3분 | ❌ |
 | 3 | 백엔드 `jar` 빌드 (`./gradlew build`) | 백엔드(로컬) | Gradle | 3분 | ❌ |
 | 4 | CloudFront 정적 리소스 배포 | 프론트 | AWS S3 | 1분 | ❌ |
-| 5 | FTP 업로드 | 프론트/백(로컬) | FileZilla, curl 등 | 2~5분 | ❌ |
+| 5 | SFTP 업로드 | 프론트/백(로컬) | FileZilla, curl 등 | 2~5분 | ❌ |
 | 6 | EC2 및 GCE 접속 | 클라우드 | EC2 Console, GCP Console | 5분 | ✅ |
-| 7 | 자동 백업 및 신규 복사 스크립트 실행 | 스크립트 | `bash deploy_ec2.sh`, `bash deploy_gce.sh` | 5분| ✅ |
+| 7 | 자동 백업 및 신규 복사 스크립트 실행 | 스크립트 | `bash deploy_ec2.sh`, `bash deploy_gce.sh` | 5분 | ✅ |
 | 8 | 프론트 및 백엔드 실행 (`java -jar`) | 스크립트 | nohup | 자동 | ✅ |
 | 9 | AI 서버 실행 (`gunicorn`) | 스크립트 | gunicorn | 자동 | ❌ |
 | 10 | 헬스체크 및 조건부 롤백 | 스크립트 | curl | 10초 + (조건부 30초) | 조건부(헬스체크 실패 시) |
@@ -459,7 +534,7 @@ echo "✅ 배포 및 헬스체크 성공"
 | 항목 | 상태 | 확인자 | 확인 일시 |
 | --- | --- | --- | --- |
 | 인스턴스 환경 설정 성공 | ☐ |  |  |
-| FTP로 파일 업로드 완료 | ☐ |  |  |
+| SFTP로 파일 업로드 완료 | ☐ |  |  |
 | `deploy.sh` 파일 실행 (`deploy_ec2.sh`, `deploy_gce.sh`) | ☐ |  |  |
 | 기존 프로세스 정상 종료 확인 | ☐ |  |  |
 | 백업 파일 생성 여부 확인 | ☐ |  |  |
@@ -470,3 +545,192 @@ echo "✅ 배포 및 헬스체크 성공"
 | 백엔드 API 정상 동작 | ☐ |  |  |
 | AI 모델 응답 확인 | ☐ |  |  |
 | 최종 배포 완료 보고 | ☐ |  |  |
+
+# 🛠️ 4. Terraform
+
+#### 🔗 Repository Link: [20-real-cloud](https://github.com/100-hours-a-week/20-real-cloud)
+
+## 4.1. Terraform 도입 배경
+
+춘비서 프로젝트는 초기 MVP 배포 시에 **수작업 중심의 빅뱅 배포** 전략을 채택했지만, 클라우드 인프라 구성 자체는 반복성과 정확성이 요구되는 작업이다. 또한, 팀원이 3명인 만큼 분업 적절히 분배하는 것도 중요하다. 이에 따라 인프라 리소스는 수동이 아닌 코드로 선언하는 방식인 Terraform 기반의 IaC(Infrastructure as Code) 전략을 채택했다.
+
+Terraform 도입을 통해 다음과 같은 이점을 기대할 수 있다.
+
+| 목적 | 설명 |
+| --- | --- |
+| **반복 가능성 확보** | 동일한 환경을 누구나 정확하게 재현 가능하게 함 |
+| **가시성 향상** | 모든 리소스 정의가 코드로 명확하게 드러나 추적/검토가 쉬움 |
+| **협업 효율성 증가** | Git 기반 협업이 가능하며 변경 이력을 관리할 수 있음 |
+| **테스트 및 확장 용이성** | 변경 전 시뮬레이션(`plan`)을 통해 리스크를 사전에 확인 가능 |
+| **장기적인 확장 대비** | 향후 CI/CD 또는 멀티 환경(dev/prod) 구성 시 자연스럽게 전환 가능 |
+
+## 4.2. 모듈화 전략
+
+Terraform에서는 모듈화가 핵심이다. 본 프로젝트에서는 다음과 같은 이유로 **모듈화 전략**을 적용했다.
+
+| 이유 | 설명 |
+| --- | --- |
+| **재사용성 확보** | EC2, VPC, 보안 그룹 등의 모듈은 환경(dev/prod)에 따라 재사용 가능 |
+| **환경별 구성 분리** | envs/mvp, dev, prod 디렉토리로 분리하여 변수만 바꿔 적용 |
+| **유지보수성 향상** | 특정 리소스의 수정이 전체 코드에 영향을 주지 않음 |
+| **공통 태그 관리** | 프로젝트명, 버전, 담당자 등 공통 태그를 모듈에 자동 전달 |
+
+## 4.3. 디렉토리 구조
+
+```hcl
+/ (root)
+├── .github/          # GitHub Actions 워크플로우, ISSUE 템플릿 등 관리 예정
+├── README.md         # 레포지토리 소개 및 협업 가이드
+├── scripts/          # 배포 자동화 스크립트 모음
+│   ├── v1/           # 초기 버전 (MVP 배포용), 구조 확정
+│   ├── v2/           # 구조 확정 전
+│   ├── v3/           # 구조 확정 전
+│   ├── v4/           # 구조 확정 전
+├── terraform/
+│   ├── v1/           # 초기 버전 (MVP 배포용), 구조 확정
+│   │   ├── modules/
+│   │   │   ├── network/   # VPC, Subnet, Route Table 등
+│   │   │   │   ├── main.tf
+│   │   │   │   ├── variables.tf
+│   │   │   │   ├── outputs.tf
+│   │   │   │   ├── locals.tf
+│   │   │   ├── compute/   # EC2, AutoScaling Group 등
+│   │   │   │   ├── main.tf
+│   │   │   │   ├── variables.tf
+│   │   │   │   ├── outputs.tf
+│   │   │   │   ├── locals.tf
+│   │   │   ├── security/  # Security Group 등
+│   │   │   │   ├── main.tf
+│   │   │   │   ├── variables.tf
+│   │   │   │   ├── outputs.tf
+│   │   │   │   ├── locals.tf
+│   │   │   ├── storage/ # S3 등
+│   │   │   │   ├── main.tf
+│   │   │   │   ├── variables.tf
+│   │   │   │   ├── outputs.tf
+│   │   │   │   ├── locals.tf
+│   │   ├── envs/
+│   │   │   ├── mvp/
+│   │   │   │   ├── main.tf
+│   │   │   │   ├── variables.tf
+│   │   │   │   ├── outputs.tf
+│   │   │   │   ├── locals.tf
+│   │   │   │   └── terraform.tfvars
+│   │   ├── backend/
+│   │   │   ├── main.tf
+│   │   │   ├── outputs.tf
+│   │   ├── provider.tf
+│   │   ├── versions.tf
+│   │   └── README.md # 버전별 가이드 (필요 시)
+│   ├── v2/           # 구조 개선 또는 확장 예정
+│   ├── v3/           # 신규 기능 추가 및 개선 예정
+│   ├── v4/           # 대규모 리팩토링 및 확장 예정
+```
+
+## 4.4. 주요 모듈 기능 요약
+
+| 모듈 | 기능 |
+| --- | --- |
+| `network` | VPC, Subnet, IGW, Route Table 구성 |
+| `compute` | EC2 인스턴스 정의, AMI 및 user_data 적용 |
+| `security` | 보안 그룹 규칙 관리 (SSH, HTTP, Custom) |
+| `storage` | 정적 파일용 S3, 로그용 S3 구성 |
+| `outputs` | 외부 참조를 위한 리소스 ID 출력 (e.g., EC2 ID, VPC ID) |
+
+### 4.4.1. 주요 코드 예시
+
+```hcl
+# /terraform/v1/modules/network/main.tf
+
+# VPC
+resource "aws_vpc" "this" {
+  cidr_block = var.vpc_cidr_block
+
+  tags = merge(
+    local.default_tags,
+    {
+      Name = "${var.name_prefix}-${var.common_tags.Environment}-vpc"
+    }
+  )
+}
+
+# Public Subnet
+resource "aws_subnet" "this" {
+  vpc_id            = aws_vpc.this.id
+  cidr_block        = var.public_subnet_cidr_block
+  availability_zone = var.availability_zone
+
+  tags = merge(
+    local.default_tags,
+    {
+      Name = "${var.name_prefix}-${var.common_tags.Environment}-public-subnet"
+    }
+  )
+}
+
+# Internet Gateway
+resource "aws_internet_gateway" "this" {
+  vpc_id = aws_vpc.this.id
+
+  tags = merge(
+    local.default_tags,
+    {
+      Name = "${var.name_prefix}-${var.common_tags.Environment}-internet-gateway"
+    }
+  )
+}
+
+# Route Table
+resource "aws_route_table" "this" {
+  vpc_id = aws_vpc.this.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.this.id
+  }
+
+  tags = merge(
+    local.default_tags,
+    {
+      Name = "${var.name_prefix}-${var.common_tags.Environment}-route-table"
+    }
+  )
+}
+
+# Subnet에 Route Table 연결
+resource "aws_route_table_association" "this" {
+  subnet_id      = aws_subnet.this.id
+  route_table_id = aws_route_table.this.id
+}
+```
+
+---
+
+```hcl
+# /terraform/v1/envs/mvp/main.tf
+
+# network 관련 코드
+module "network" {
+  source = "../../modules/network"
+
+  vpc_cidr_block           = var.vpc_cidr_block
+  public_subnet_cidr_block = var.public_subnet_cidr_block
+  availability_zone        = var.availability_zone
+  gcp_cidr_block           = var.gcp_cidr_block
+
+  common_tags = local.common_tags
+  name_prefix = local.name_prefix
+}
+
+module "security" {
+  source = "../../modules/security"
+  
+  vpc_id = module.network.vpc_id
+
+  ingress_rules = var.ingress_rules
+  egress_rules  = var.egress_rules
+
+  common_tags = local.common_tags
+  name_prefix = local.name_prefix
+}
+```
