@@ -3,12 +3,14 @@
 이 위키는 프로젝트의 클라우드 인프라, CI/CD, IaC, 보안 및 운영 관련 전반적인 내용을 문서화한 공간입니다. 각 섹션은 실제 구성 시 참고할 수 있도록 다이어그램, 도구, 정책 등을 포함하고 있습니다.
 
 ---
-# 설계 문서
+# 단계별 설계 문서
 ### [1. BigBang](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-방식-수작업-배포-설계)
 ### [2. CI](https://github.com/100-hours-a-week/20-real-wiki/wiki/CI)
 ### [3. CD](https://github.com/100-hours-a-week/20-real-wiki/wiki/CD)
 ### [4. Docker](https://github.com/100-hours-a-week/20-real-wiki/wiki/Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)
 ### [5. Kubeadm](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98)
+### [6. EKS](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubernetes(EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
+
 ## 📐 01. 아키텍처 개요
 
 ### 시스템 구성도
