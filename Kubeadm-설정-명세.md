@@ -47,15 +47,6 @@
 |--------|----------------|------------|--------|----------------|-------------------|
 | FE (Next.js) | frontend | 2 | ghcr.io/yourorg/fe-app:main | 200m / 500m | 256Mi / 512Mi |
 | BE (Spring) | backend | 2 | ghcr.io/yourorg/be-app:main | 500m / 1000m | 512Mi / 1024Mi |
-| AI (FastAPI) | ai-server | 1 | ghcr.io/yourorg/ai-app:main | 300m / 700m | 384Mi / 768Mi |
-
-### 2.2.6 Kubernetes 리소스 명세서 (서비스별)
-
-| 서비스 | Deployment 이름 | Replica 수 | 이미지 | CPU 요청/제한 | 메모리 요청/제한 |
-|--------|----------------|------------|--------|----------------|-------------------|
-| FE (Next.js) | frontend | 2 | ghcr.io/yourorg/fe-app:main | 200m / 500m | 256Mi / 512Mi |
-| BE (Spring) | backend | 2 | ghcr.io/yourorg/be-app:main | 500m / 1000m | 512Mi / 1024Mi |
-| AI (FastAPI) | ai-server | 1 | ghcr.io/yourorg/ai-app:main | 300m / 700m | 384Mi / 768Mi |
 
 ---
 
