@@ -158,27 +158,34 @@
 
 1. Dockerfile 관리
 
-각 리포지토리 루트에 `Dockerfile` 지정하여 관리
+| 항목     | 정책 |
+|----------|------|
+| 위치     | 각 리포지토리 루트 (`frontend/`, `backend/`, `ai/`) |
+| 목적별 구분 | `dev`, `prod` 환경 변수 기반 분기 |
+| 최적화   | 멀티 스테이지 빌드 활용, 빌드 사이즈 최소화 |
+| 공통     | `.dockerignore` 설정으로 빌드 캐시 최적화 |
+
 
 2. CI/CD자동화
 
-| 단계 | 구성 | 설명 |
-| --- | --- | --- |
-| **1. GitHub Actions** | Dockerfile 기반 이미지 빌드 | `docker build -t $IMAGE_NAME .` |
-| **2. 이미지 서명** | `cosign` Keyless Signing 사용 | `cosign sign --keyless $KEY $IMAGE_NAME` |
-| **3. ECR 푸시** | ECR 저장소에 이미지 업로드 | `docker push $IMAGE_NAME` |
-| **4. 이미지 검증** | OIDC 인증서를 사용해 이미지 검증 | `cosign verify --certificate` |
-| **5. EC2 배포** | `docker pull` + `docker run` | CodeDeploy로 배포 |
-| **6. 로그 수집** | Docker 로그 → CloudWatch Logs | 서비스별 로그 그룹 분리 |
-| **7. 알림 전송** | 배포 성공/실패 → Discord | Discord Webhook 사용 (`POST /webhook`) |
+| 단계 | 구성          | 설명 |
+|------|---------------|------|
+| 1    | GitHub Actions | PR merge 시 파이프라인 트리거 |
+| 2    | Docker 이미지 빌드 | `docker build -t $IMAGE_NAME .` |
+| 3    | 이미지 서명    | Cosign Keyless + GitHub OIDC |
+| 4    | 이미지 푸시    | `docker push $IMAGE_NAME` to ECR |
+| 5    | 이미지 검증    | `cosign verify --certificate` |
+| 6    | EC2 배포      | CodeDeploy + `docker pull && run` |
+| 7    | 로그 수집     | CloudWatch Logs로 수집, 서비스별 로그 그룹 분리 |
+| 8    | 배포 알림     | Discord Webhook을 통한 성공/실패 알림 |
 
 3. 태깅 정책
 
-| 브랜치 | 환경 | 태그 형식 | 용도 | 태깅 정책 |
-| --- | --- | --- | --- | --- |
-| `dev` | dev | `dev-{commit}` | 개발 서버용, 통합 테스트 | PR merge → 자동 태깅 |
-| `main` | prod | `main-{commit}` | 운영 서버용, 배포 추적 | PR merge → 자동 태깅 |
-| `v1.0.0` | prod | `v1.0.0` | 릴리즈 버전 관리, 롤백 기준 | GitHub → Releases → "Draft a new release” → 자동 태깅 |
+| 브랜치 | 환경 | 태그 형식     | 용도               | 정책 |
+|--------|------|---------------|--------------------|------|
+| dev    | 개발 | `dev-{SHA}`   | 통합 테스트용 이미지 | PR merge 시 자동 태깅 |
+| main   | 운영 | `main-{SHA}`  | 운영 반영 추적용     | PR merge 시 자동 태깅 |
+| release| 운영 | `vX.Y.Z`      | 롤백 기준 및 기록     | GitHub Release에서 수동 생성 |
 
 4. 저장소
 - AWS ECR에 서비스 단위 저장소 및 태그 분리하여 관리
@@ -195,34 +202,24 @@
 
 ## 1. Next.js
 
-> 💡 **베이스 이미지**: `node:18-alpine`  
-> 💡 **컨테이너 수**: 2개 (Prod SSR 서버용, Dev SSR 서버용)  
-> 💡 **역할**: SSR 페이지 렌더링 및 정적 파일 제공  
-> 💡 **Host Port**: 3000  
-> 💡 **Container Port**: 3000  
-> 💡 **환경변수 예시**: `NODE_ENV=production`, `EXPOSE=3000` 등
+| 항목        | 값              |
+|-------------|------------------|
+| Base Image  | `node:18-alpine` |
+| 컨테이너 수 | 2개 (Dev/Prod)   |
+| 포트        | 3000             |
+| 환경 변수   | `NODE_ENV`, `PORT` 등 |
+| 빌드 명령어 | `npm run build`, `npm start` |
 
 ### 📦 Dockerfile
 
 ```dockerfile
 FROM node:18-alpine
-
 WORKDIR /app
 COPY package*.json ./
-
-# 의존성 설치
 RUN npm install
-
-# 코드 복사
 COPY . .
-
-# 빌드
 RUN npm run build
-
-# 포트 개방
 EXPOSE 3000
-
-# 애플리케이션 실행
 CMD ["npm", "start"]
 ```
 
@@ -230,12 +227,16 @@ CMD ["npm", "start"]
 
 ## 2. Spring Boot
 
-> 💡 **베이스 이미지**: `openjdk:17`, `gradle:8.5-jdk17-alpine`  
-> 💡 **컨테이너 수**: 2개 (Prod API 서버용, Dev API 서버용)  
-> 💡 **역할**: 사용자 인증, 데이터 처리 등 비즈니스 로직 수행  
-> 💡 **Host Port**: 8080  
-> 💡 **Container Port**: 8080  
-> 💡 **환경변수 예시**: `SPRING_PROFILES_ACTIVE=prod`, `DB_HOST=root` 등
+<html><head></head><body>
+항목 | 값
+-- | --
+Base Image | gradle:8.5-jdk21-alpine → temurin:21-jdk-alpine
+컨테이너 수 | 2개 (Dev/Prod)
+포트 | 8080
+환경 변수 | SPRING_PROFILES_ACTIVE, DB_HOST 등
+빌드 명령어 | gradle clean build --no-daemon
+
+</body></html>
 
 ### 📦 Dockerfile
 
@@ -268,17 +269,21 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ## 3. FastAPI
 
-> 💡 **베이스 이미지**: `python:3.13-slim`  
-> 💡 **컨테이너 수**: 1개 (AI 처리용)  
-> 💡 **역할**: 모델 추론 및 AI API 제공  
-> 💡 **Host Port**: 8000  
-> 💡 **Container Port**: 8000  
-> 💡 **환경변수 예시**: `MODEL_PATH=/app/model`, `ENV=prod` 등
+
+항목 | 값
+-- | --
+Base Image | python:3.13-slim
+컨테이너 수 | 1개 (Dev/Prod 겸용)
+포트 | 8000
+환경 변수 | MODEL_PATH, ENV 등
+실행 명령어 | uvicorn main:app
+
+
 
 ### 📦 Dockerfile
 
 ```dockerfile
-FROM python:3.13-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 COPY requirements.txt .
