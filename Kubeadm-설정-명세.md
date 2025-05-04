@@ -41,12 +41,29 @@
 | **Helm** | Helm Chart 기반 서비스 배포 및 설정 관리 |
 | **보안** | NAT Gateway + Bastion Host를 통한 SSH 접속 제어, RBAC 및 네임스페이스 분리 관리 |
 
-### 2.2.6 Kubernetes 리소스 명세서 (서비스별)
+### 2.2.6 Namespace 설계
+| 네임스페이스        | 용도        | 포함 서비스                                       |
+| ------------- | --------- | -------------------------------------------- |
+| `dev`         | 개발용 환경    | next.js, spring, grafana, prom     |
+| `prod`        | 운영 환경     | next.js, spring, scouter, ingress |
+| `monitoring`  | 공통 모니터링   | prometheus, fluentbit, loki                  |
+| `argocd`      | GitOps 관리 | argo-cd                                      |
+| `kube-system` | 시스템 관리    | ingress controller, CoreDNS 등                |
 
-| 서비스 | Deployment 이름 | Replica 수 | 이미지 | CPU 요청/제한 | 메모리 요청/제한 |
-|--------|----------------|------------|--------|----------------|-------------------|
-| FE (Next.js) | frontend | 2 | ghcr.io/yourorg/fe-app:main | 200m / 500m | 256Mi / 512Mi |
-| BE (Spring) | backend | 2 | ghcr.io/yourorg/be-app:main | 500m / 1000m | 512Mi / 1024Mi |
+### 2.2.7 Kubernetes 리소스 명세서 (서비스별)
+
+| 서비스(Pod)           | Replica      | CPU 요청 / 제한 | 메모리 요청 / 제한   | 이미지                                 | HPA 설정  | ConfigMap / Secret    |
+| ------------------ | ------------ | ----------- | ------------- | ----------------------------------- | ------- | --------------------- |
+| next.js            | 2            | 100m / 200m | 128Mi / 256Mi | `nextjs:latest`                     | X       | env-config            |
+| spring             | 2            | 250m / 500m | 512Mi / 1Gi   | `spring-backend:1.0`                | 70% CPU | db-config / db-secret |
+| prometheus         | 1            | 300m / 500m | 512Mi / 1Gi   | `prom/prometheus`                   | X       | prom-config           |
+| grafana            | 1            | 100m / 300m | 256Mi / 512Mi | `grafana/grafana`                   | X       | grafana-config        |
+| fluentbit          | 1\~2         | 100m / 200m | 256Mi / 512Mi | `fluent/fluent-bit`                 | X       | fluent-config         |
+| loki               | 1            | 200m / 400m | 512Mi / 1Gi   | `grafana/loki`                      | X       | loki-config           |
+| ingress controller | 1            | 200m / 300m | 256Mi / 512Mi | `amazon/aws-alb-ingress-controller` | X       | -                     |
+| argocd             | 1            | 200m / 400m | 512Mi / 1Gi   | `argoproj/argocd`                   | X       | -                     |
+| scouter agent      | 1 per spring | 50m / 100m  | 128Mi / 256Mi | `scouter-agent`                     | X       | -                     |
+
 
 ---
 
