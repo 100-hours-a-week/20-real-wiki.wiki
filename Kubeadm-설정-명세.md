@@ -195,8 +195,8 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 | ArgoCD | argo-cd | 5.x | argocd | Helm (Terraform) |
 | Prometheus | kube-prometheus-stack | 45.x | monitoring | Helm |
 | Grafana | grafana | 10.x | monitoring | Helm |
-| Loki | loki | 2.x | logging | Helm |
-| Fluent Bit | fluent-bit | 2.x | logging | Helm |
+| Loki | loki | 2.x | monitoring | Helm |
+| Fluent Bit | fluent-bit | 2.x | monitoring | Helm |
 
 
 ### 2.6.3 ArgoCD로 배포되는 서비스 목록
