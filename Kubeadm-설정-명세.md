@@ -234,7 +234,7 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 ### 2.8.2 ArgoCD 구조 및 배포 방식
 
 - GitOps 방식으로 모든 리소스 배포는 GitHub 저장소 기준
-- ArgoCD는 Helm 기반 애플리케이션을 추적하며, HelmRelease 또는 Application CRD 기반 배포
+- ArgoCD는 Helm 기반 애플리케이션을 추적하며, HelmRelease CRD 기반 배포
 - dev/prod 네임스페이스에 따라 분리된 애플리케이션 정의 적용
 
 | 방식 | 설명 | 예시 |
