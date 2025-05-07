@@ -11,6 +11,9 @@
 ## [6. EKS](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubernetes(EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
 
 ---
+## [1. BigBang 구축](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%B6%95)
+
+---
 ## 📎 참고 링크
 
 - [Argo CD 공식 문서](https://argo-cd.readthedocs.io/)
