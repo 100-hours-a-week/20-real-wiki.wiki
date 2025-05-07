@@ -390,19 +390,20 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 ```bash
 #!/bin/bash
 
-# - openjdk-17-jdk: Spring Boot 앱 실행을 위해 필요
+# - openjdk-21-jdk: Spring Boot 앱 실행을 위해 필요
 # - mysql-server: 데이터베이스 설치
 # - curl, unzip, git: 빌드, 테스트, 외부 요청 및 버전 관리
 
 echo "🔧 시스템 의존성 설치 중..."
 sudo apt update -y
-sudo apt install -y openjdk-17-jdk mysql-server curl unzip git
+sudo apt install -y openjdk-21-jdk mysql-server curl unzip git
 
 echo "📦 Node.js 환경 구성 중..."   # ✅ Node.js & npm 설치 (프론트 빌드용)
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_23.x | sudo -E bash -
 sudo apt-get install -y nodejs
 node -v
 npm -v
+npm install pnpm
 
 echo "🗃 MySQL 설정 시작..."   # ✅ MySQL 설정
 
@@ -457,12 +458,14 @@ mkdir -p ~/build
 
 echo "🛠 기존 프로세스 종료"   # 기존 실행중인 애플리케이션 프로세스 강제 종료
 pkill -f 'java -jar' || true
+sudo pm2 delete 0
 
 echo "📦 백업 수행"   # 업데이트 실패 시, 롤백을 위한 이전 버전 저장
 cp ~/app/app.jar ~/backup/app_rollback.jar
-cp -r /var/www/html ~/backup/frontend
+cp ~/home/ubuntu/app/netx-app ~/backup/next-app
 
-nohup java -jar ~/app/app.jar > ~/logs/app.log 2>&1 &   # 애플리케이션 백그라운드 실행
+sudo sh ./home/ubuntu/app/scripts/spring.sh   # 애플리케이션 백그라운드 실행
+sudo sh ./home/ubuntu/app/scripts/next.sh
 ```
 
 ### 3.7.4. GCE 백업 및 실행 스크립트(`deploy_gce.sh`)
@@ -527,6 +530,48 @@ if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
 fi
 
 echo "✅ 배포 및 헬스체크 성공"
+```
+### 3.7.7. Spring Boot 배포 스크립트(`spring.sh`)
+```bash
+#!/bin/bash
+git pull
+git submodule update --init --recursive
+rm -rf src/main/resources/application.properties
+mv 20-real-be-properties/application.properties src/main/resources
+
+sudo chmod +x gradlew
+./gradlew clean build -x test
+
+JAR_PATH=$(ls -t build/libs/*.jar | head -n 1)
+LOG_FILE="/home/ubuntu/spring.log"
+
+echo "Starting Spring Boot app..."
+
+nohup java -jar "$JAR_PATH" > "$LOG_FILE" 2>&1 &
+
+echo "Spring Boot started in background. Log: $LOG_FILE"
+```
+
+### 3.7.8 Next.js 배포 스크립트(next.sh)
+```bash
+#!/bin/bash
+
+APP_NAME="next-app"
+APP_DIR="/home/ubuntu/next-app"
+
+cd "$APP_DIR" || exit 1
+
+echo "Installing dependencies..."
+pnpm install
+
+echo "Killing existing PM2 process if exists..."
+pm2 delete "$APP_NAME" 2>/dev/null
+
+echo "Starting development server with PM2..."
+pm2 start "pnpm dev" --name "$APP_NAME"
+
+pm2 save
+pm2 list
 ```
 
 ## 3.8. 수동 체크리스트
