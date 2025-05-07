@@ -2,7 +2,7 @@
 
 # 🛠️ 1. Terraform
 
-Repository Link: [20-real-cloud Repository](https://github.com/100-hours-a-week/20-real-cloud)
+🔗 Repository Link: [20-real-cloud Repository](https://github.com/100-hours-a-week/20-real-cloud)
 
 ## 1.1. Terraform 도입 배경
 
