@@ -556,6 +556,11 @@ echo "Spring Boot started in background. Log: $LOG_FILE"
 ```bash
 #!/bin/bash
 
+git pull
+git submodule update --init --recursive
+rm -rf .env.production
+mv 20-real-fe-env/.env.production ..
+
 APP_NAME="next-app"
 APP_DIR="/home/ubuntu/next-app"
 
