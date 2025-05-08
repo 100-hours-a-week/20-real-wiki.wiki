@@ -1,5 +1,3 @@
-
-
 ## 📌 목차
 
 > - [📦 1. 도입 배경](#1-도입-배경)  
@@ -17,17 +15,18 @@
 >   - [2.7. 요약 표](#27-요약-표)  
 > - [🛠️ 3. 이미지 빌드 및 관리 전략](#3-이미지-빌드-및-관리-전략)  
 >   - [3.1. Dockerfile 관리](#31-dockerfile-관리)  
->   - [3.2. CI/CD 자동화](#32-cicd-자동화)  
+>   - [3.2. CI/CD 자동화](#32-cicd자동화)  
 >   - [3.3. 태깅 정책](#33-태깅-정책)  
 >   - [3.4. 저장소](#34-저장소)  
 >   - [3.5. 서명](#35-서명)  
-> - [🔧 4. Docker 기술 구성 명세서 (프레임워크별)](#4-docker-기술-구성-명세서-프레임워크별)  
->   - [4.1. Next.js](#1-nextjs)  
->   - [4.2. Spring Boot](#2-spring-boot)  
->   - [4.3. FastAPI](#3-fastapi)  
->   - [4.4. 로컬 테스트용 Docker Compose](#4-로컬-테스트-용도-docker-compose)  
+> - [🧭 4. Docker 아키텍처 설계](#4-docker-아키텍처-설계) 
+> - [🐳 5. Docker 기술 구성 명세서](#-5-docker-기술-구성-명세서)  
+>   - [5.1. Next.js](#51-nextjs)  
+>   - [5.2. Spring Boot](#52-spring-boot)  
+>   - [5.3. FastAPI](#53-fastapi)  
+>   - [5.4. 로컬 테스트 용도 Docker-Compose](#54-로컬-테스트-용도-docker-compose)  
 
-![ktb final-(new)Docker 아키텍처 drawio (1)](https://github.com/user-attachments/assets/44f031e1-2bb2-43d6-96d6-be88af275c35)
+
 
 # 1. 도입 배경
 
@@ -221,11 +220,14 @@
 - 서명 키는 OIDC 연동 + GitHub Actions 내부 Keyless Signing으로 관리
 <br>
 
-# 4. 🐳 Docker 기술 구성 명세서 (프레임워크별)
+# 4. Docker 아키텍처 설계
+![ktb final-(new)Docker 아키텍처 drawio (1)](https://github.com/user-attachments/assets/44f031e1-2bb2-43d6-96d6-be88af275c35)
+
+# 🐳  5. Docker 기술 구성 명세서 
 
 ---
 
-## 1. Next.js
+## 5.1. Next.js
 
 | 항목        | 값              |
 |-------------|------------------|
@@ -250,7 +252,7 @@ CMD ["npm", "start"]
 
 ---
 
-## 2. Spring Boot
+## 5.2. Spring Boot
 
 <html><head></head><body>
 항목 | 값
@@ -292,7 +294,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ---
 
-## 3. FastAPI
+## 5.3. FastAPI
 
 
 항목 | 값
@@ -319,7 +321,7 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-## 4. 로컬 테스트 용도 Docker-Compose 
+## 5.4. 로컬 테스트 용도 Docker-Compose 
 
 > Next.js, Spring Boot, FastAPI. MySQL을 포함하며, 각 서비스는 동일한 브릿지 네트워크에서 통신 가능하다.
 
