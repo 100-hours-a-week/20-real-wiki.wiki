@@ -13,7 +13,7 @@
 
 ---
 ## 구축 보고서 
-## [1. BigBang 구축](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%B6%95)
+### [1. BigBang 구축](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%B6%95)
 
 ---
 ## 📎 참고 링크
