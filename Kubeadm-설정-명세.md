@@ -80,9 +80,11 @@
 | 노드 유형 | 포트 | 목적 |
 | --- | --- | --- |
 | Master | 6443 | Kubernetes API Server |
+| Master | 2379-2380 | etcd 통신 |
 | Worker | 30000-32767 | NodePort용 서비스 통신 |
 | 모두 | 22 | SSH 접속 |
 | 모두 | 80, 443 | HTTP/HTTPS (Ingress용 ALB 등) |
+| 모두 | 10250 | kubelet 통신 |
 
 ### 2.3.3 user_data 초기화 스크립트
 
