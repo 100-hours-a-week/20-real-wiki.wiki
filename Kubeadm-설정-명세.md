@@ -61,7 +61,7 @@
 | grafana            | 1            | 100m / 300m | 256Mi / 512Mi | `grafana/grafana`                   | X       | grafana-config        |
 | fluentbit          | 1\~2         | 100m / 200m | 256Mi / 512Mi | `fluent/fluent-bit`                 | X       | fluent-config         |
 | loki               | 1            | 200m / 400m | 512Mi / 1Gi   | `grafana/loki`                      | X       | loki-config           |
-| ingress controller | 1            | 200m / 300m | 256Mi / 512Mi | `amazon/aws-alb-ingress-controller` | X       | -                     |
+| ingress controller | 1 | 200m / 300m | 256Mi / 512Mi | `k8s.gcr.io/ingress-nginx/controller:v1.8.0` | X | - |
 | argocd             | 1            | 200m / 400m | 512Mi / 1Gi   | `argoproj/argocd`                   | X       | -                     |
 | scouter agent      | 1 per spring | 50m / 100m  | 128Mi / 256Mi | `scouter-agent`                     | X       | -                     |
 
