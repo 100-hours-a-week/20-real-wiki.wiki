@@ -11,10 +11,11 @@
 ## 2.2. 클러스터 구조 개요
 
 ### 2.2.1 아키텍처 다이어그램
-![ktb final-Kubeadm 아키텍처 drawio](https://github.com/user-attachments/assets/5aa365ad-721a-4c44-9ba2-71df7fb2ba93)
+![ktb final-Kubeadm 아키텍처 drawio (6)](https://github.com/user-attachments/assets/70bbf599-1561-4105-aba8-33735948f150)
 
 ### 2.2.2 클러스터 다이어그램
-![ktb final-Kubeadm 아키텍처 drawio (1)](https://github.com/user-attachments/assets/5cfb2a1b-8270-4bb6-b3b6-eb4826c6facc)
+![ktb final-Kubeadm 아키텍처 drawio (7)](https://github.com/user-attachments/assets/091a34c3-dca9-4e4a-9c27-84e2d97eec55)
+
 
 ### 2.2.3 아키텍처 개요
 
@@ -211,7 +212,9 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 
 ## 2.7. 모니터링/로깅 구성
 ### 2.7.1 모니터링 구성 다이어그램
-![ktb final-Kubeadm 아키텍처 drawio (2)](https://github.com/user-attachments/assets/845412ea-4a32-4f26-8916-f46013dae546)
+
+![ktb final-Kubeadm 아키텍처 drawio (8)](https://github.com/user-attachments/assets/972a9da1-6fa4-4bfa-a568-9dc736f492ed)
+
 
 ### 2.7.2 Fluent Bit → Loki → Grafana
 
@@ -231,7 +234,9 @@ kubectl apply -f https://docs.projectcalico.org/v3.25/manifests/calico.yaml
 
 ## 2.8. CI/CD 전략
 ### 2.8.1 CI/CD 다이어그램
-![ktb final-kubeadm CI_CD 다이어그램 drawio (1)](https://github.com/user-attachments/assets/47bbc33e-8f0d-4d3b-9e7b-e55a4a048a1f)
+![ktb final-kubeadm CI_CD 다이어그램 drawio (2)](https://github.com/user-attachments/assets/78871cf7-cf83-4932-b567-4221fabceeda)
+
+
 
 ### 2.8.2 ArgoCD 구조 및 배포 방식
 
