@@ -1,6 +1,3 @@
-![ktb final-EKS 아키텍처 drawio](https://github.com/user-attachments/assets/38dcbca2-7541-47a6-847d-f5c3d4e101f6)
-
-
 ## 2.1. 개요 
 
 본 문서는 AWS EKS를 Terraform을 이용하여 Kubernetes 멀티 노드 클러스터를 자동으로 구축한 구조에 대한 설정 명세서이다. 이 문서는 클러스터의 목적, 적용 대상, 구조 및 주요 구성 요소를 정의하며, 향후 운영 자동화 및 고도화를 위한 기준 자료로 활용될 수 있다.
@@ -13,10 +10,11 @@
 ## 2.2. 클러스터 구조 개요
 
 ### 2.2.1 아키텍처 다이어그램
-![ktb final-Kubeadm 아키텍처 drawio (6)](https://github.com/user-attachments/assets/70bbf599-1561-4105-aba8-33735948f150)
+![ktb final-EKS 아키텍처 drawio (1)](https://github.com/user-attachments/assets/39136fcc-a11e-4ea0-9840-002107fe38c4)
+
 
 ### 2.2.2 클러스터 다이어그램
-![ktb final-Kubeadm 아키텍처 drawio (7)](https://github.com/user-attachments/assets/091a34c3-dca9-4e4a-9c27-84e2d97eec55)
+![ktb final-EKS 아키텍처 drawio (2)](https://github.com/user-attachments/assets/a0c4184a-d541-45c7-ba0d-ed2684b0629e)
 
 
 ### 2.2.3 아키텍처 개요
@@ -183,7 +181,7 @@ module "eks" {
 ## 2.8. 모니터링/로깅 구성
 ### 2.8.1 모니터링 구성 다이어그램
 
-![ktb final-Kubeadm 아키텍처 drawio (8)](https://github.com/user-attachments/assets/972a9da1-6fa4-4bfa-a568-9dc736f492ed)
+![ktb final-EKS 아키텍처 drawio (3)](https://github.com/user-attachments/assets/0fcd8cd3-966b-48c9-86f8-2545cb73d710)
 
 
 ### 2.8.2 Fluent Bit → Loki → Grafana
