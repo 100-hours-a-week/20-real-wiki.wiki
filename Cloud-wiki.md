@@ -9,7 +9,7 @@
 ### [3. CD](https://github.com/100-hours-a-week/20-real-wiki/wiki/CD)
 ### [4. Docker](https://github.com/100-hours-a-week/20-real-wiki/wiki/Docker-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%ED%99%94-%EB%B0%B0%ED%8F%AC)
 ### [5. Kubeadm](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubeadm-%EC%84%A4%EA%B3%84)
-### [6. EKS](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubernetes(EKS)%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94)
+### [6. EKS](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubernetes(EKS)-%EC%84%A4%EA%B3%84)
 
 ---
 ## 구축 보고서 
