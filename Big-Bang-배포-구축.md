@@ -263,10 +263,6 @@ server {
 	  add_header Content-Type text/plain;
     }
 
-    location = / {
-    	return 301 /chatbot;
-    }
-
     # Next.js SSR 서버 프록시 (localhost:3000)
     location / {
         proxy_pass http://localhost:3000;
