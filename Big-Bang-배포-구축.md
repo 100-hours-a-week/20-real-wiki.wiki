@@ -509,6 +509,20 @@ echo "🎉 Deployment completed successfully."
 - 인스턴스에 외부 IP 활성화 (정적 IP 주소 할당)
 - Route53 + Let's Encrypt 기반 HTTPs 통신 구현
 
+## **3.3. HTTPs 적용 스크립트**
+
+```bash
+sudo apt update
+sudo apt install nginx certbot python3-certbot-nginx -y
+
+# conf 자동 적용
+sudo certbot --nginx -d ai.kakaotech.com
+
+# 인증서 자동 갱신 (새벽 두시)
+sudo crontab -e
+0 2 * * * /usr/bin/certbot renew --quiet
+```
+
 ```bash
 server {
     listen 80;
