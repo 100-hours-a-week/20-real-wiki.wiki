@@ -250,7 +250,192 @@ CloudFront에 대해 A 레코드를 생성해 트래픽을 해당 리소스로 �
 
 ### 2.6.2. EC2 스크립트
 
-#### 추가해야됨
+1. Nginx configure (/etc/nginx/conf.d/app.conf)
+
+```bash
+server {
+    listen 80;
+    server_name kakaotech.com *.kakaotech.com;
+    
+    location /healthz {
+	  access_log off;
+	  return 200 'OK';
+	  add_header Content-Type text/plain;
+    }
+
+    location = / {
+    	return 301 /chatbot;
+    }
+
+    # Next.js SSR 서버 프록시 (localhost:3000)
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # Spring Boot API 서버 프록시 (localhost:8080)
+    location /api/ {
+        proxy_pass http://localhost:8080/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+2. deploy_springboot.sh
+
+```bash
+#!/bin/bash
+
+# 📂 기본 경로 설정
+APP_DIR="/home/ubuntu/app/spring"
+JAR_DIR="$APP_DIR/build/libs"
+JAR_FILE="backend-0.0.1-SNAPSHOT.jar"
+BACKUP_DIR="/home/ubuntu/backup"
+LOG_DIR="/home/ubuntu/logs"
+LOG_FILE="$LOG_DIR/spring.log"
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+HEALTH_CHECK_URL="http://localhost:8080/api/healthz"
+ROLLBACK_LOG="$LOG_DIR/rollback.log"
+
+# 📦 백업 파일 경로
+BACKUP_JAR="$BACKUP_DIR/$JAR_FILE-$DATE"
+BACKUP_LOG="$BACKUP_DIR/spring-$DATE.log"
+
+# 🌐 스프링 부트 앱 중지
+echo "Stopping existing Spring Boot app..."
+sudo pkill -f "$JAR_FILE"
+
+# 🗂️ 기존 JAR 백업
+if [ -f "$JAR_DIR/$JAR_FILE" ]; then
+    echo "Backing up existing JAR..."
+    mkdir -p "$BACKUP_DIR"
+    mv "$JAR_DIR/$JAR_FILE" "$BACKUP_JAR"
+    echo "JAR file backed up to $BACKUP_JAR"
+fi
+
+# 🧹 기존 로그 백업
+if [ -f "$LOG_FILE" ]; then
+    mv "$LOG_FILE" "$BACKUP_LOG"
+    echo "Log file backed up to $BACKUP_LOG"
+fi
+
+# 🚀 새로운 JAR 빌드
+echo "Building new JAR..."
+cd "$APP_DIR" || exit
+./gradlew clean build
+
+# 🏃‍♂️ Spring Boot 시작
+echo "Starting Spring Boot app..."
+nohup java -jar "$JAR_DIR/$JAR_FILE" > "$LOG_FILE" 2>&1 &
+
+# ⏳ 1분 대기 (앱 시작 대기)
+echo "Waiting for 1 minute for app to start..."
+sleep 60
+
+# 🔎 헬스체크
+echo "Performing health check..."
+if curl -s -o /dev/null -w "%{http_code}" "$HEALTH_CHECK_URL" | grep -q "200"; then
+    echo "✅ Health check successful."
+else
+    echo "❌ Health check failed. Rolling back..."
+
+    # 🔄 롤백 (기존 JAR 복원)
+    sudo pkill -f "$JAR_FILE"
+    mv "$BACKUP_JAR" "$JAR_DIR/$JAR_FILE"
+    mv "$BACKUP_LOG" "$LOG_FILE"
+
+    # 기존 버전 재시작
+    nohup java -jar "$JAR_DIR/$JAR_FILE" > "$LOG_FILE" 2>&1 &
+
+    echo "🚑 Rollback completed. Previous version restored."
+    echo "[$(date +"%Y-%m-%d %H:%M:%S")] Rollback completed. Previous version restored." >> "$ROLLBACK_LOG"
+    exit 1
+fi
+
+echo "🎉 Deployment completed successfully."
+````
+
+3. deploy_next.sh
+
+```bash
+#!/bin/bash
+
+APP_NAME="next-app"
+APP_DIR="/home/ubuntu/app/next-app"
+BACKUP_DIR="/home/ubuntu/backup"
+LOG_DIR="/home/ubuntu/logs"
+BUILD_DIR=".next"
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+BACKUP_FILE="$BACKUP_DIR/$APP_NAME-$DATE.tar.gz"
+ENV_BACKUP_FILE="$BACKUP_DIR/.env-$DATE.bak"
+LOG_FILE="$LOG_DIR/next.log"
+HEALTH_CHECK_URL="http://localhost:3000/api/healthz"
+ROLLBACK_LOG="$LOG_DIR/rollback.log"
+
+# 📦 백업 디렉토리 생성
+mkdir -p "$BACKUP_DIR"
+mkdir -p "$LOG_DIR"
+
+# 🌐 기존 Next.js 앱 중지
+echo "Stopping existing Next.js app..."
+pm2 delete "$APP_NAME" 2>/dev/null
+
+# 🗂️ 기존 빌드 파일 및 환경 변수 백업
+echo "Backing up existing build and env files..."
+tar -czf "$BACKUP_FILE" -C "$APP_DIR" "$BUILD_DIR" "public" "next.config.js" "package.json" "server.js"
+cp "$APP_DIR/.env" "$ENV_BACKUP_FILE"
+echo "Backup completed: $BACKUP_FILE"
+
+# 🚀 새로운 빌드
+echo "Installing dependencies..."
+cd "$APP_DIR" || exit 1
+pnpm install
+
+echo "Building new Next.js app..."
+pnpm build
+
+# 🏃‍♂️ Next.js 시작
+echo "Starting Next.js app..."
+pm2 start "pnpm start" --name "$APP_NAME"
+
+# ⏳ 1분 대기 (앱 시작 대기)
+echo "Waiting for 1 minute for app to start..."
+sleep 60
+
+# 🔎 헬스체크
+echo "Performing health check..."
+if curl -s -o /dev/null -w "%{http_code}" "$HEALTH_CHECK_URL" | grep -q "200"; then
+    echo "✅ Health check successful."
+else
+    echo "❌ Health check failed. Rolling back..."
+
+    # 🔄 롤백 (기존 빌드 복원)
+    pm2 delete "$APP_NAME"
+    tar -xzf "$BACKUP_FILE" -C "$APP_DIR"
+    mv "$ENV_BACKUP_FILE" "$APP_DIR/.env"
+
+    # 기존 버전 재시작
+    pm2 start "pnpm start" --name "$APP_NAME"
+
+    echo "🚑 Rollback completed. Previous version restored."
+    echo "[$(date +"%Y-%m-%d %H:%M:%S")] Rollback completed. Previous version restored." >> "$ROLLBACK_LOG"
+    exit 1
+fi
+
+# 🗄️ PM2 상태 저장
+pm2 save
+pm2 list
+
+echo "🎉 Deployment completed successfully."
+```
 
 ## **2.7. Application Load Balancer**
 
