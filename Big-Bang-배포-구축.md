@@ -543,3 +543,37 @@ echo "🎉 Deployment completed successfully."
 - AWS EC2 인스턴스의 백엔드(Spring Boot)에서 이 서버와 통신
 - GPU 인스턴스 (n1-standard-4 + T4)
 - 인스턴스에 외부 IP 활성화 (정적 IP 주소 할당)
+- Route53 + Let's Encrypt 기반 HTTPs 통신 구현
+
+```bash
+server {
+    listen 80;
+    server_name ai.kakaotech.com;
+    
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name ai.kakaotech.com;
+
+    ssl_certificate /etc/letsencrypt/live/ai.kakaotech.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ai.kakaotech.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer-when-downgrade" always;
+    add_header Content-Security-Policy "default-src 'self';" always;
+    
+    location / {
+        proxy_pass http://localhost:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
