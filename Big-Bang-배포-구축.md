@@ -433,45 +433,9 @@ pm2 list
 echo "🎉 Deployment completed successfully."
 ```
 
-## **2.7. Application Load Balancer**
+## **2.7. Security Group**
 
-- 외부에서 들어오는 HTTP/HTTPS 요청을 EC2 인스턴스로 전달하는 ALB
-- Public Subnet에 위치에 있고 인터넷에서 접근 가능
-
-### 2.7.1. 타겟 그룹
-
-- EC2 인스턴스를 대상으로 구성 (포트: `80`)
-- 프로토콜: HTTP
-- 헬스체크:
-    - 경로: `/healthz`
-    - 성공 코드: HTTP 200
-    - 주기: 30초, 연속 2회 성공 시 Healthy, 2회 실패 시 Unhealthy
-
-### 2.7.2. HTTP 리스너 설정 (80 포트)
-
-- HTTP 요청 수신 시 자동으로 HTTPS로 리다이렉션
-- 기능:
-    - 포트 80 수신
-    - `default_action` → HTTPS(443)로 `301 Moved Permanently` 리다이렉션 수행
-
-> 모든 트래픽을 HTTPS로 강제 전환하여 보안 강화
-> 
-
-### 2.7.3. HTTPS 리스너 설정
-
-- 실제 HTTPS 트래픽 수신 및 Target Group으로 요청 전달
-- 주요 설정:
-    - 포트: 443 수신, 프로토콜: `HTTPS`
-    - 암호화 정책: `ELBSecurityPolicy-2016-08`
-    - ACM 인증서 사용
-    - `default_action` → 타겟 그룹으로 요청 전달 (`forward`)
-
-> HTTPS 기반 통신 보장, 인증서 기반 트래픽 암호화
-> 
-
-## **2.8. Security Group**
-
-### 2.8.1. 인바운드 규칙
+### 2.7.1. 인바운드 규칙
 
 | 유형 | 프로토콜 | 대상 리소스 | 포트 | 소스 | 설명 |
 | --- | --- | --- | --- | --- | --- |
@@ -483,7 +447,7 @@ echo "🎉 Deployment completed successfully."
 > ⚠️ SSH 접속은 특정 IP에만 허용하여 보안 위험 최소화, ICMP는 특정 상황(예: 트러블 슈팅 중 GCP에서 핑 확인)에서만 임시적으로 허용됨
 > 
 
-### 2.8.2. 아웃바운드 규칙
+### 2.7.2. 아웃바운드 규칙
 
 | 유형 | 프로토콜 | 포트 | 대상 | 설명 |
 | --- | --- | --- | --- | --- |
@@ -492,7 +456,7 @@ echo "🎉 Deployment completed successfully."
 > 기본 설정으로 모든 outbound를 허용하고 있으나, 필요에 따라 제한적으로 구성 가능
 > 
 
-## **2.9. Log files Bucket (S3)**
+## **2.8. Log files Bucket (S3)**
 
 - 버킷 이름: `${name_prefix}-{env}-log` (예: `KTB-CA-mvp-log`)
 - EC2 인스턴스에서 발생하는 로그를 중앙에서 수집 및 보관하는 용도의 버킷
@@ -509,7 +473,7 @@ echo "🎉 Deployment completed successfully."
     - ACL은 `private`로 설정
     - 외부 서비스 접근 차단, 오직 명시된 IAM Role만 접근 허용
 
-## **2.10. Static files Bucket (S3)**
+## **2.9. Static files Bucket (S3)**
 
 - 버킷 이름: `${name_prefix}-${env}-static` (예: `KTB-CA-mvp-static`)
 - 프론트엔드의 정적 자산(HTML, CSS, JS 등)을 저장하고 CloudFront를 통해 캐싱 서빙
