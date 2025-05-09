@@ -140,7 +140,7 @@
 | message  | string   | 응답 상태 메시지       |
 | data     | object   | 결과 데이터            |
 | └ summary | string  | 핵심 요약              |
-
+| └ isCompleted | boolean | 성공 여부 명시 |
 
 
 **✅ 200 (성공)**
@@ -151,7 +151,8 @@
 {
   "message": "공지사항 요약이 완료되었습니다.",
   "data": {
-    "summary": "금일 사원증을 배부한다. 오후 5시 타운홀 참석하라고 한다."
+    "summary": "금일 사원증을 배부한다. 오후 5시 타운홀 참석하라고 한다.",
+    "isCompleted": true
   }
 }
 ```
@@ -228,7 +229,7 @@
 | data       | object   | 결과 데이터                 |
 | └ headline | string   | 유머스럽게 생성된 제목       |
 | └ summary  | string   | 핵심 요약                   |
-
+| └ isCompleted | boolean | 성공 여부 명시 |
 
 
 **✅ 200 (성공)**
@@ -240,7 +241,8 @@
   "message": "뉴스 헤드라인, 요약 생성이 완료되었습니다.",
   "data": {
     "headline": "목 마른 자, 음료를 외쳐라!",
-    "summary": "더운 날씨에 고생이 많다. 금일 퇴근자에게 커피를 제공한다."
+    "summary": "더운 날씨에 고생이 많다. 금일 퇴근자에게 커피를 제공한다.",
+    "isCompleted": true
   }
 }
 ```
