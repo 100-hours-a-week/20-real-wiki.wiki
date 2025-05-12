@@ -14,13 +14,7 @@
 >   - [3.4. 배포 담당 역할 분담](#34-배포-담당-역할-분담)
 >   - [3.5. 배포 시나리오 (전체 흐름)](#35-배포-시나리오-전체-흐름)
 >   - [3.6. 수작업 배포 단계별 설명](#36-수작업-배포-단계별-설명)
->   - [3.7. 스크립트](#37-스크립트)
->   - [3.8. 수동 체크리스트](#38-수동-체크리스트)
-> - [🛠️ 4. Terraform](#%EF%B8%8F4-Terraform)
->   - [4.1. Terraform 도입 배경](#41-Terraform-도입-배경)
->   - [4.2. 모듈화 전략](#42-모듈화-전략)
->   - [4.3. 디렉토리 구조](#43-디렉토리-구조)
->   - [4.4. 주요 모듈 기능 요약](#44-주요-모듈-기능-요약)
+>   - [3.7. 수동 체크리스트](#37-수동-체크리스트)
 
 # 빅뱅 배포 설계
 
@@ -141,8 +135,7 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 | 백엔드 (Spring Boot) | AWS | EC2 | EC2에서 `jar` 실행 |
 | 데이터베이스 (MySQL) | AWS | EC2 | EC2에서 MySQL 설치 및 관리 |
 | 정적 파일 서빙 | AWS | S3 | S3 버킷 + CloudFront 조합으로 정적 리소스 (이미지, JS/CSS) 전달 속도 향상 |
-| 사용자 도메인 관리 | AWS | Route 53 | Route 53을 통해 도메인 네임 서비스 구성, CloudFront 및 EC2와 연동 |
-| 트래픽 분산 | AWS | ALB | ALB를 통해 EC2 인스턴스에 대한 요청을 분산 |
+| 사용자 도메인 관리 | AWS | Route 53 | Route 53을 통해 도메인 네임 서비스 구성, CloudFront와 연동 |
 | HTTPS 지원 | AWS | ACM + CloudFront | ACM과 CloudFront를 연계하여 HTTPS 인증서 적용 |
 | 로그 파일 저장 | AWS | S3 | EC2 내부의 로그들을 관리하는 버킷 생성 |
 
@@ -171,131 +164,85 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 
 # 📐 2. 빅뱅 배포 아키텍처 다이어그램
 
-![ktb final-BigBang 아키텍처 다이어그램 ](https://github.com/user-attachments/assets/0a5072bf-9be0-4598-9d71-ff59d4121726)
+![ktb_final-BigBang_아키텍처_다이어그램_(1)](https://github.com/user-attachments/assets/a7add3c8-fad7-43b3-a23c-74c63d7e328b)
+
 
 ## 2.1. 구성 요소 설명
 
 ### 2.1.1. AWS Cloud
 
 1. **Route 53**
-    - 사용자 도메인을 구매하고, Route 53에서 DNS 설정
-    - Domain Name: `kakaotech.com`
-    - CloudFront 및 ALB에 대해 CNAME 레코드 연결
-    - SLA 보장된 글로벌 DNS 서비스로, 안정적인 도메인 해석 제공
+    - 프로젝트 도메인 `kakaotech.com`을 등록하고, 전체 트래픽 라우팅을 담당하는 DNS 서비스로 Route 53을 사용한다.
+
+    - CloudFront와 연동되는 A 레코드를 설정하여, 사용자 요청이 적절한 리소스로 전달되도록 구성한다.
+
+    - 도메인 인증 시 DNS 기반의 자동 검증(CNAME 방식)을 통해 HTTPS 인증서 발급과 연동을 간소화하였다.
+
 2. **CloudFront**
-    - S3 버킷을 오리진으로 사용해 정적 리소스(이미지, JS/CSS)를 빠르게 서빙
-    - 다운 타임 발생 시, S3에서 에러 페이지 서빙
-    - HTTPS 통신 가능 (ACM 인증서 연동), EC2 서버의 부하 감소
-    - 글로벌 캐시 기능으로 사용자의 위치에 따라 응답 속도 향상
-    - ALB와 S3(Static files Bucket) 오리진 라우팅 정책 생성
-    - 즉시 S3 파일 업데이트 반영을 위해 캐시 무효화 작업 수행
+    - 정적 자산은 S3, 동적 트래픽은 EC2를 오리진으로 연결하는 구조로 CDN을 구성하여 성능과 보안 모두를 고려하였다.
+
+    - 정적 파일은 CloudFront에서 캐싱되어 빠르게 전달되며, EC2 인스턴스의 부하를 효과적으로 분산시킨다.
+
+    - EC2를 통한 동적 요청은 캐싱을 비활성화하여 사용자 요청을 실시간으로 처리하며, 인증서를 통한 HTTPS 암호화도 함께 적용된다.
+
+    - 경로 기준 오리진 매핑 기능을 통해 `/images/*`는 S3, 나머지 경로는 EC2로 유입되도록 설정 가능하다.
+
 3. **ACM**
-    - 적용 도메인: `kakaotech.com`, `*.kakaotech.com`
-    - 검증 방식: DNS 기반 CNAMD 검증 → Route 53을 통해 자동 검증
-    - 활용 서비스: CloudFront, ALB
-    - 암호화 방식:
-        - 공개 키 알고리즘: `RSA 2048`
-        - 서명 알고리즘: `SHA-256 with RSA`
-    - 유효 기간: 2025-05-01 ~ 2026-06-01
-4. **VPC**
-    - VPC CIRD Block: `10.0.0.0/16`
-    - 하나의 퍼블릿 서브넷으로 구성: `10.0.1.0/24`
-    - 리전: `ap-northeast-2a`
-    - 서브넷과 연결되어 있는 라우트 테이블과 인터넷 게이트웨이를 생성하고 둘을 연결
-5. **Security Group**
-    - 인바운드 규칙
-        
-        
-        | 유형 | 프로토콜 | 포트 | 소스 | 설명 |
-        | --- | --- | --- | --- | --- |
-        | SSH | TCP | 22 | `0.0.0.0/32` (미정) | 관리자의 고정 IP로부터 SSH 접속 허용 *(보안성 확보)* |
-        | HTTP | TCP | 80 | `0.0.0.0/0` | 전 세계에서 HTTP 요청 수신 허용 *(웹 서버 접속 허용)* |
-        | ICMP | ICMP | 전체 | GCE 고정 IP | GCP 측 모니터링 또는 핑 테스트를 위한 일시 허용 |
-        
-        > ⚠️ SSH 접속은 특정 IP에만 허용하여 보안 위험 최소화, ICMP는 특정 상황(예: 트러블 슈팅 중 GCP에서 핑 확인)에서만 임시적으로 허용됨
-        > 
-    - 아웃바운드 규칙
-        
-        
-        | 유형 | 프로토콜 | 포트 | 대상 | 설명 |
-        | --- | --- | --- | --- | --- |
-        | 모든 트래픽 | 전체 | 전체 | `0.0.0.0/0` | EC2 인스턴스에서 외부 인터넷으로 모든 트래픽 허용 |
-        
-        > 기본 설정으로 모든 outbound를 허용하고 있으나, 필요에 따라 제한적으로 구성 가능
-        > 
-6. **EC2 인스턴스 (All-in-one)**
-    - Frontend + Backend + DB가 하나의 EC2 인스턴스에 통합되어 실행
-    - 초기 비용 절감 및 간단한 운영을 위해 단일 인스턴스로 구성 (t3.medium)
-    - 실행 서비스
-        - Next.js: 프론트엔드 서버 (SSR 지원)
-        - Spring Boot: 백엔드 API 서버
-        - MySQL: RDBMS
-    - EC2 설정 정보
-        
-        
-        - OS 및 런타임 환경
-            
-            
-            | 구성 요소 | 버전 |
-            | --- | --- |
-            | OS | Ubuntu 22.04 LTS |
-            | Node.js | 20.x (NodeSource) |
-            | npm | 11.3.0 |
-            | Java | OpenJDK 21 (Temurin) |
-            | MySQL | 8.0 |
-            | Nginx | 최신 apt 패키지 |
-            | Process Manager | pm2 |
-            | 패키지 매니저 | pnpm (npm 기반) |
-        - 애플리케이션 배치 경로 (AMI 생성 시점에는 생성되지 않음)
-            
-            
-            | 요소 | 경로 |
-            | --- | --- |
-            | 프론트엔드 | `/builds/frontend` |
-            | 백엔드 | `/builds/backend` |
-            | 환경 설정 | `/etc/nginx/conf.d/app.conf` |
-            | 백업 | `/backup` |
-            | 로그 | `/logs` |
-        
-        - 사전 설치 패키지 및 설정 목록
-            1. **Java 21 (OpenJDK)** 설치 및 확인
-            2. **MySQL 8.0** APT 저장소 등록 및 서버 설치
-                1. DB: `choon_assistant`
-                2. 사용자: `'SECRETS'@'%'`, 패스워드: `SECRETS`
-                3. 외부 접속 허용 및 권한 부여
-            3. **Node.js 20.x + npm 11.3.0 + pnpm + pm2** 설치
-            4. **Nginx 설치 및 리버스 프록시 설정**
-                1. `/etc/nginx/conf.d/app.conf`:
-                    1. `/` → Next.js (port 3000)
-                    2. `/healthz` → FE 헬스체크 엔드포인트
-                    3. `/api/` → Spring Boot (port 8080)
-                    4. `/api/healthz` → BE 헬스체크 엔드포인트
-            5. **서비스 자동 실행 설정**
-                1. `nginx`: `systemctl enable && restart`
-                2. `mysql`: `sudo mysql.server start`
-        - AMI 설정 스크립트: [페이지 링크]
-7. **Log files Bucket (S3)**
-    - EC2 인스턴스에서 발생하는 로그를 중앙에서 수집
-    - 로그를 EC2 내에 저장하지 않고, 추후 분석/백업이 용이하게 처리
-8. **Static files Bucket (S3)**
-    - 정적 리소스를 저장할 뿐 아니라, CloudFront 오리진으로 활용
-    - 버킷 정책을 통해 공용 읽기 권한 부여
-9. **Application Load Balancer**
-    - EC2 인스턴스가 단일이긴 하나, 추후 Auto Scaling 대비 및 HTTPS 인증을 위해 도입
-    - HTTP/HTTPS 트래픽을 EC2로 라우팅, Target Group 설정 필요
-    - CloudFront → ALB → EC2 흐름으로 구성, CloudFront 오리진으로 활용
+    - HTTPS 트래픽 처리를 위해 인증서를 발급하고 관리하는 서비스로, `kakaotech.com` 및 하위 도메인(`*.kakaotech.com`)에 대한 인증서를 사용한다.
+
+    - Route 53과 연동된 DNS 기반 검증 방식을 사용하여 도메인 인증 절차를 자동화하고, 인증서 갱신 역시 자동으로 처리된다.
+
+    - CloudFront에 TLS 인증서를 적용하여 종단 간 보안을 강화하였다.
+
+4. **VPC 및 네트워크**
+    - IP 범위는 `10.0.0.0/16`을 사용하며, 퍼블릭 서브넷(`10.0.1.0/24`) 하나로 구성된 단순 네트워크 구조를 채택하였다.
+
+    - IGW(Internet Gateway)를 통해 외부 인터넷과 통신 가능하도록 설정되며, 라우트 테이블을 통해 서브넷과 연동된다.
+
+    - MVP 초기 구조에서는 프라이빗 서브넷 없이 모든 트래픽을 퍼블릭 서브넷에서 처리한다.
+
+5. **EC2 인스턴스 (All-in-one)**
+    - 프론트엔드(Next.js), 백엔드(Spring Boot), DB(MySQL)를 단일 EC2 인스턴스에 통합하여 배포한다.
+
+    - 단일 인스턴스 구조는 비용과 관리 복잡도를 줄이기 위한 초기 전략으로 사용되며, 이후 MSA 또는 오토스케일링 구조로 확장 가능하다.
+
+    - 서비스 실행 환경은 `t3.medium` 타입의 인스턴스를 사용하고, AMI를 통해 기본 환경을 세팅한다.
+
+6. **IAM 및 Security Group**
+    - IAM Role은 EC2 인스턴스에 할당되어 S3 버킷 접근 등의 권한을 제어한다. 특정 Prefix (`images/`, `logs/`)에 대해 필요한 권한만 부여하여 최소 권한 원칙을 적용한다.
+
+    - Security Group은 다음과 같은 보안 규칙을 포함한다:
+
+        - **SSH**는 관리자 고정 IP에만 허용
+        - **HTTP/HTTPS**는 EC2에 대해 전체 개방
+        - **ICMP**는 GCP에서의 헬스체크 및 테스트용으로 한정 개방
+        - 아웃바운드는 기본적으로 모든 외부 트래픽 허용
+
+**8. S3 버킷 구성**
+
+- **Static Files Bucket**
+    - CloudFront 오리진으로 연결되며 HTML, JS, CSS, 이미지 등 정적 자산을 저장
+
+    - IAM Role 및 CloudFront 전용 권한을 통해 접근을 제한하고, 퍼블릭 접근은 차단
+
+- **Log Files Bucket**
+    - EC2 로그를 수집하는 버킷으로, `PutObject` 권한만 부여하여 보안성 강화
+
+    - 라이프사이클 정책을 통해 로그는 30일 후 자동 삭제되며, 버전관리를 통해 복구 가능
 
 ### 2.1.2. Google Cloud Platform
 
 1. **VPC (10.178.0.0/20)**
-    - AWS와는 직접적으로 연결되어 있지 않고, 인터넷을 통해 통신
-    - 방화벽 규칙에 AWS EC2의 퍼블릭 IP만을 허용
-    - AI 서버의 포트만을 허용
+    - 독립된 `10.178.0.0/20` 범위의 네트워크를 사용하며, AWS와의 직접적인 VPC 피어링은 존재하지 않는다.
+
+    - GCP 방화벽은 AWS EC2의 고정 퍼블릭 IP만 허용하여 상호 통신 보안을 강화한다.
+
 2. **Compute Engine (AI Model API)**
-    - FastAPI 기반의 AI 모델 서빙
-    - AWS EC2 인스턴스의 백엔드(Spring Boot)에서 이 서버와 통신
-    - GPU 인스턴스 (n1-standard-4 + T4)
-    - 인스턴스에 외부 IP 활성화 (정적 IP 주소 할당)
+    - FastAPI로 개발된 AI 모델 추론 서버를 GPU 기반 GCP 인스턴스에서 운영한다.
+
+    - 인스턴스 타입은 `n1-standard-4 + T4 GPU`로, 모델 서빙을 위한 고속 연산 환경을 제공한다.
+
+    - 외부에서 호출 가능한 고정 IP를 할당받아 AWS 백엔드(Spring Boot)에서 REST API 형태로 호출되며, 응답은 실시간으로 처리된다.
 
 # 🍡 3. 빅뱅 배포 프로세스 설계
 
@@ -303,9 +250,9 @@ MVP 단계에서 사용자들에게 제공할 기능은 다음과 같다:
 
 본 문서는 팀 프로젝트의 MVP 버전을 클라우드 환경에 **스크립트 기반 수작업 배포**하는 전체 절차를 설명한다.
 
-AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 배포되며, 배포는 **SFTP를 통해 업로드된 파일을 기준으로 배포 스크립트**로 실행된다.
+AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 배포되며, 배포는 GitHub 저장소를 **기준으로 배포 스크립트**로 실행된다.
 
-또한, CI/CD, Docker, Cloud SQL 등 자동화 및 관리형 서비스를 사용하지 않고, **직접 빌드 → 파일 업로드 → 스크립트 실행**을 통해 서비스를 일괄 배포한다.
+또한, CI/CD, Docker, Cloud SQL 등 자동화 및 관리형 서비스를 사용하지 않고, **GitHub Clone → 빌드 → 스크립트 실행**을 통해 서비스를 일괄 배포한다.
 
 ## 3.2. 배포 전략 요약
 
@@ -314,473 +261,92 @@ AI 모델은 GCP 인스턴스에, 프론트엔드 및 백엔드는 AWS EC2에 �
 | 배포 방식 | 스크립트 기반 빅뱅 수작업 배포 |
 | 배포 환경 | GCP (GCE - GPU 모델), AWS (EC2 - FE/BE/DB) |
 | 배포 대상 | 프론트엔드 (Next.js), 백엔드 (Spring Boot), DB (MySQL), AI 모델 (FastAPI) |
-| 업로드 방식 | SFTP (로컬 빌드 → EC2, GCE) |
-| 실행 방식 | EC2 및 GCE 내 스크립트 실행 (`deploy_ec2.sh`, `deploy_gce.sh`) |
-| 다운타임 | - 정적 파일 교체 시 발생 (약 20초) - `jar` 교체 및 프로세스 재시작 시점 발생 (약 1분 30초) - gunicorn 재시작 시점 발생 (약 5분) |
+| 업로드 방식 | 인스턴스 내부에서 직접 GitHub 저장소를 `clone`하여, 빌드 및 실행 |
+| 실행 방식 | EC2 및 GCE 내 스크립트 실행 (`deploy_springboot.sh`, `deploy_next.sh`) |
 | 롤백 전략 | 신규 버전 배포 이 후, 헬스체크 진행 → 문제 발생 시 롤백 진행 |
 | 정적 리소스 배포 | 정적 리소스는 S3에 업로드되며, CloudFront를 통해 서빙 |
-| 도메인 및 HTTPS 구성 | Route 53에서 도메인을 구매하고, CloudFront 및 ALB에 연결해 HTTPS 인증 구성 |
+| 도메인 및 HTTPS 구성 | Route 53에서 도메인을 구매하고, CloudFront에 연결해 HTTPS 인증 구성 |
 
 ## 3.3. 배포 정의
 
 | 항목 | 내용 |
 | --- | --- |
-| 인프라 구성 | Google Compute Engine 기반 인스턴스, AWS EC2 인스턴스, AWS S3, AWS VPC |
-| 프론트엔드 배포 | 로컬에서 빌드 → SFTP로 AWS EC2에 업로드 |
-| 백엔드 배포 | 로컬 빌드 → `jar` 파일을 SFTP로 EC2에 업로드  → 프로세스 백그라운드 실행 |
-| AI모델 배포 | `server.py` 파일 SFTP로 GCE에 업로드 → 프로세스 백그라운드 실행 |
+| 인프라 구성 | GCP GCE, GCP GCS, AWS EC2 , AWS S3, AWS VPC, AWS CloudFront, AWS Route53 |
+| 프론트엔드 배포 | EC2 내부에서 GitHub 클론 → `build` → `Nest.js` 실행 |
+| 백엔드 배포 | EC2 내부에서 GitHub 클론 → `build` → `Spring Boot` 프로세스 백그라운드 실행 |
+| AI모델 배포 | GCE 내부에서 GitHub 클론 → 프로세스 백그라운드 실행 |
 | 데이터베이스 구성 | 인스턴스 내부에 직접 MySQL 설치 및 초기화 수행 |
-| 배포 흐름 | `코드 빌드 -> 업로드 -> EC2 인스턴스 접속 -> 수동 실행`의 반복 |
+| 배포 흐름 | `GitHub 원격 저장소 업로드 -> EC2 인스턴스 접속 -> clone -> build -> 배포 스크립트 실행`의 반복 |
 
 ## 3.4. 배포 담당 역할 분담
 
 | 역할 | 담당자 | 주요 업무 |
 | --- | --- | --- |
-| 배포 총괄 | 클라우드 담당자 | 전체 스크립트 실행, 배포 스케줄 조율, 배포 점검 체크, 최종 승인 |
-| 프론트 배포자 | 프론트엔드 개발자 | 프론트 빌드 → 클라우드 환경에 업로드 |
-| 백엔드 배포자 | 백엔드 개발자 | jar 빌드 → 클라우드 환경에 업로드 |
-| AI 모델 배포자 | AI 개발자 | 클라우드 환경에 업로드 |
+| 배포 총괄 | 클라우드 담당자 | 소스코드 빌드 및 스크립트 실행, 배포 스케줄 조율, 배포 점검 체크, 최종 승인 |
+| 프론트 배포자 | 프론트엔드 개발자 | GitHub 원격 저장소에 소스코드 업로드  |
+| 백엔드 배포자 | 백엔드 개발자 | GitHub 원격 저장소에 소스코드 업로드 |
+| AI 모델 배포자 | AI 개발자 | GitHub 원격 저장소에 소스코드 업로드 |
 | 테스트 | 전원 | 배포 후 기능 Smoke Test 수행 |
 
 ## 3.5. 배포 시나리오 (전체 흐름)
 
-```
+```hcl
 [1] 인스턴스 환경 설정 스크립트 실행
-	[1-1] 의존성 설치
-	[1-2] MySQL 설치 및 설정
+	[1-1] 의존성 설치 (git, Java, pnpm, PM2 등)
+	[1-2] MySQL 설치 및 데이터 초기화
 	[1-3] 로그 및 백업 디렉토리 생성
-[2] 프론트 및 백엔드에서 로컬 빌드 수행
-[3] 프론트엔드 정적 파일 배포
-	[3-1] 프론트 빌드 결과물 중 정적 리소스(js, img 등)를 S3 Bucket에 업로드
-	[3-2] CloudFront 캐시 무효화 요청 수행
-	[3-3] 사용자 요쳥은 CloudFront -> S3 버킷으로 전달되어 빠른 정적 리소스 응답 제공
-[4] SFTP를 통해 EC2 서버에 빌드 산출물 업로드
-	[4-1] 백엔드: app.jar -> ~/builds/backend/app.jar
-	[4-2] 프론트엔드: build/ -> ~/builds/frontend/
-	[4-3] AI 모델: server.py -> ~/builds/server.py
-[5] EC2에서 배포 스크립트(deploy.sh) 수동 실행
-[6] 기존 프로세스 종료 -> 백업 수행 -> 신규 파일 복사 및 실행
-[7] 10초 후 헬스체크 수행 -> 실패 시 자동 롤백
-[8] 헬스체크 통과 시 성공 메시지 출력
-[9] 수동 체크리스트 기반 점검
-[10] 수동 Smoke Test 수행 -> 배포 완료 보고
-[11] 새 버전 릴리스 시 [2]로 돌아가 다시 시나리오 시작
+
+[2] GitHub 저장소에서 최신 소스코드 pull
+	[2-1] frontend/next-app
+	[2-2] backend/spring
+
+[3] 프론트엔드 배포 (deploy_next.sh)
+	[3-1] 기존 빌드 및 설정 파일 백업
+	[3-2] 의존성 설치 및 빌드 수행 (pnpm)
+	[3-3] PM2를 통해 Next.js 실행
+	[3-4] 헬스체크 실패 시 자동 롤백
+
+[4] 백엔드 배포 (deploy_springboot.sh)
+	[4-1] 기존 JAR 및 로그 백업
+	[4-2] Gradle 빌드 수행
+	[4-3] Java로 Spring Boot 실행
+	[4-4] 헬스체크 실패 시 자동 롤백
+
+[5] 수동 Smoke Test 및 점검
+	[5-1] 브라우저 UI, API 호출, AI 응답 확인
+	[5-2] 로그 확인 및 모니터링
+
+[6] 배포 완료 보고 및 PM2 상태 저장
 ```
 
 ## 3.6. 수작업 배포 단계별 설명
 
 | 단계 | 설명 | 수행자 | 사용 도구 | 예상 소요 | 다운타임 여부 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | EC2 및 GCE 환경 설정 스크립트 실행 | 클라우드 | EC2 Console, GCP Console, `bash setup.sh` | 1분 | ❌ |
-| 2 | 프론트 빌드 (`npm run build`) | 프론트(로컬) | Node.js | 3분 | ❌ |
-| 3 | 백엔드 `jar` 빌드 (`./gradlew build`) | 백엔드(로컬) | Gradle | 3분 | ❌ |
-| 4 | CloudFront 정적 리소스 배포 | 프론트 | AWS S3 | 1분 | ❌ |
-| 5 | SFTP 업로드 | 프론트/백(로컬) | FileZilla, curl 등 | 2~5분 | ❌ |
-| 6 | EC2 및 GCE 접속 | 클라우드 | EC2 Console, GCP Console | 5분 | ✅ |
-| 7 | 자동 백업 및 신규 복사 스크립트 실행 | 스크립트 | `bash deploy_ec2.sh`, `bash deploy_gce.sh` | 5분 | ✅ |
-| 8 | 프론트 및 백엔드 실행 (`java -jar`) | 스크립트 | nohup | 자동 | ✅ |
-| 9 | AI 서버 실행 (`gunicorn`) | 스크립트 | gunicorn | 자동 | ❌ |
-| 10 | 헬스체크 및 조건부 롤백 | 스크립트 | curl | 10초 + (조건부 30초) | 조건부(헬스체크 실패 시) |
-| 11 | 수동 테스트 및 보고 | 전원 | 브라우저, Postman | 5분 | ❌ |
+|------|-------|----------|-------------|-------------|----------------|
+| 1 | AMI 기반 EC2/GCE 인스턴스 시작 | 클라우드 담당자 | AWS AMI | 1분 | ❌ |
+| 2 | GitHub 저장소 pull | EC2 | `git pull` | 30초 | ❌ |
+| 3 | 프론트 배포 스크립트 실행 | EC2 | `bash deploy_next.sh` | 4~5분 | ✅ (단기) |
+| 4 | 백엔드 배포 스크립트 실행 | EC2 | `bash deploy_springboot.sh` | 4~5분 | ✅ (단기) |
+| 5 | 로그 확인 및 헬스체크 확인 | 전체 | `curl`, `tail` | 2분 | 조건부 |
+| 6 | 수동 테스트 및 smoke test 수행 | 전체 | 브라우저, Postman | 5분 | ❌ |
+| 7 | 최종 배포 완료 보고 | 전체 | Discord | 1분 | ❌ |
+| 8 | AI 서버 실행 | 스크립트 | `uvicorn` | 자동 | ❌ |
+| 9 | 헬스체크 및 조건부 롤백 | 스크립트 | `curl` | 10초 + (조건부 30초) | 조건부(헬스체크 실패 시) |
+| 10 | 수동 테스트 및 보고 | 전원 | 브라우저, Postman | 5분 | ❌ |
 
-## 3.7. 스크립트
-
-### 3.7.1. EC2 환경 설정 스크립트(`setup_ec2.sh`)
-
-```bash
-#!/bin/bash
-
-# - openjdk-21-jdk: Spring Boot 앱 실행을 위해 필요
-# - mysql-server: 데이터베이스 설치
-# - curl, unzip, git: 빌드, 테스트, 외부 요청 및 버전 관리
-
-echo "🔧 시스템 의존성 설치 중..."
-sudo apt update -y
-sudo apt install -y openjdk-21-jdk mysql-server curl unzip git
-
-echo "📦 Node.js 환경 구성 중..."   # ✅ Node.js & npm 설치 (프론트 빌드용)
-curl -fsSL https://deb.nodesource.com/setup_23.x | sudo -E bash -
-sudo apt-get install -y nodejs
-node -v
-npm -v
-npm install pnpm
-
-echo "🗃 MySQL 설정 시작..."   # ✅ MySQL 설정
-
-sudo systemctl start mysql
-sudo systemctl enable mysql
-
-echo "🔐 MySQL 보안 설정"   # 보안을 위한 초기 설정 (비밀번호 설정은 사용자가 직접 입력)
-sudo mysql_secure_installation
-
-echo "📁 테스트 DB 및 계정 생성"   # 테스트용 기본 사용자 생성 (예시 이후 수정 필요)
-sudo mysql -u root -p <<EOF
-CREATE DATABASE IF NOT EXISTS myappdb;
-CREATE USER IF NOT EXISTS 'myuser'@'localhost' IDENTIFIED BY 'mypassword';
-GRANT ALL PRIVILEGES ON myappdb.* TO 'myuser'@'localhost';
-FLUSH PRIVILEGES;
-EOF
-
-echo "📁 디렉토리 구조 생성"   # ✅ 로그 및 백업 디렉토리 생성
-mkdir -p ~/logs
-mkdir -p ~/backup
-mkdir -p ~/app
-mkdir -p ~/builds/frontend ~/builds/backend
-```
-
-### 3.7.2. GCP 환경 설정 스크립트(`setup_gce.sh`)
-
-```bash
-#!/bin/bash
-
-# - python3, pip: FastAPI 실행에 필요
-# - gunicorn: FastAPI 서버 실행용 WSGI 서버
-# - curl, unzip, git: 외부 요청 및 배포 연동
-
-echo "🔧 시스템 의존성 설치 중... (GCP)"
-sudo apt update -y
-sudo apt install -y python3 python3-pip curl unzip git
-
-echo "📦 FastAPI 서버 패키지 설치"   # ✅ Python 패키지 설치 (FastAPI, Gunicorn)
-pip3 install fastapi gunicorn uvicorn
-
-echo "📁 디렉토리 구조 생성"   # ✅ 디렉토리 구조 생성
-mkdir -p ~/logs
-mkdir -p ~/backup
-mkdir -p ~/app/ai
-mkdir -p ~/build
-```
-
-### 3.7.3. EC2 백업 및 실행 스크립트(`deploy_ec2.sh`)
-
-```bash
-#!/bin/bash
-
-echo "🛠 기존 프로세스 종료"   # 기존 실행중인 애플리케이션 프로세스 강제 종료
-pkill -f 'java -jar' || true
-sudo pm2 delete 0
-
-echo "📦 백업 수행"   # 업데이트 실패 시, 롤백을 위한 이전 버전 저장
-cp ~/app/app.jar ~/backup/app_rollback.jar
-cp ~/home/ubuntu/app/netx-app ~/backup/next-app
-
-sudo sh ./home/ubuntu/app/scripts/spring.sh   # 애플리케이션 백그라운드 실행
-sudo sh ./home/ubuntu/app/scripts/next.sh
-```
-
-### 3.7.4. GCE 백업 및 실행 스크립트(`deploy_gce.sh`)
-
-```bash
-#!/bin/bash
-
-echo "🛠 기존 프로세스 종료"   # 기존 실행중인 애플리케이션 프로세스 강제 종료
-pkill -f 'gunicorn' || true
-
-echo "📦 백업 수행"   # 업데이트 실패 시, 롤백을 위한 이전 버전 저장
-cp ~/app/ai/server.py ~/backup/server_rollback.py
-
-nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai.log 2>&1 &   # 애플리케이션 백그라운드 실행
-```
-
-### 3.7.5. EC2 헬스체크 및 롤백 스크립트(`healthcheck_rollback_ec2.sh`)
-
-```bash
-#!/bin/bash
-
-echo "🔍 헬스체크 수행 중..."   #업데이트 성공 여부를 확인하기 위한 헬스체크 진행
-sleep 10
-HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/healthcheck)
-
-if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
-  echo "❌ 헬스체크 실패. 롤백 시작"
-
-  echo "🔁 백엔드 롤백"
-  pkill -f 'java -jar'
-  cp ~/backup/app_rollback.jar ~/app/app.jar
-  nohup java -jar ~/app/app.jar > ~/logs/app_rollback.log 2>&1 &
-
-  echo "🔁 프론트엔드 롤백"
-  rm -rf /var/www/html/*
-  cp -r ~/backup/frontend/* /var/www/html/
-
-  exit 1
-fi
-
-echo "✅ 배포 및 헬스체크 성공"
-```
-
-### 3.7.6. GCE 헬스체크 및 롤백 스크립트(`healthcheck_rollback_gce.sh`)
-
-```bash
-#!/bin/bash
-
-echo "🔍 헬스체크 수행 중..."   #업데이트 성공 여부를 확인하기 위한 헬스체크 진행
-sleep 10
-HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/healthcheck)
-
-if [ "$HEALTH" != "200" ]; then   #헬스체크 실패시 롤백 로직 실행
-  echo "❌ 헬스체크 실패. 롤백 시작"
-
-	echo "🔁 FastAPI 롤백"
-  pkill -f 'gunicorn'
-  cp ~/backup/server_rollback.py ~/app/ai/server.py
-  nohup gunicorn -w 2 -b 127.0.0.1:8000 server:app > ~/logs/ai_rollback.log 2>&1 &
-
-  exit 1
-fi
-
-echo "✅ 배포 및 헬스체크 성공"
-```
-### 3.7.7. Spring Boot 배포 스크립트(`spring.sh`)
-```bash
-#!/bin/bash
-git pull
-git submodule update --init --recursive
-rm -rf src/main/resources/application.properties
-mv 20-real-be-properties/application.properties src/main/resources
-
-sudo chmod +x gradlew
-./gradlew clean build -x test
-
-JAR_PATH=$(ls -t build/libs/*.jar | head -n 1)
-LOG_FILE="/home/ubuntu/spring.log"
-
-echo "Starting Spring Boot app..."
-
-nohup java -jar "$JAR_PATH" > "$LOG_FILE" 2>&1 &
-
-echo "Spring Boot started in background. Log: $LOG_FILE"
-```
-
-### 3.7.8 Next.js 배포 스크립트(next.sh)
-```bash
-#!/bin/bash
-
-git pull
-git submodule update --init --recursive
-rm -rf .env.production
-mv 20-real-fe-env/.env.production ..
-
-APP_NAME="next-app"
-APP_DIR="/home/ubuntu/next-app"
-
-cd "$APP_DIR" || exit 1
-
-echo "Installing dependencies..."
-pnpm install
-
-echo "Killing existing PM2 process if exists..."
-pm2 delete "$APP_NAME" 2>/dev/null
-
-echo "Starting development server with PM2..."
-pm2 start "pnpm dev" --name "$APP_NAME"
-
-pm2 save
-pm2 list
-```
-
-## 3.8. 수동 체크리스트
+## 3.7. 수동 체크리스트
 
 | 항목 | 상태 | 확인자 | 확인 일시 |
-| --- | --- | --- | --- |
-| 인스턴스 환경 설정 성공 | ☐ |  |  |
-| SFTP로 파일 업로드 완료 | ☐ |  |  |
-| `deploy.sh` 파일 실행 (`deploy_ec2.sh`, `deploy_gce.sh`) | ☐ |  |  |
-| 기존 프로세스 정상 종료 확인 | ☐ |  |  |
-| 백업 파일 생성 여부 확인 | ☐ |  |  |
-| 신규 빌드 파일 정상 실행 여부 | ☐ |  |  |
-| 헬스체크 응답 200 확인 | ☐ |  |  |
-| 로그 확인 (`tail -f log.txt`) | ☐ |  |  |
-| 프론트 UI 정상 동작 | ☐ |  |  |
-| 백엔드 API 정상 동작 | ☐ |  |  |
+|------|--------|--------|-------------|
+| 인스턴스 환경 설정 성공 (AMI 생성) | ☐ |  |  |
+| GitHub에서 코드 정상 `pull` 완료 | ☐ |  |  |
+| 프론트 배포 스크립트 실행 (`deploy_next.sh`) | ☐ |  |  |
+| 백엔드 배포 스크립트 실행 (`deploy_springboot.sh`) | ☐ |  |  |
+| 기존 프로세스 정상 종료 및 백업 완료 | ☐ |  |  |
+| 정적 리소스 S3 업로드 완료 | ☐ |  |  |
+| 프론트 헬스체크 200 응답 확인 | ☐ |  |  |
+| 백엔드 헬스체크 200 응답 확인 | ☐ |  |  |
 | AI 모델 응답 확인 | ☐ |  |  |
+| 로그 파일 확인 (`tail -f spring.log, next.log`) | ☐ |  |  |
+| PM2 상태 저장 (`pm2 save`) | ☐ |  |  |
 | 최종 배포 완료 보고 | ☐ |  |  |
-
-# 🛠️ 4. Terraform
-
-#### 🔗 Repository Link: [20-real-cloud](https://github.com/100-hours-a-week/20-real-cloud)
-
-## 4.1. Terraform 도입 배경
-
-춘비서 프로젝트는 초기 MVP 배포 시에 **수작업 중심의 빅뱅 배포** 전략을 채택했지만, 클라우드 인프라 구성 자체는 반복성과 정확성이 요구되는 작업이다. 또한, 팀원이 3명인 만큼 분업 적절히 분배하는 것도 중요하다. 이에 따라 인프라 리소스는 수동이 아닌 코드로 선언하는 방식인 Terraform 기반의 IaC(Infrastructure as Code) 전략을 채택했다.
-
-Terraform 도입을 통해 다음과 같은 이점을 기대할 수 있다.
-
-| 목적 | 설명 |
-| --- | --- |
-| **반복 가능성 확보** | 동일한 환경을 누구나 정확하게 재현 가능하게 함 |
-| **가시성 향상** | 모든 리소스 정의가 코드로 명확하게 드러나 추적/검토가 쉬움 |
-| **협업 효율성 증가** | Git 기반 협업이 가능하며 변경 이력을 관리할 수 있음 |
-| **테스트 및 확장 용이성** | 변경 전 시뮬레이션(`plan`)을 통해 리스크를 사전에 확인 가능 |
-| **장기적인 확장 대비** | 향후 CI/CD 또는 멀티 환경(dev/prod) 구성 시 자연스럽게 전환 가능 |
-
-## 4.2. 모듈화 전략
-
-Terraform에서는 모듈화가 핵심이다. 본 프로젝트에서는 다음과 같은 이유로 **모듈화 전략**을 적용했다.
-
-| 이유 | 설명 |
-| --- | --- |
-| **재사용성 확보** | EC2, VPC, 보안 그룹 등의 모듈은 환경(dev/prod)에 따라 재사용 가능 |
-| **환경별 구성 분리** | envs/mvp, dev, prod 디렉토리로 분리하여 변수만 바꿔 적용 |
-| **유지보수성 향상** | 특정 리소스의 수정이 전체 코드에 영향을 주지 않음 |
-| **공통 태그 관리** | 프로젝트명, 버전, 담당자 등 공통 태그를 모듈에 자동 전달 |
-
-## 4.3. 디렉토리 구조
-
-```hcl
-/ (root)
-├── .github/          # GitHub Actions 워크플로우, ISSUE 템플릿 등 관리 예정
-├── README.md         # 레포지토리 소개 및 협업 가이드
-├── scripts/          # 배포 자동화 스크립트 모음
-│   ├── v1/           # 초기 버전 (MVP 배포용), 구조 확정
-│   ├── v2/           # 구조 확정 전
-│   ├── v3/           # 구조 확정 전
-│   ├── v4/           # 구조 확정 전
-├── terraform/
-│   ├── v1/           # 초기 버전 (MVP 배포용), 구조 확정
-│   │   ├── modules/
-│   │   │   ├── network/   # VPC, Subnet, Route Table 등
-│   │   │   │   ├── main.tf
-│   │   │   │   ├── variables.tf
-│   │   │   │   ├── outputs.tf
-│   │   │   │   ├── locals.tf
-│   │   │   ├── compute/   # EC2, AutoScaling Group 등
-│   │   │   │   ├── main.tf
-│   │   │   │   ├── variables.tf
-│   │   │   │   ├── outputs.tf
-│   │   │   │   ├── locals.tf
-│   │   │   ├── security/  # Security Group 등
-│   │   │   │   ├── main.tf
-│   │   │   │   ├── variables.tf
-│   │   │   │   ├── outputs.tf
-│   │   │   │   ├── locals.tf
-│   │   │   ├── storage/ # S3 등
-│   │   │   │   ├── main.tf
-│   │   │   │   ├── variables.tf
-│   │   │   │   ├── outputs.tf
-│   │   │   │   ├── locals.tf
-│   │   ├── envs/
-│   │   │   ├── mvp/
-│   │   │   │   ├── main.tf
-│   │   │   │   ├── variables.tf
-│   │   │   │   ├── outputs.tf
-│   │   │   │   ├── locals.tf
-│   │   │   │   └── terraform.tfvars
-│   │   ├── backend/
-│   │   │   ├── main.tf
-│   │   │   ├── outputs.tf
-│   │   ├── provider.tf
-│   │   ├── versions.tf
-│   │   └── README.md # 버전별 가이드 (필요 시)
-│   ├── v2/           # 구조 개선 또는 확장 예정
-│   ├── v3/           # 신규 기능 추가 및 개선 예정
-│   ├── v4/           # 대규모 리팩토링 및 확장 예정
-```
-
-## 4.4. 주요 모듈 기능 요약
-
-| 모듈 | 기능 |
-| --- | --- |
-| `network` | VPC, Subnet, IGW, Route Table 구성 |
-| `compute` | EC2 인스턴스 정의, AMI 및 user_data 적용 |
-| `security` | 보안 그룹 규칙 관리 (SSH, HTTP, Custom) |
-| `storage` | 정적 파일용 S3, 로그용 S3 구성 |
-| `outputs` | 외부 참조를 위한 리소스 ID 출력 (e.g., EC2 ID, VPC ID) |
-
-### 4.4.1. 주요 코드 예시
-
-```hcl
-# /terraform/v1/modules/network/main.tf
-
-# VPC
-resource "aws_vpc" "this" {
-  cidr_block = var.vpc_cidr_block
-
-  tags = merge(
-    local.default_tags,
-    {
-      Name = "${var.name_prefix}-${var.common_tags.Environment}-vpc"
-    }
-  )
-}
-
-# Public Subnet
-resource "aws_subnet" "this" {
-  vpc_id            = aws_vpc.this.id
-  cidr_block        = var.public_subnet_cidr_block
-  availability_zone = var.availability_zone
-
-  tags = merge(
-    local.default_tags,
-    {
-      Name = "${var.name_prefix}-${var.common_tags.Environment}-public-subnet"
-    }
-  )
-}
-
-# Internet Gateway
-resource "aws_internet_gateway" "this" {
-  vpc_id = aws_vpc.this.id
-
-  tags = merge(
-    local.default_tags,
-    {
-      Name = "${var.name_prefix}-${var.common_tags.Environment}-internet-gateway"
-    }
-  )
-}
-
-# Route Table
-resource "aws_route_table" "this" {
-  vpc_id = aws_vpc.this.id
-
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.this.id
-  }
-
-  tags = merge(
-    local.default_tags,
-    {
-      Name = "${var.name_prefix}-${var.common_tags.Environment}-route-table"
-    }
-  )
-}
-
-# Subnet에 Route Table 연결
-resource "aws_route_table_association" "this" {
-  subnet_id      = aws_subnet.this.id
-  route_table_id = aws_route_table.this.id
-}
-```
-
----
-
-```hcl
-# /terraform/v1/envs/mvp/main.tf
-
-# network 관련 코드
-module "network" {
-  source = "../../modules/network"
-
-  vpc_cidr_block           = var.vpc_cidr_block
-  public_subnet_cidr_block = var.public_subnet_cidr_block
-  availability_zone        = var.availability_zone
-  gcp_cidr_block           = var.gcp_cidr_block
-
-  common_tags = local.common_tags
-  name_prefix = local.name_prefix
-}
-
-module "security" {
-  source = "../../modules/security"
-  
-  vpc_id = module.network.vpc_id
-
-  ingress_rules = var.ingress_rules
-  egress_rules  = var.egress_rules
-
-  common_tags = local.common_tags
-  name_prefix = local.name_prefix
-}
-```
