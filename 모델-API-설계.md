@@ -7,7 +7,7 @@
 ## 🔹 Endpoint
 
 - **Method**: `POST`  
-- **Path**: `/api/v1/chat`  
+- **Path**: `/api/v1/chatbots`  
 - **기능**: LLM 기반 챗봇 응답 반환
 ---
 
