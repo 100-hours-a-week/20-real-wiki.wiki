@@ -220,7 +220,7 @@
 - 서명 키는 OIDC 연동 + GitHub Actions 내부 Keyless Signing으로 관리
 <br>
 
-# 4. Docker 아키텍처 설계
+# 🧭 4. Docker 아키텍처 설계
 ![ktb final-(new)Docker 아키텍처 drawio (1)](https://github.com/user-attachments/assets/44f031e1-2bb2-43d6-96d6-be88af275c35)
 
 # 🐳  5. Docker 기술 구성 명세서 
