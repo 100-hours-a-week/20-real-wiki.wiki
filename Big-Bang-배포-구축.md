@@ -282,6 +282,12 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
+
+    #서버 다운시 502페이지로 이동
+    location /error502.html {
+    root /var/www/html/errors;
+        }
+
 }
 ```
 
