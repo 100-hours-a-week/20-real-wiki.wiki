@@ -221,7 +221,8 @@
 <br>
 
 # 🧭 4. Docker 아키텍처 설계
-![ktb final-(new)Docker 아키텍처 drawio (1)](https://github.com/user-attachments/assets/44f031e1-2bb2-43d6-96d6-be88af275c35)
+![ktb final-(new)Docker 아키텍처 drawio (2)](https://github.com/user-attachments/assets/c77ca2b0-d872-4674-86bf-9628ae12cf99)
+
 
 # 🐳  5. Docker 기술 구성 명세서 
 
