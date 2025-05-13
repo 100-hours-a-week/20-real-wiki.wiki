@@ -11,7 +11,8 @@
 ## 2.2. 클러스터 구조 개요
 
 ### 2.2.1 아키텍처 다이어그램
-![ktb final-Kubeadm 아키텍처 drawio (6)](https://github.com/user-attachments/assets/70bbf599-1561-4105-aba8-33735948f150)
+![ktb final-Kubeadm 아키텍처 drawio (9)](https://github.com/user-attachments/assets/cef96593-be0b-416d-89db-e1e6388b7475)
+
 
 ### 2.2.2 클러스터 다이어그램
 ![ktb final-Kubeadm 아키텍처 drawio (7)](https://github.com/user-attachments/assets/091a34c3-dca9-4e4a-9c27-84e2d97eec55)
