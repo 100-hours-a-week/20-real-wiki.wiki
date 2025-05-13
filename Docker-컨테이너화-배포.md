@@ -183,7 +183,7 @@
 # 🧭 3. 도커 아키텍처 설계
 
 ## 3.1. 전체 아키텍처 다이어그램 
-![ktb final-(new)Docker 아키텍처 drawio (5)](https://github.com/user-attachments/assets/c5b17bd5-7260-42d3-befc-ecf8e43477e9)
+![ktb final-(new)Docker 아키텍처 drawio (6)](https://github.com/user-attachments/assets/45223b63-b46b-4efd-97e8-64f0da0978e8)
 
 ### 3.1.1 구성 AWS 리소스
 | 구성 요소                           | 설명                                                        |
