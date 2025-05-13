@@ -190,7 +190,7 @@
 | **VPC**                         | `PROD`, `DEV` 환경을 논리적으로만 분리 운영       |
 | **Public Subnet**               | Bastion Host, Grafana를 배치해 외부 접속 및 모니터링 지원                |
 | **Application Tier**            | Auto Scaling이 적용된 EC2 인스턴스에 Spring Boot 및 Next.js 컨테이너 실행 |
-| **DB Tier**                     | 사설 서브넷에 배치된 MySQL 컨테이너 구동 EC2 인스턴스                        |
+| **DB Tier**                     | 사설 서브넷에 배치된 MySQL 컨테이너 구동 EC2 인스턴스. EBS를 활용해 DB 저장                       |
 | **CodeDeploy + ECR**            | CI/CD 파이프라인과 연동되어, 이미지 배포 자동화 수행                          |
 | **Lambda + CloudWatch**         | 알람 발생 시 SNS와 Discord 연동 알림 수행                             |
 | **WAF + CloudFront + Route 53** | 사용자 요청을 보호하고 정적 자산을 배포, DNS 도메인 연결 관리                     |
