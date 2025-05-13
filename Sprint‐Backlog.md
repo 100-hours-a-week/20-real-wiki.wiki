@@ -108,3 +108,52 @@
 | [FE, BE] 사용자 피드백 수집 및 반영 | 2025.05.12 - 2025.05.16 | kevin, arnold |
 | [AI] AI Server 로깅 기능 구현 | 2025.05.08 - 2025.05.09 | sandy, elia |
 | [CL] 부하 테스트 및 고도화 | 2025.05.09 | nilla, river, denver |
+
+## 스프린트 4
+#### 2025년 5월 12일 → 2025년 5월 23일 (10일) 
+| 이름 | 기간 | 담당 |
+|------|------|------|
+| [FE] SSR 미반영 페이지 SSR로 전환 | 2025.05.12 ~ 2025.05.13 | kevin |
+| [FE] 도메인 테크스펙 문서 보강 | 2025.05.14 | kevin |
+| [FE] 테스트 코드에 대한 테크 스펙 문서 작성 | 2025.05.15 ~ 2025.05.17 | kevin |
+| [FE] 로그아웃 기능 구현 | 2025.05.18 | kevin |
+| [FE] 토큰 만료 대응 | 2025.05.19 ~ 2025.05.20 | kevin |
+| [FE] 테스트 코드 작성 및 배포 | 2025.05.21 ~ 2025.05.23 | kevin |
+| [BE] 로그아웃 기능 추가 | 2025.05.12 | arnold |
+| [BE] XSS 필터링 | 2025.05.12 | arnold |
+| [BE] 토큰 만료 기능 추가 | 2025.05.13 ~ 2025.05.14 | arnold |
+| [BE] 도메인 테크 스펙 추가 | 2025.05.15 ~ 2025.05.16 | arnold |
+| [BE] cursor 기반 페이지네이션 query dsl로 리팩터링 | 2025.05.19 ~ 2025.05.20 | arnold |
+| [BE] 테스트코드 작성 | 2025.05.21 ~ 2025.05.23 | arnold |
+| [AI] 로깅 및 모니터링(상시) | 2025.05.12 - 2025.05.23 | sandy, elia, nilla, river, denver |
+| [AI] 벡터 데이터베이스 유지관리 (상시) | 2025.05.12 - 2025.05.23 | sandy, elia |
+| [AI] 챗봇 vllm 배치처리 및 예외처리 | 2025.05.12 - 2025.05.14 | sandy |
+| [AI] 챗봇 응답 로직 개선 | 2025.05.13 - 2025.05.15 | sandy, elia |
+| [AI] 헤드라인 및 요약 응답 로직 개선 | 2025.05.14 - 2025.05.16 | sandy, elia |
+| [AI] 문서화 작업(README 및 내부 문서) | 2025.05.19 - 2025.05.20 | sandy, elia |
+| [AI] 코드 리팩토링 및 공통 모듈화 | 2025.05.19 - 2025.05.21 | sandy, elia |
+| [AI] pytest 기반 유닛 테스트 코드 작성 및 배포 | 2025.05.21 - 2025.05.23 | sandy, elia |
+| [CL] 빅뱅배포 부하 테스트 및 고도화 | 2025.05.12 - 2025.05.13 | nilla, river, denver |
+| [CL] 배포 운영 환경 점검 및 로그 수집, 유저 지표 확인 (상시) | 2025.05.12 - 2025.05.23 | nilla, river, denver |
+| [CL] 도커 3-tier 설계 문서 재정비 | 2025.05.13 | nilla, river, denver |
+| [CL] Network 모듈 고도화 | 2025.05.13 | denver |
+| [CL] Compute 모듈 고도화 | 2025.05.13 | nilla |
+| [CL] ALB 모듈 고도화 | 2025.05.13 | nilla |
+| [CL] CloudWatch 테라폼 작성 | 2025.05.13 - 2025.05.14 | denver |
+| [CL] ECR 테라폼 작성 | 2025.05.13 | river |
+| [CL] Codedeploy 테라폼 작성 | 2025.05.14 | river |
+| [CL] WAF 생성 | 2025.05.14 | nilla |
+| [CL] SNS + lambda 테라폼 작성 | 2025.05.14 | river |
+| [CL] FastAPI Dockerfile 작성 | 2025.05.14 | nilla |
+| [CL] SpringBoot Dockerfile 작성 | 2025.05.14 | river |
+| [CL] MySQL Dockerfile 작성 | 2025.05.14 | nilla |
+| [CL] Next.js Dockerfile 작성 | 2025.05.14 | denver |
+| [CL] 깃허브-ECR 태깅 자동화 | 2025.05.14 | nilla, river, denver |
+| [CL] 로그 크론잡 추가 | 2025.05.14 | river |
+| [CL] SpringBoot CI/CD 파이프라인 구현(deploy.yml, appspec.yml) | 2025.05.15 | river |
+| [CL] Next.js CI/CD 파이프라인 구현(deploy.yml, appspec.yml) | 2025.05.15 | denver |
+| [CL] FastAPI CI/CD 파이프라인 구현(deploy.yml, appspec.yml) | 2025.05.15 | nilla |
+| [CL] Terraform CI/CD 파이프라인 구현 | 2025.05.15 | nilla, river, denver |
+| [CL] 도커 테스트 배포 | 2025.05.21 | nilla, river, denver |
+| [CL] 도커 부하 테스트 및 고도화 | 2025.05.22 - 2025.05.23 | nilla, river, denver |
+
