@@ -176,6 +176,8 @@ spec:
 - 해당 비용은 On-Demand 기준, 하루 9시간 가동을 기준으로 AWS 요금 계산기에서 산출
 - 실제 사용 시간 및 트래픽에 따라 다소 차이가 발생할 수 있음
 
+[요금 계산서 바로가기](https://calculator.aws/#/estimate?id=db7be23ada57b1abc068e41e0e153b4696a5406c)
+
 ---
 
 ## 3.4. 참고 사항
