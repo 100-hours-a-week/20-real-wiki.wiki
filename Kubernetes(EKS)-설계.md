@@ -163,3 +163,5 @@ AlertManager | Webhook 연동 | Slack, Discord 등으로 경고 알림 발송
 
 # [2. EKS 설계 및 설정 명세](https://github.com/100-hours-a-week/20-real-wiki/wiki/EKS-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EC%84%A4%EC%A0%95-%EB%AA%85%EC%84%B8)
 
+
+# [3. EKS 비용 산정](https://github.com/100-hours-a-week/20-real-wiki/wiki/EKS-%EB%B9%84%EC%9A%A9-%EC%82%B0%EC%A0%95-%EB%AA%85%EC%84%B8%EC%84%9C)
