@@ -52,7 +52,7 @@ Kubernetes 도입을 통해 기대할 수 있는 효과는 다음과 같다:
 
 ### 1.3.2 네트워크 구조
 
-- **CNI**: Flannel 사용 (간단한 오버레이 네트워크, Pod 간 통신 중심)
+- **CNI**: Calico 사용 (네트워크 정책 + 고성능 라우팅 지원)
 - **노드 간 통신**: kubelet & kube-proxy를 통한 Pod 간 통신 구성
 - **외부 통신**: Nginx Ingress Controller를 통해 서비스 라우팅
 
