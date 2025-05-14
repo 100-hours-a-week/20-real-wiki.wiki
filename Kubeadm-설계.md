@@ -181,11 +181,11 @@ spec:
 
 ## 3.3. 총 예상 비용
 
-- 약 **$240.97/ 월**
+- 약 **$243.50/ 월**
 - 해당 비용은 On-Demand 기준, 하루 9시간 가동을 기준으로 AWS 요금 계산기에서 산출
 - 실제 사용 시간 및 트래픽에 따라 다소 차이가 발생할 수 있음
 
-[요금 계산서 바로가기](https://calculator.aws/#/estimate?id=e3b1567260a15f883d11efb6342757bbd20c90f2)
+[요금 계산서 바로가기](https://calculator.aws/#/estimate?id=5506ab8d61270a0774f826fa26bde00d0c4cc583)
 
 ---
 
