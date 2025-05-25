@@ -285,9 +285,11 @@ AWS CodeDeploy, Auto Scaling Group, ALB(Application Load Balancer)를 활용하�
 
 | 브랜치 | 환경 | 태그 형식     | 용도               | 정책 |
 |--------|------|---------------|--------------------|------|
-| dev    | 개발 | `dev-{SHA}`   | 통합 테스트용 이미지 | PR merge 시 자동 태깅 |
-| main   | 운영 | `main-{SHA}`  | 운영 반영 추적용     | PR merge 시 자동 태깅 |
+| dev    | 개발 | `dev-{v.X.Y.Z}-{SHA}`   | 통합 테스트용 이미지 | PR merge 시 자동 태깅 |
+| main   | 운영 | `prod-{v.X.Y.Z}-{SHA}`  | 운영 반영 추적용     | PR merge 시 자동 태깅 |
 | release| 운영 | `vX.Y.Z`      | 롤백 기준 및 기록     | GitHub Release에서 수동 생성 |
+
+> - **latest 태그로 이미지 이중 생성 후 ECR에서 관리**
 
 ### 3.3.4 저장소
 - AWS ECR에 서비스 단위 저장소 및 태그 분리하여 관리
