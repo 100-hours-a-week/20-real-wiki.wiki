@@ -16,6 +16,10 @@
 ### [1. BigBang 구축](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%B6%95)
 
 ---
+## 부하테스트 보고서
+### [1. V1 부하테스트](https://github.com/100-hours-a-week/20-real-wiki/wiki/V1-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
+
+---
 ## 📎 참고 링크
 
 - [Argo CD 공식 문서](https://argo-cd.readthedocs.io/)
