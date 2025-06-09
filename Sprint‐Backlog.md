@@ -157,3 +157,80 @@
 | [CL] 도커 테스트 배포 | 2025.05.21 | nilla, river, denver |
 | [CL] 도커 부하 테스트 및 고도화 | 2025.05.22 - 2025.05.23 | nilla, river, denver |
 
+## 스프린트 5
+#### 2025년 5월 26일 → 2025년 6월 05일 (8일) 
+
+| 이름                                | 기간                        | 담당                           |
+|-------------------------------------|----------------------------|--------------------------------|
+| [CL] Dockerfile 최적화              | 2025.05.26                 | nilla, river, denver           |
+| [CL] Codedeploy 구축                | 2025.05.27 - 2025.05.28    | river                          |
+| [CL] FE Repository CI 스크립트 작성 | 2025.05.27 - 2025.05.28    | nilla, river, denver           |
+| [CL] BE Repository CI 스크립트 작성 | 2025.05.27 - 2025.05.28    | nilla, river, denver           |
+| [CL] AI Repository CI 스크립트 작성 | 2025.05.27 - 2025.05.28    | nilla, river, denver           |
+| [CL] CI/CD 테스트                   | 2025.05.28 - 2025.05.29    | nilla, river, denver           |
+| [CL] 그라파나 & 프로메테우스 구축   | 2025.05.30                 | nilla                          |
+| [CL] 스카우터 그라파나 통합         | 2025.05.30                 | denver                         |
+| [CL] sigNoz                        | 2025.05.30                 | river                          |
+| [CL] Docekr 3-tier 인프라 테스트    | 2025.06.02                 | nilla, river, denver           |
+| [CL] Docker 3-tier dev 배포         | 2025.06.04                 | nilla, river, denver           |
+| [CL] Docker 3-tier prod 배포        | 2025.06.04                 | nilla, river, denver           |
+| [CL] v2 배포                        | 2025.06.05                 | nilla, river, denver           |
+| [BE] 기술 선정                      | 2025.05.24                 | arnold                         |
+| [BE] 위키 기능 구현                 | 2025.05.25 - 2025.05.28    | arnold                         |
+| [BE,FE,AI] 위키 프론트, AI 연동     | 2025.05.29 ~ 2025.05.31    | arnold                         |
+| [BE] 챗봇 스트림 구현               | 2025.05.31 - 2025.06.01    | arnold                         |
+| [BE, FE, AI] 챗봇 스트림 sse 연동   | 2025.06.02 - 2025.06.04    | arnold                         |
+| [BE] 배포                           | 2025.06.05                 | arnold                         |
+| [FE] 위키 화면 퍼블리싱             | 2025.5.26 ~ 2025.5.27      | kevin                          |
+| [FE] 홈 화면 퍼블리싱               | 2025.5.29 ~ 2025.5.30      | kevin                          |
+| [FE] 홈 화면 API 연동               | 2025.5.30                  | kevin                          |
+| [FE] 위키 소켓  연동                | 2025.5.30 ~ 2025.6.3       | kevin                          |
+| [FE] 챗봇 응답 스트리밍 연결        | 2025.6.3~2025.6.4          | kevin                          |
+| [AI] 로깅 및 모니터링 (상시)        | 2025.05.26 - 2025.06.06    | sandy, elia                    |
+| [AI] 문서 업데이트 (상시)           | 2025.05.26 - 2025.06.06    | sandy, elia                    |
+| [AI] 뉴스 기능 개발                 | 2025.05.26 - 2025.05.27    | elia                           |
+| [AI] 챗봇 히스토리 구현             | 2025.05.28 - 2025.05.29    | sandy, elia                    |
+| [AI,BE] 뉴스 기능 연동              | 2025.05.29 -2025.05.30     | sandy, arnold                  |
+| [AI] 챗봇 스트리밍 구현             | 2025.05.28 -2025.05.30     | sandy, elia                    |
+| [AI,BE,FE] 챗봇 스트리밍 연동       | 2025.06.02 - 2025.06.04    | sandy, elia, arnold, kevin     |
+| [AI] 서비스 병목 파악               | 2025.06.04 - 2025.06.06    | sandy, elia                    |
+| [AI] 2차 배포                       | 2025.06.05                 | sandy, elia                    |
+
+
+## 스프린트 6
+#### 2025년 6월 09일 → 2025년 6월 20일 (10일) 
+
+| 이름                                     | 기간                        | 담당                      |
+|------------------------------------------|----------------------------|---------------------------|
+| [CL] Docker 3-tier dev 배포              | 2025.06.09                 | nilla, river, denver      |
+| [CL] Docker 3-tier prod 배포             | 2025.06.10                 | nilla, river, denver      |
+| [CL] v2 런칭                             | 2025.06.10                 | nilla, river, denver      |
+| [CL] 테라폼 유지보수 : Codedeploy        | 2025.06.11                 | nilla                     |
+| [CL] 테라폼 유지보수 : ALB               | 2025.06.11                 | denver                    |
+| [CL] 테라폼 유지보수 : User data         | 2025.06.11                 | river                     |
+| [CL] 인스턴스 도메인 설정                | 2025.06.11                 | denver                    |
+| [CL] fast api 도커화 & Dockerfile 정비    | 2025.06.12 - 2025.06.13    | nilla, river, denver      |
+| [CL] 웹소켓 서버 도커화                  | 2025.06.12                 | nilla, river, denver      |
+| [CL] sigNoz 모니터링 서버 ami            | 2025.06.12                 | river                     |
+| [CL] sigNoz alert 설정                   | 2025.06.12                 | river                     |
+| [CL] 도커 부하테스트                     | 2025.06.13 - 2025.06.16    | nilla, denver             |
+| [CL] kubeadm 테라폼 설정                 | 2025.06.17 - 2025.06.20    | nilla, river, denver      |
+| [AI] 로깅 및 모니터링 (상시)             | 2025.06.09 - 2025.06.20    | sandy, elia               |
+| [AI] 문서 업데이트 (상시)                | 2025.06.09 - 2025.06.20    | sandy, elia               |
+| [AI] presigned url api 수정              | 2025.06.09                 | sandy                     |
+| [AI] 챗봇 ‘최근' 날짜 인식                | 2025.06.10                 | elia                      |
+| [AI] vLLM / FastAPI 서버 분리            | 2025.06.10 - 2025.06.13    | sandy                     |
+| [AI] kanana safeguard model 양자화 및 적용| 2025.06.11 - 2025.06.13    | elia                      |
+| [AI] 뉴스 이미지 생성 자체 모델로 교체   | 2025.06.16 - 2025.06.20    | sandy, elia               |
+| [AI] 사용자 FAQ 캐싱 처리                | 2025.06.18 - 2025.06.19    | sandy                     |
+| [AI] 코드 리팩토링                       | 2025.06.20                 | sandy, elia               |
+| [BE] 사용자 관련 공지 기능 추가          | 2025.06.10                 | arnold                    |
+| [BE] AI presigned 수정                   | 2025.06.10                 | arnold                    |
+| [BE] 테스트코드 작성                     | 2025.06.11 - 2025.06.18    | arnold                    |
+| [BE] 리팩토링                            | 2025.06.19 - 2025.06.20    | arnold                    |
+| [FE] 프로젝트 아키텍처 개선              | 2025.6.9                   | kevin                     |
+| [FE] 안 읽은 공지 목록 구현              | 2025.6.10 ~ 2025.6.11      | kevin                     |
+| [FE] E2E 테스트 수정                     | 2025.6.11 ~ 2025.6.13      | kevin                     |
+| [FE] 통합 테스트 작성                    | 2025.6.13 ~ 2025.6.17      | kevin                     |
+| [FE] Storybook을 통한 컴포넌트 테스트    | 2025.6.18 ~ 2025.6.20      | kevin                     |
+
