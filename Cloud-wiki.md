@@ -18,6 +18,7 @@
 ---
 ## 부하테스트 보고서
 ### [1. V1 부하테스트](https://github.com/100-hours-a-week/20-real-wiki/wiki/V1-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
+### [2. V2 부하테스트](https://github.com/100-hours-a-week/20-real-wiki/wiki/V2-%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
 ---
 ## 📎 참고 링크
