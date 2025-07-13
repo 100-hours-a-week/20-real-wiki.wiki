@@ -58,7 +58,6 @@
 ## 컨벤션 룰
 
 ### 1. CheckStyle 설정
-> 예시 <br>
 
 항목 | 규칙
 -- | --
@@ -73,8 +72,6 @@
 
 
 ### 2. 커밋 메시지 컨벤션
-> 예시 
-<br>
 
 **커밋 메시지는 type: message 형식을 따르며, 아래의 규칙을 따릅니다.**
 
@@ -135,7 +132,6 @@ hotfix | main 브랜치에 수정해야할 작업
 <br />
 
 ## ERD
-> ERD 이미지 또는 링크 삽입  
 
 <img alt="Image" src="https://private-user-images.githubusercontent.com/65213245/463959316-75bde96b-e28b-46e9-9328-2a0ad48100aa.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NTIwMjkzMTMsIm5iZiI6MTc1MjAyOTAxMywicGF0aCI6Ii82NTIxMzI0NS80NjM5NTkzMTYtNzViZGU5NmItZTI4Yi00NmU5LTkzMjgtMmEwYWQ0ODEwMGFhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNTA3MDklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjUwNzA5VDAyNDMzM1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTYwYTc4NGExZjNlMjRjMGExMTc4MmFhZjU2NjFiZmJjN2JkODY3MDcyNGZkYTJhYjA1MDQwNWU1ZDY4OWM1ZWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.ix6NTuGcZXnD8lcJGsjVcuzLvqr5RTJubKFsV2mu4GI" />
 
