@@ -28,18 +28,24 @@
 <br>
 
 ## 🚨 04. 트러블슈팅
-1. [[Troubleshooting] 2025-05-02 Qwen2.5의 CoT 응답 해결](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-2. [[Troubleshooting] 2025-05-02 langchain_community의 vLLM](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-3. [[Troubleshooting] 2025-05-01 - GCP 환경에서 large 임베딩 모델 OOM 에러 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-4. [[Troubleshooting] 2025-05-01 - FAISS 벡터스토어 로딩 시 allow_dangerous_deserialization 경고](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-5. [[Troubleshooting] 2025-05-08 - 응답 스키마 비표준 구조 개선](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-6. [[Troubleshooting] 2025-05-08 - 불필요한 async/await 제거 및 호출 체계 단순화 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-7. [[Troubleshooting] 2025-05-08 - 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-8. [[Troubleshooting] 2025-05-12 LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-9. [정량 평가](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-9. [정량 평가](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-9. [정량 평가](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-9. [정량 평가](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-9. [정량 평가](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+### a. 기능 구현 및 LLM 응답 이슈
+- [[Troubleshooting] Qwen2.5의 CoT 응답 해결](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] 응답 스키마 비표준 구조 개선](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] llm 응답 누락 및 request_id 전달 문제](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] JSON 파싱 실패](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] 뉴스 요약 및 본문 생성 실패 이슈](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 
+### b. 환경 및 인프라 관련 이슈
+- [[Troubleshooting] langchain_community의 vLLM](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] GCP 환경에서 large 임베딩 모델 OOM 에러 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] FAISS 벡터스토어 로딩 시 allow_dangerous_deserialization 경고](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] Qwen2.5 모델 OOM 오류로 인한 양자화 모델 전환](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] 불필요한 async/await 제거 및 호출 체계 단순화 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 
+### c. 데이터 타입 및 유틸리티 함수 이슈
+- [[Troubleshooting] userId 타입 불일치로 인한 API 호출 오류 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] split_documents() 호출 시 AttributeError 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
