@@ -33,17 +33,16 @@
 - [[Troubleshooting] 응답 스키마 비표준 구조 개선](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9008-%E2%80%90-%EC%9D%91%EB%8B%B5-%EC%8A%A4%ED%82%A4%EB%A7%88-%EB%B9%84%ED%91%9C%EC%A4%80-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
 - [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9008-%E2%80%90-%EC%9D%91%EB%8B%B5-%ED%85%9C%ED%94%8C%EB%A6%BF-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%ED%86%B5%ED%95%A9-%EB%B0%8F-%EC%A4%91%EB%B3%B5-%EC%A0%9C%EA%B1%B0)
 - [[Troubleshooting] LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9012-LangChain---vLLM-invoke()-IndexError-%EB%B0%8F-OOM-%EB%8C%80%EC%9D%91)
-- [[Troubleshooting] llm 응답 누락 및 request_id 전달 문제](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] JSON 파싱 실패](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] 뉴스 요약 및 본문 생성 실패 이슈](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] llm 응답 누락 및 request_id 전달 문제](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9013-%E2%80%90-llm-%EC%9D%91%EB%8B%B5-%EB%88%84%EB%9D%BD-%EB%B0%8F-request_id-%EC%A0%84%EB%8B%AC-%EB%AC%B8%EC%A0%9C)
+- [[Troubleshooting] JSON 파싱 실패](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9026-JSON-%ED%8C%8C%EC%8B%B1-%EC%8B%A4%ED%8C%A8)
+- [[Troubleshooting] 뉴스 요약 및 본문 생성 실패 이슈](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9006%E2%80%9012-%EB%89%B4%EC%8A%A4-%EC%9A%94%EC%95%BD-%EB%B0%8F-%EB%B3%B8%EB%AC%B8-%EC%83%9D%EC%84%B1-%EC%8B%A4%ED%8C%A8-%EC%9D%B4%EC%8A%88)
 
 ### b. 환경 및 인프라 관련 이슈
-- [[Troubleshooting] langchain_community의 vLLM](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] GCP 환경에서 large 임베딩 모델 OOM 에러 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] FAISS 벡터스토어 로딩 시 allow_dangerous_deserialization 경고](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] Qwen2.5 모델 OOM 오류로 인한 양자화 모델 전환](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] 불필요한 async/await 제거 및 호출 체계 단순화 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] GCP 환경에서 large 임베딩 모델 OOM 에러 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9001-%E2%80%90-GCP-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-large-%EC%9E%84%EB%B2%A0%EB%94%A9-%EB%AA%A8%EB%8D%B8-OOM-%EC%97%90%EB%9F%AC-%EB%B0%9C%EC%83%9D)
+- [[Troubleshooting] FAISS 벡터스토어 로딩 시 allow_dangerous_deserialization 경고](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9001-%E2%80%90-FAISS-%EB%B2%A1%ED%84%B0%EC%8A%A4%ED%86%A0%EC%96%B4-%EB%A1%9C%EB%94%A9-%EC%8B%9C-allow_dangerous_deserialization-%EA%B2%BD%EA%B3%A0)
+- [[Troubleshooting] Qwen2.5 모델 OOM 오류로 인한 양자화 모델 전환](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9012-%E2%80%90-Qwen2.5-%EB%AA%A8%EB%8D%B8-OOM-%EC%98%A4%EB%A5%98%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EC%96%91%EC%9E%90%ED%99%94-%EB%AA%A8%EB%8D%B8-%EC%A0%84%ED%99%98)
+- [[Troubleshooting] 불필요한 async/await 제거 및 호출 체계 단순화 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9008-%E2%80%90-%EB%B6%88%ED%95%84%EC%9A%94%ED%95%9C-async-await-%EC%A0%9C%EA%B1%B0-%EB%B0%8F-%ED%98%B8%EC%B6%9C-%EC%B2%B4%EA%B3%84-%EB%8B%A8%EC%88%9C%ED%99%94)
 
 ### c. 데이터 타입 및 유틸리티 함수 이슈
-- [[Troubleshooting] userId 타입 불일치로 인한 API 호출 오류 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] split_documents() 호출 시 AttributeError 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] userId 타입 불일치로 인한 API 호출 오류 ](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9028-userId-%ED%83%80%EC%9E%85-%EB%B6%88%EC%9D%BC%EC%B9%98%EB%A1%9C-%EC%9D%B8%ED%95%9C-API-%ED%98%B8%EC%B6%9C-%EC%98%A4%EB%A5%98)
+- [[Troubleshooting] split_documents() 호출 시 AttributeError 발생](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9006%E2%80%9005-split_documents()-%ED%98%B8%EC%B6%9C-%EC%8B%9C-AttributeError-%EB%B0%9C%EC%83%9D)
