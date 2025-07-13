@@ -30,7 +30,7 @@
 ## 🚨 04. 트러블슈팅
 ### a. 기능 구현 및 LLM 응답 이슈
 - [[Troubleshooting] Qwen2.5의 CoT 응답 해결](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9002-Qwen2.5%EC%9D%98-CoT-%EC%9D%91%EB%8B%B5-%ED%95%B4%EA%B2%B0)
-- [[Troubleshooting] 응답 스키마 비표준 구조 개선](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
+- [[Troubleshooting] 응답 스키마 비표준 구조 개선](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9008-%E2%80%90-%EC%9D%91%EB%8B%B5-%EC%8A%A4%ED%82%A4%EB%A7%88-%EB%B9%84%ED%91%9C%EC%A4%80-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
 - [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 - [[Troubleshooting] LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 - [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
