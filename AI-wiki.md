@@ -33,8 +33,6 @@
 - [[Troubleshooting] 응답 스키마 비표준 구조 개선](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9008-%E2%80%90-%EC%9D%91%EB%8B%B5-%EC%8A%A4%ED%82%A4%EB%A7%88-%EB%B9%84%ED%91%9C%EC%A4%80-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0)
 - [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9008-%E2%80%90-%EC%9D%91%EB%8B%B5-%ED%85%9C%ED%94%8C%EB%A6%BF-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%ED%86%B5%ED%95%A9-%EB%B0%8F-%EC%A4%91%EB%B3%B5-%EC%A0%9C%EA%B1%B0)
 - [[Troubleshooting] LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%5BTroubleshooting%5D-2025%E2%80%9005%E2%80%9012-LangChain---vLLM-invoke()-IndexError-%EB%B0%8F-OOM-%EB%8C%80%EC%9D%91)
-- [[Troubleshooting] 응답 템플릿/프롬프트 통합 및 중복 제거](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
-- [[Troubleshooting] LangChain + vLLM invoke() IndexError 및 OOM 대응](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 - [[Troubleshooting] llm 응답 누락 및 request_id 전달 문제](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 - [[Troubleshooting] JSON 파싱 실패](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
 - [[Troubleshooting] 뉴스 요약 및 본문 생성 실패 이슈](https://github.com/100-hours-a-week/20-real-wiki/wiki/%EC%A0%95%EB%9F%89-%ED%8F%89%EA%B0%80)
