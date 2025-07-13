@@ -121,16 +121,16 @@ v15부터 turbopack이 stable이 됐습니다.
 - Prettier
     - 코드 자동 정렬 및 포맷팅 도구, ESLint와 함께 사용 시 코드 스타일을 자동으로 유지
 
-## 9. React Testing Library v16.3 & Jest v29.7
+## 9. Jest Vitest v3.2.3 & Playwright 1.53.1
 
 ### 선택 이유
 
-- Jest로 로직에 대한 Unit Test를 수행
-- React Testing Library+Jest로 DOM에 접근하여 UI Test를 수행
+- Vitest로 컴포넌트 단위 통합 테스트 작성
+- Playwright로 유저 플로우 관점 E2E 테스트 작성
 
-## 10. react-kakao-login v2.1
+## 10. MSW v2.10.2
 
 ### 선택 이유
 
-- Kakao Javascript SDK를 react에서 사용할 수 있도록 래핑한 라이브러리
-- 모바일 웹의 경우 카카오톡 앱을 통한 로그인을 지원
+- 유닛/통합 테스트 중 외부 의존성을 없애기 위한 모킹 용도
+
