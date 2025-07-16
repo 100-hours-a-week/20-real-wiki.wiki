@@ -14,8 +14,8 @@
 ---
 ## 구축 보고서 
 ### [1. BigBang 구축(v1)](https://github.com/100-hours-a-week/20-real-wiki/wiki/Big-Bang-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%B6%95)
-### [2. 3-tier Docker 구축(v2)]()
-### [3. Kubeadm 구축(v3)]()
+### [2. 3-tier Docker 구축(v2)]
+### [3. Kubeadm 구축(v3)]
 ### [4. EKS 구축(v3)](https://github.com/100-hours-a-week/20-real-wiki/wiki/Kubeadm-%EA%B5%AC%EC%B6%95-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 
 ---
