@@ -2,6 +2,8 @@
 
 <img width="300" height="300" alt="favicon" src="https://github.com/user-attachments/assets/142a1e6f-85fa-47d5-a3d5-32230d265793" />
 
+# 춘이네 비서실
+
 > **프로젝트 기간**: 2025.03.31 ~  
 
 > 🔗 [서비스 바로가기](your-link)
