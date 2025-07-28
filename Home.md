@@ -1,4 +1,6 @@
-![자산 1@4x](https://github.com/user-attachments/assets/6adeb11a-7c1c-4dc1-8ddf-6c34081c80d0)
+
+
+<img width="300" height="300" alt="favicon" src="https://github.com/user-attachments/assets/142a1e6f-85fa-47d5-a3d5-32230d265793" />
 
 > **프로젝트 기간**: 2025.03.31 ~  
 
