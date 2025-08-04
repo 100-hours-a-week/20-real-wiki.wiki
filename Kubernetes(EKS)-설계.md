@@ -11,6 +11,7 @@
 >   - [1.8 결론](#18-결론)  
 > - [📘 2. EKS 설계 및 설정 명세](#2-eks-설계-및-설정-명세)
 > - [🌐 3. EKS 비용 산정](#3-eks-비용-산정)
+> - [📐 4. EKS 아키텍처 다이어그램](#4-eks-아키텍처-다이어그램)
 
 
 # 1. Kubernetes(EKS) 계획 수립 및 분석
@@ -166,3 +167,7 @@ AlertManager | Webhook 연동 | Slack, Discord 등으로 경고 알림 발송
 
 
 # [3. EKS 비용 산정](https://github.com/100-hours-a-week/20-real-wiki/wiki/EKS-%EB%B9%84%EC%9A%A9-%EC%82%B0%EC%A0%95-%EB%AA%85%EC%84%B8%EC%84%9C)
+
+# 📐 4. EKS 아키텍처 다이어그램
+<img width="796" height="798" alt="스크린샷 2025-07-29 오전 9 53 30" src="https://github.com/user-attachments/assets/36b1143f-6c4b-4404-8557-511bf2851a3a" />
+
